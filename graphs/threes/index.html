@@ -1,0 +1,253 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Shooting · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/graphs/">‹ All graphs</a>
+  <header class="page-header">
+    <h1>Shooting</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="picker" aria-label="Graph to show">
+  
+  <a href="/nba_stats/graphs/true-shooting/">True shooting</a>
+  
+  <a href="/nba_stats/graphs/threes/" aria-current="page">3-point shooting</a>
+  
+  <a href="/nba_stats/graphs/free-throws/">Free throws</a>
+  
+  <a href="/nba_stats/graphs/shooting-battle/">Own vs. opponent shooting</a>
+  
+</nav>
+<section class="graph">
+  <h2>3-point shooting</h2>
+  <p class="section-note">Who shoots the most 3s, and who makes them?
+    The two lines inside are the league average.
+    Point at a logo, or tap it, for its numbers. Then click it for the team's page.
+    </p>
+  
+<p class="graph-label">↑ 3-pointers made (%)</p>
+<div class="graph-plot">
+  <span class="graph-tick-x" style="--x: 0.00%">30</span><span class="graph-tick-x" style="--x: 12.50%">32</span><span class="graph-tick-x" style="--x: 25.00%">34</span><span class="graph-tick-x" style="--x: 37.50%">36</span><span class="graph-tick-x" style="--x: 50.00%">38</span><span class="graph-tick-x" style="--x: 62.50%">40</span><span class="graph-tick-x" style="--x: 75.00%">42</span><span class="graph-tick-x" style="--x: 87.50%">44</span><span class="graph-tick-x" style="--x: 100.00%">46</span>
+  <span class="graph-tick-y" style="--y: 0.00%">32</span><span class="graph-tick-y" style="--y: 12.50%">33</span><span class="graph-tick-y" style="--y: 25.00%">34</span><span class="graph-tick-y" style="--y: 37.50%">35</span><span class="graph-tick-y" style="--y: 50.00%">36</span><span class="graph-tick-y" style="--y: 62.50%">37</span><span class="graph-tick-y" style="--y: 75.00%">38</span><span class="graph-tick-y" style="--y: 87.50%">39</span><span class="graph-tick-y" style="--y: 100.00%">40</span>
+  <span class="graph-average-x" style="--x: 47.19%"></span>
+  <span class="graph-average-y" style="--y: 43.87%"></span>
+  <span class="graph-corner">Few, but accurate</span><span class="graph-corner">Many, and accurate</span><span class="graph-corner">Few, and inaccurate</span><span class="graph-corner">Many, but inaccurate</span>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612737/" style="--x: 78.75%; --y: 13.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Atlanta Hawks</strong><br>3-pointers tried per game: 42.6<br>3-pointers made (%): 33.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612738/" style="--x: 86.25%; --y: 73.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Boston Celtics</strong><br>3-pointers tried per game: 43.8<br>3-pointers made (%): 37.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612751/" style="--x: 69.38%; --y: 67.50%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Brooklyn Nets</strong><br>3-pointers tried per game: 41.1<br>3-pointers made (%): 37.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612766/" style="--x: 81.88%; --y: 22.50%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Charlotte Hornets</strong><br>3-pointers tried per game: 43.1<br>3-pointers made (%): 33.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612741/" style="--x: 63.75%; --y: 40.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Chicago Bulls</strong><br>3-pointers tried per game: 40.2<br>3-pointers made (%): 35.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612739/" style="--x: 58.75%; --y: 55.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Cleveland Cavaliers</strong><br>3-pointers tried per game: 39.4<br>3-pointers made (%): 36.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612742/" style="--x: 37.50%; --y: 18.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Dallas Mavericks</strong><br>3-pointers tried per game: 36.0<br>3-pointers made (%): 33.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612743/" style="--x: 12.50%; --y: 35.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612743/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Denver Nuggets</strong><br>3-pointers tried per game: 32.0<br>3-pointers made (%): 34.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612765/" style="--x: 39.37%; --y: 62.50%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Detroit Pistons</strong><br>3-pointers tried per game: 36.3<br>3-pointers made (%): 37.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612744/" style="--x: 71.88%; --y: 53.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Golden State Warriors</strong><br>3-pointers tried per game: 41.5<br>3-pointers made (%): 36.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612745/" style="--x: 23.13%; --y: 61.25%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Houston Rockets</strong><br>3-pointers tried per game: 33.7<br>3-pointers made (%): 36.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612754/" style="--x: 32.50%; --y: 41.25%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Indiana Pacers</strong><br>3-pointers tried per game: 35.2<br>3-pointers made (%): 35.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612746/" style="--x: 41.25%; --y: 61.25%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>LA Clippers</strong><br>3-pointers tried per game: 36.6<br>3-pointers made (%): 36.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612747/" style="--x: 52.50%; --y: 50.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Los Angeles Lakers</strong><br>3-pointers tried per game: 38.4<br>3-pointers made (%): 36.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612763/" style="--x: 53.75%; --y: 60.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Memphis Grizzlies</strong><br>3-pointers tried per game: 38.6<br>3-pointers made (%): 36.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612748/" style="--x: 64.37%; --y: 42.50%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Miami Heat</strong><br>3-pointers tried per game: 40.3<br>3-pointers made (%): 35.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612749/" style="--x: 76.87%; --y: 43.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Milwaukee Bucks</strong><br>3-pointers tried per game: 42.3<br>3-pointers made (%): 35.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612750/" style="--x: 36.87%; --y: 85.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Minnesota Timberwolves</strong><br>3-pointers tried per game: 35.9<br>3-pointers made (%): 38.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612740/" style="--x: 4.37%; --y: 20.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New Orleans Pelicans</strong><br>3-pointers tried per game: 30.7<br>3-pointers made (%): 33.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612752/" style="--x: 65.00%; --y: 55.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New York Knicks</strong><br>3-pointers tried per game: 40.4<br>3-pointers made (%): 36.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612760/" style="--x: 15.00%; --y: 45.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Oklahoma City Thunder</strong><br>3-pointers tried per game: 32.4<br>3-pointers made (%): 35.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612753/" style="--x: 56.88%; --y: 57.50%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Orlando Magic</strong><br>3-pointers tried per game: 39.1<br>3-pointers made (%): 36.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612755/" style="--x: 20.62%; --y: 23.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Philadelphia 76ers</strong><br>3-pointers tried per game: 33.3<br>3-pointers made (%): 33.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612756/" style="--x: 28.75%; --y: 53.75%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Phoenix Suns</strong><br>3-pointers tried per game: 34.6<br>3-pointers made (%): 36.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612757/" style="--x: 86.87%; --y: 30.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Portland Trail Blazers</strong><br>3-pointers tried per game: 43.9<br>3-pointers made (%): 34.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612758/" style="--x: 26.87%; --y: 25.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Sacramento Kings</strong><br>3-pointers tried per game: 34.3<br>3-pointers made (%): 34.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612759/" style="--x: 46.88%; --y: 25.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>San Antonio Spurs</strong><br>3-pointers tried per game: 37.5<br>3-pointers made (%): 34.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612761/" style="--x: 19.38%; --y: 20.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Toronto Raptors</strong><br>3-pointers tried per game: 33.1<br>3-pointers made (%): 33.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612762/" style="--x: 44.38%; --y: 42.50%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Utah Jazz</strong><br>3-pointers tried per game: 37.1<br>3-pointers made (%): 35.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612764/" style="--x: 19.38%; --y: 31.25%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Washington Wizards</strong><br>3-pointers tried per game: 33.1<br>3-pointers made (%): 34.5</span>
+  </a>
+  
+</div>
+<p class="graph-label graph-label-x">3-pointers tried per game →</p>
+
+</section>
+<section class="graph-related">
+  <h2>Related graphs</h2>
+  <nav class="picker" aria-label="Related graphs">
+    
+    <a href="/nba_stats/graphs/threes-allowed/">3s allowed</a>
+    
+    <a href="/nba_stats/graphs/paint-threes/">Paint vs. 3s</a>
+    
+  </nav>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

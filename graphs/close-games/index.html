@@ -1,0 +1,252 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winning · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/graphs/">‹ All graphs</a>
+  <header class="page-header">
+    <h1>Winning</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="picker" aria-label="Graph to show">
+  
+  <a href="/nba_stats/graphs/offense-defense/">Offense vs. defense</a>
+  
+  <a href="/nba_stats/graphs/net-rating/">Net rating</a>
+  
+  <a href="/nba_stats/graphs/wins/">Wins vs. net rating</a>
+  
+  <a href="/nba_stats/graphs/close-games/" aria-current="page">Close games</a>
+  
+  <a href="/nba_stats/graphs/home-road/">Home vs. road</a>
+  
+  <a href="/nba_stats/graphs/against-winners/">Against good teams</a>
+  
+</nav>
+<section class="graph">
+  <h2>Close games</h2>
+  <p class="section-note">Who wins the games decided by 3 points or fewer?
+    The two lines inside are the league average.
+    Point at a logo, or tap it, for its numbers. Then click it for the team's page.
+    No such games yet: Denver Nuggets.</p>
+  
+<p class="graph-label">↑ Close games won (%)</p>
+<div class="graph-plot">
+  <span class="graph-tick-x" style="--x: 0.00%">10</span><span class="graph-tick-x" style="--x: 12.50%">20</span><span class="graph-tick-x" style="--x: 25.00%">30</span><span class="graph-tick-x" style="--x: 37.50%">40</span><span class="graph-tick-x" style="--x: 50.00%">50</span><span class="graph-tick-x" style="--x: 62.50%">60</span><span class="graph-tick-x" style="--x: 75.00%">70</span><span class="graph-tick-x" style="--x: 87.50%">80</span><span class="graph-tick-x" style="--x: 100.00%">90</span>
+  <span class="graph-tick-y" style="--y: 0.00%">0</span><span class="graph-tick-y" style="--y: 10.00%">10</span><span class="graph-tick-y" style="--y: 20.00%">20</span><span class="graph-tick-y" style="--y: 30.00%">30</span><span class="graph-tick-y" style="--y: 40.00%">40</span><span class="graph-tick-y" style="--y: 50.00%">50</span><span class="graph-tick-y" style="--y: 60.00%">60</span><span class="graph-tick-y" style="--y: 70.00%">70</span><span class="graph-tick-y" style="--y: 80.00%">80</span><span class="graph-tick-y" style="--y: 90.00%">90</span><span class="graph-tick-y" style="--y: 100.00%">100</span>
+  <span class="graph-average-x" style="--x: 49.78%"></span>
+  <span class="graph-average-y" style="--y: 52.51%"></span>
+  <span class="graph-corner">Better when it&#39;s close</span><span class="graph-corner">Winning, close or not</span><span class="graph-corner">Losing, close or not</span><span class="graph-corner">Worse when it&#39;s close</span>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612737/" style="--x: 63.38%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Atlanta Hawks</strong><br>Games won (%): 60.7<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612738/" style="--x: 78.00%; --y: 40.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Boston Celtics</strong><br>Games won (%): 72.4<br>Close games won (%): 40.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612751/" style="--x: 34.88%; --y: 50.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Brooklyn Nets</strong><br>Games won (%): 37.9<br>Close games won (%): 50.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612766/" style="--x: 32.12%; --y: 0.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Charlotte Hornets</strong><br>Games won (%): 35.7<br>Close games won (%): 0.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612741/" style="--x: 39.25%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Chicago Bulls</strong><br>Games won (%): 41.4<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612739/" style="--x: 41.62%; --y: 33.30%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Cleveland Cavaliers</strong><br>Games won (%): 43.3<br>Close games won (%): 33.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612742/" style="--x: 61.62%; --y: 50.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Dallas Mavericks</strong><br>Games won (%): 59.3<br>Close games won (%): 50.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612765/" style="--x: 58.88%; --y: 0.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Detroit Pistons</strong><br>Games won (%): 57.1<br>Close games won (%): 0.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612744/" style="--x: 54.50%; --y: 66.70%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Golden State Warriors</strong><br>Games won (%): 53.6<br>Close games won (%): 66.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612745/" style="--x: 78.00%; --y: 0.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Houston Rockets</strong><br>Games won (%): 72.4<br>Close games won (%): 0.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612754/" style="--x: 39.25%; --y: 33.30%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Indiana Pacers</strong><br>Games won (%): 41.4<br>Close games won (%): 33.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612746/" style="--x: 9.87%; --y: 16.70%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>LA Clippers</strong><br>Games won (%): 17.9<br>Close games won (%): 16.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612747/" style="--x: 86.62%; --y: 60.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Los Angeles Lakers</strong><br>Games won (%): 79.3<br>Close games won (%): 60.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612763/" style="--x: 68.12%; --y: 66.70%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Memphis Grizzlies</strong><br>Games won (%): 64.5<br>Close games won (%): 66.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612748/" style="--x: 73.75%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Miami Heat</strong><br>Games won (%): 69.0<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612749/" style="--x: 7.63%; --y: 0.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Milwaukee Bucks</strong><br>Games won (%): 16.1<br>Close games won (%): 0.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612750/" style="--x: 70.88%; --y: 42.90%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Minnesota Timberwolves</strong><br>Games won (%): 66.7<br>Close games won (%): 42.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612740/" style="--x: 19.75%; --y: 28.60%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New Orleans Pelicans</strong><br>Games won (%): 25.8<br>Close games won (%): 28.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612752/" style="--x: 52.12%; --y: 42.90%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New York Knicks</strong><br>Games won (%): 51.7<br>Close games won (%): 42.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612760/" style="--x: 54.50%; --y: 0.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Oklahoma City Thunder</strong><br>Games won (%): 53.6<br>Close games won (%): 0.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612753/" style="--x: 54.50%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Orlando Magic</strong><br>Games won (%): 53.6<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612755/" style="--x: 69.38%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Philadelphia 76ers</strong><br>Games won (%): 65.5<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612756/" style="--x: 52.12%; --y: 50.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Phoenix Suns</strong><br>Games won (%): 51.7<br>Close games won (%): 50.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612757/" style="--x: 60.75%; --y: 33.30%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Portland Trail Blazers</strong><br>Games won (%): 58.6<br>Close games won (%): 33.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612758/" style="--x: 5.38%; --y: 66.70%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Sacramento Kings</strong><br>Games won (%): 14.3<br>Close games won (%): 66.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612759/" style="--x: 88.25%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>San Antonio Spurs</strong><br>Games won (%): 80.6<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612761/" style="--x: 41.12%; --y: 100.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Toronto Raptors</strong><br>Games won (%): 42.9<br>Close games won (%): 100.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612762/" style="--x: 16.62%; --y: 66.70%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Utah Jazz</strong><br>Games won (%): 23.3<br>Close games won (%): 66.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612764/" style="--x: 30.63%; --y: 75.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Washington Wizards</strong><br>Games won (%): 34.5<br>Close games won (%): 75.0</span>
+  </a>
+  
+</div>
+<p class="graph-label graph-label-x">Games won (%) →</p>
+
+</section>
+<section class="graph-related">
+  <h2>Related graphs</h2>
+  <nav class="picker" aria-label="Related graphs">
+    
+    <a href="/nba_stats/graphs/free-throws/">Free throws</a>
+    
+    <a href="/nba_stats/graphs/turnover-battle/">Turnover battle</a>
+    
+  </nav>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

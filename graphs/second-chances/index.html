@@ -1,0 +1,255 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Rebounds and turnovers · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/graphs/">‹ All graphs</a>
+  <header class="page-header">
+    <h1>Rebounds and turnovers</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="picker" aria-label="Graph to show">
+  
+  <a href="/nba_stats/graphs/rebounding/">Rebounding</a>
+  
+  <a href="/nba_stats/graphs/best-rebounders/">Best rebounding teams</a>
+  
+  <a href="/nba_stats/graphs/second-chances/" aria-current="page">Second chances</a>
+  
+  <a href="/nba_stats/graphs/turnover-battle/">Turnover battle</a>
+  
+  <a href="/nba_stats/graphs/turnover-points/">Points from turnovers</a>
+  
+</nav>
+<section class="graph">
+  <h2>Second chances</h2>
+  <p class="section-note">Points right after an offensive rebound: who scores them, and who gives them up?
+    The two lines inside are the league average.
+    Point at a logo, or tap it, for its numbers. Then click it for the team's page.
+    </p>
+  
+<p class="graph-label">↑ Second-chance points allowed per game (fewer is better)</p>
+<div class="graph-plot">
+  <span class="graph-tick-x" style="--x: 0.00%">11</span><span class="graph-tick-x" style="--x: 11.11%">12</span><span class="graph-tick-x" style="--x: 22.22%">13</span><span class="graph-tick-x" style="--x: 33.33%">14</span><span class="graph-tick-x" style="--x: 44.44%">15</span><span class="graph-tick-x" style="--x: 55.56%">16</span><span class="graph-tick-x" style="--x: 66.67%">17</span><span class="graph-tick-x" style="--x: 77.78%">18</span><span class="graph-tick-x" style="--x: 88.89%">19</span><span class="graph-tick-x" style="--x: 100.00%">20</span>
+  <span class="graph-tick-y" style="--y: 100.00%">11</span><span class="graph-tick-y" style="--y: 85.71%">12</span><span class="graph-tick-y" style="--y: 71.43%">13</span><span class="graph-tick-y" style="--y: 57.14%">14</span><span class="graph-tick-y" style="--y: 42.86%">15</span><span class="graph-tick-y" style="--y: 28.57%">16</span><span class="graph-tick-y" style="--y: 14.29%">17</span><span class="graph-tick-y" style="--y: -0.00%">18</span>
+  <span class="graph-average-x" style="--x: 48.04%"></span>
+  <span class="graph-average-y" style="--y: 38.14%"></span>
+  <span class="graph-corner">Gives up few</span><span class="graph-corner">Good at both</span><span class="graph-corner">Struggling at both</span><span class="graph-corner">Scores many</span>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612737/" style="--x: 64.44%; --y: 41.43%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Atlanta Hawks</strong><br>Second-chance points per game: 16.8<br>Second-chance points allowed per game (fewer is better): 15.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612738/" style="--x: 54.44%; --y: 42.86%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Boston Celtics</strong><br>Second-chance points per game: 15.9<br>Second-chance points allowed per game (fewer is better): 15.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612751/" style="--x: 55.56%; --y: 45.71%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Brooklyn Nets</strong><br>Second-chance points per game: 16.0<br>Second-chance points allowed per game (fewer is better): 14.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612766/" style="--x: 88.89%; --y: 72.86%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Charlotte Hornets</strong><br>Second-chance points per game: 19.0<br>Second-chance points allowed per game (fewer is better): 12.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612741/" style="--x: 41.11%; --y: 14.29%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Chicago Bulls</strong><br>Second-chance points per game: 14.7<br>Second-chance points allowed per game (fewer is better): 17.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612739/" style="--x: 18.89%; --y: 22.86%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Cleveland Cavaliers</strong><br>Second-chance points per game: 12.7<br>Second-chance points allowed per game (fewer is better): 16.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612742/" style="--x: 58.89%; --y: 25.71%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Dallas Mavericks</strong><br>Second-chance points per game: 16.3<br>Second-chance points allowed per game (fewer is better): 16.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612743/" style="--x: 43.33%; --y: 30.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612743/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Denver Nuggets</strong><br>Second-chance points per game: 14.9<br>Second-chance points allowed per game (fewer is better): 15.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612765/" style="--x: 36.67%; --y: 14.29%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Detroit Pistons</strong><br>Second-chance points per game: 14.3<br>Second-chance points allowed per game (fewer is better): 17.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612744/" style="--x: 65.56%; --y: 48.57%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Golden State Warriors</strong><br>Second-chance points per game: 16.9<br>Second-chance points allowed per game (fewer is better): 14.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612745/" style="--x: 57.78%; --y: 45.71%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Houston Rockets</strong><br>Second-chance points per game: 16.2<br>Second-chance points allowed per game (fewer is better): 14.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612754/" style="--x: 14.44%; --y: 27.14%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Indiana Pacers</strong><br>Second-chance points per game: 12.3<br>Second-chance points allowed per game (fewer is better): 16.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612746/" style="--x: 13.33%; --y: 30.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>LA Clippers</strong><br>Second-chance points per game: 12.2<br>Second-chance points allowed per game (fewer is better): 15.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612747/" style="--x: 57.78%; --y: 17.14%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Los Angeles Lakers</strong><br>Second-chance points per game: 16.2<br>Second-chance points allowed per game (fewer is better): 16.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612763/" style="--x: 61.11%; --y: 54.29%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Memphis Grizzlies</strong><br>Second-chance points per game: 16.5<br>Second-chance points allowed per game (fewer is better): 14.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612748/" style="--x: 48.89%; --y: 61.43%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Miami Heat</strong><br>Second-chance points per game: 15.4<br>Second-chance points allowed per game (fewer is better): 13.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612749/" style="--x: 45.56%; --y: 24.29%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Milwaukee Bucks</strong><br>Second-chance points per game: 15.1<br>Second-chance points allowed per game (fewer is better): 16.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612750/" style="--x: 60.00%; --y: 52.86%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Minnesota Timberwolves</strong><br>Second-chance points per game: 16.4<br>Second-chance points allowed per game (fewer is better): 14.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612740/" style="--x: 43.33%; --y: 20.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New Orleans Pelicans</strong><br>Second-chance points per game: 14.9<br>Second-chance points allowed per game (fewer is better): 16.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612752/" style="--x: 41.11%; --y: 55.71%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New York Knicks</strong><br>Second-chance points per game: 14.7<br>Second-chance points allowed per game (fewer is better): 14.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612760/" style="--x: 58.89%; --y: 17.14%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Oklahoma City Thunder</strong><br>Second-chance points per game: 16.3<br>Second-chance points allowed per game (fewer is better): 16.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612753/" style="--x: 57.78%; --y: 87.14%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Orlando Magic</strong><br>Second-chance points per game: 16.2<br>Second-chance points allowed per game (fewer is better): 11.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612755/" style="--x: 23.33%; --y: 21.43%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Philadelphia 76ers</strong><br>Second-chance points per game: 13.1<br>Second-chance points allowed per game (fewer is better): 16.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612756/" style="--x: 36.67%; --y: 10.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Phoenix Suns</strong><br>Second-chance points per game: 14.3<br>Second-chance points allowed per game (fewer is better): 17.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612757/" style="--x: 47.78%; --y: 52.86%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Portland Trail Blazers</strong><br>Second-chance points per game: 15.3<br>Second-chance points allowed per game (fewer is better): 14.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612758/" style="--x: 35.56%; --y: 20.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Sacramento Kings</strong><br>Second-chance points per game: 14.2<br>Second-chance points allowed per game (fewer is better): 16.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612759/" style="--x: 66.67%; --y: 81.43%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>San Antonio Spurs</strong><br>Second-chance points per game: 17.0<br>Second-chance points allowed per game (fewer is better): 12.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612761/" style="--x: 67.78%; --y: 31.43%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Toronto Raptors</strong><br>Second-chance points per game: 17.1<br>Second-chance points allowed per game (fewer is better): 15.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612762/" style="--x: 37.78%; --y: 37.14%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Utah Jazz</strong><br>Second-chance points per game: 14.4<br>Second-chance points allowed per game (fewer is better): 15.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612764/" style="--x: 37.78%; --y: 38.57%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Washington Wizards</strong><br>Second-chance points per game: 14.4<br>Second-chance points allowed per game (fewer is better): 15.3</span>
+  </a>
+  
+</div>
+<p class="graph-label graph-label-x">Second-chance points per game →</p>
+
+</section>
+<section class="graph-related">
+  <h2>Related graphs</h2>
+  <nav class="picker" aria-label="Related graphs">
+    
+    <a href="/nba_stats/graphs/easy-points/">Easy points</a>
+    
+    <a href="/nba_stats/graphs/easy-points-allowed/">Easy points allowed</a>
+    
+  </nav>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

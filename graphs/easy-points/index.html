@@ -1,0 +1,255 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Offense · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/graphs/">‹ All graphs</a>
+  <header class="page-header">
+    <h1>Offense</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="picker" aria-label="Graph to show">
+  
+  <a href="/nba_stats/graphs/best-offenses/">Best offenses</a>
+  
+  <a href="/nba_stats/graphs/shots-turnovers/">Shooting vs. turnovers</a>
+  
+  <a href="/nba_stats/graphs/ball-control/">Assists vs. turnovers</a>
+  
+  <a href="/nba_stats/graphs/easy-points/" aria-current="page">Easy points</a>
+  
+</nav>
+<section class="graph">
+  <h2>Easy points</h2>
+  <p class="section-note">Who scores close to the basket, and who scores before the defense is ready?
+    The two lines inside are the league average.
+    Point at a logo, or tap it, for its numbers. Then click it for the team's page.
+    </p>
+  
+<p class="graph-label">↑ Fast-break points per game</p>
+<div class="graph-plot">
+  <span class="graph-tick-x" style="--x: 0.00%">38</span><span class="graph-tick-x" style="--x: 12.50%">40</span><span class="graph-tick-x" style="--x: 25.00%">42</span><span class="graph-tick-x" style="--x: 37.50%">44</span><span class="graph-tick-x" style="--x: 50.00%">46</span><span class="graph-tick-x" style="--x: 62.50%">48</span><span class="graph-tick-x" style="--x: 75.00%">50</span><span class="graph-tick-x" style="--x: 87.50%">52</span><span class="graph-tick-x" style="--x: 100.00%">54</span>
+  <span class="graph-tick-y" style="--y: 0.00%">9</span><span class="graph-tick-y" style="--y: 10.00%">10</span><span class="graph-tick-y" style="--y: 20.00%">11</span><span class="graph-tick-y" style="--y: 30.00%">12</span><span class="graph-tick-y" style="--y: 40.00%">13</span><span class="graph-tick-y" style="--y: 50.00%">14</span><span class="graph-tick-y" style="--y: 60.00%">15</span><span class="graph-tick-y" style="--y: 70.00%">16</span><span class="graph-tick-y" style="--y: 80.00%">17</span><span class="graph-tick-y" style="--y: 90.00%">18</span><span class="graph-tick-y" style="--y: 100.00%">19</span>
+  <span class="graph-average-x" style="--x: 54.44%"></span>
+  <span class="graph-average-y" style="--y: 47.67%"></span>
+  <span class="graph-corner">Fast breaks only</span><span class="graph-corner">Plenty of both</span><span class="graph-corner">Few of either</span><span class="graph-corner">Paint only</span>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612737/" style="--x: 73.75%; --y: 84.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Atlanta Hawks</strong><br>Points in the paint per game: 49.8<br>Fast-break points per game: 17.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612738/" style="--x: 8.12%; --y: 17.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Boston Celtics</strong><br>Points in the paint per game: 39.3<br>Fast-break points per game: 10.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612751/" style="--x: 12.50%; --y: 20.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Brooklyn Nets</strong><br>Points in the paint per game: 40.0<br>Fast-break points per game: 11.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612766/" style="--x: 5.00%; --y: 6.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Charlotte Hornets</strong><br>Points in the paint per game: 38.8<br>Fast-break points per game: 9.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612741/" style="--x: 67.50%; --y: 56.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Chicago Bulls</strong><br>Points in the paint per game: 48.8<br>Fast-break points per game: 14.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612739/" style="--x: 56.25%; --y: 28.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Cleveland Cavaliers</strong><br>Points in the paint per game: 47.0<br>Fast-break points per game: 11.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612742/" style="--x: 81.25%; --y: 88.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Dallas Mavericks</strong><br>Points in the paint per game: 51.0<br>Fast-break points per game: 17.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612743/" style="--x: 73.75%; --y: 43.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612743/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Denver Nuggets</strong><br>Points in the paint per game: 49.8<br>Fast-break points per game: 13.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612765/" style="--x: 49.37%; --y: 80.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Detroit Pistons</strong><br>Points in the paint per game: 45.9<br>Fast-break points per game: 17.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612744/" style="--x: 41.25%; --y: 24.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Golden State Warriors</strong><br>Points in the paint per game: 44.6<br>Fast-break points per game: 11.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612745/" style="--x: 81.25%; --y: 69.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Houston Rockets</strong><br>Points in the paint per game: 51.0<br>Fast-break points per game: 15.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612754/" style="--x: 81.88%; --y: 48.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Indiana Pacers</strong><br>Points in the paint per game: 51.1<br>Fast-break points per game: 13.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612746/" style="--x: 27.50%; --y: 46.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>LA Clippers</strong><br>Points in the paint per game: 42.4<br>Fast-break points per game: 13.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612747/" style="--x: 63.13%; --y: 72.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Los Angeles Lakers</strong><br>Points in the paint per game: 48.1<br>Fast-break points per game: 16.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612763/" style="--x: 62.50%; --y: 49.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Memphis Grizzlies</strong><br>Points in the paint per game: 48.0<br>Fast-break points per game: 13.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612748/" style="--x: 61.87%; --y: 59.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Miami Heat</strong><br>Points in the paint per game: 47.9<br>Fast-break points per game: 14.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612749/" style="--x: 36.87%; --y: 41.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Milwaukee Bucks</strong><br>Points in the paint per game: 43.9<br>Fast-break points per game: 13.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612750/" style="--x: 83.75%; --y: 82.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Minnesota Timberwolves</strong><br>Points in the paint per game: 51.4<br>Fast-break points per game: 17.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612740/" style="--x: 90.62%; --y: 70.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New Orleans Pelicans</strong><br>Points in the paint per game: 52.5<br>Fast-break points per game: 16.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612752/" style="--x: 10.00%; --y: 26.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New York Knicks</strong><br>Points in the paint per game: 39.6<br>Fast-break points per game: 11.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612760/" style="--x: 86.87%; --y: 20.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Oklahoma City Thunder</strong><br>Points in the paint per game: 51.9<br>Fast-break points per game: 11.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612753/" style="--x: 35.63%; --y: 31.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Orlando Magic</strong><br>Points in the paint per game: 43.7<br>Fast-break points per game: 12.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612755/" style="--x: 53.75%; --y: 73.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Philadelphia 76ers</strong><br>Points in the paint per game: 46.6<br>Fast-break points per game: 16.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612756/" style="--x: 48.13%; --y: 37.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Phoenix Suns</strong><br>Points in the paint per game: 45.7<br>Fast-break points per game: 12.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612757/" style="--x: 42.50%; --y: 25.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Portland Trail Blazers</strong><br>Points in the paint per game: 44.8<br>Fast-break points per game: 11.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612758/" style="--x: 54.38%; --y: 55.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Sacramento Kings</strong><br>Points in the paint per game: 46.7<br>Fast-break points per game: 14.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612759/" style="--x: 77.50%; --y: 82.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>San Antonio Spurs</strong><br>Points in the paint per game: 50.4<br>Fast-break points per game: 17.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612761/" style="--x: 70.62%; --y: 54.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Toronto Raptors</strong><br>Points in the paint per game: 49.3<br>Fast-break points per game: 14.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612762/" style="--x: 46.25%; --y: 14.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Utah Jazz</strong><br>Points in the paint per game: 45.4<br>Fast-break points per game: 10.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612764/" style="--x: 49.37%; --y: 31.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Washington Wizards</strong><br>Points in the paint per game: 45.9<br>Fast-break points per game: 12.1</span>
+  </a>
+  
+</div>
+<p class="graph-label graph-label-x">Points in the paint per game →</p>
+
+</section>
+<section class="graph-related">
+  <h2>Related graphs</h2>
+  <nav class="picker" aria-label="Related graphs">
+    
+    <a href="/nba_stats/graphs/easy-points-allowed/">Easy points allowed</a>
+    
+    <a href="/nba_stats/graphs/paint-threes/">Paint vs. 3s</a>
+    
+    <a href="/nba_stats/graphs/pace/">Pace vs. offense</a>
+    
+  </nav>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

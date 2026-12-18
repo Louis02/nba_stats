@@ -1,0 +1,47 @@
+{% from "tabs.html" import main_tabs %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{% block title %}{% endblock %} · NBA Stats</title>
+  <meta name="theme-color" content="">
+  {% if online %}<meta name="robots" content="noindex">{% endif %}
+  <link rel="icon" href="{{ url_for('static', filename='icon.png') }}">
+  {# Where the logos and photos come from. Connecting early shows them sooner. #}
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="{{ url_for('static', filename='theme.js') }}"></script>
+  <script src="{{ url_for('static', filename='tables.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='touch.js') }}" defer></script>
+  {# For "Add to Home Screen" on an iPhone: opens like an app, without Safari's bars. #}
+  <link rel="manifest" href="{{ url_for('static', filename='manifest.json') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='icon.png') }}">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  {% block back %}{% endblock %}
+  <header class="page-header">
+    <h1>{{ self.title() }}</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    {% if online %}
+    {# Kept in a file of its own, so that a page is only uploaded again when its stats change. #}
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("{{ url_for('static', filename='updated.txt') }}").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    {% elif status %}
+    <p class="status{% if status.stale %} status-stale{% endif %}">
+      {% if status.stale %}NBA.com isn't answering. Showing stats saved{% else %}Updated{% endif %}
+      {{ status.updated.strftime("%b %-d, %-I:%M %p") }}{% if status.refreshing and not status.stale %} · Getting the latest…{% endif %}
+    </p>
+    {% endif %}
+  </header>
+  {# A page under another tab than Teams sets main_tab. #}
+  {{ main_tabs(main_tab|default("teams")) }}
+  <main>{% block content %}{% endblock %}</main>
+  <footer>{% block source %}Stats from NBA.com{% endblock %}</footer>
+  {% if status and status.refreshing %}
+  <script>window.reloadTimer = setTimeout(() => location.reload(), 1500)</script>
+  {% endif %}
+</body>
+</html>

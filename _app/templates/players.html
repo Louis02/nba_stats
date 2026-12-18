@@ -1,0 +1,17 @@
+{# Players as cards with their picture, each opening their page. A note says why they're out. #}
+{% macro player_list(players) %}
+<ul class="players">
+  {% for player in players %}
+  <li>
+    <a class="player" href="{{ url_for('player', player_id=player.id) }}">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/{{ player.id }}.png" alt="">
+      <span class="player-name">
+        {{ player.name }}
+        {% if player.number %}<span class="player-number">#{{ player.number }}</span>{% endif %}
+        {% if player.note %}<span class="player-note">{{ player.note }}</span>{% endif %}
+      </span>
+    </a>
+  </li>
+  {% endfor %}
+</ul>
+{% endmacro %}

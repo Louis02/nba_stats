@@ -1,0 +1,508 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2022-23 team rankings: W-L · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+
+
+  <header class="page-header">
+    <h1>2022-23 team rankings: W-L</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="tabs">
+  
+  
+  <a href="/nba_stats/rankings/players/2022-23/PTS/">Player stats</a>
+  
+  
+  <a href="/nba_stats/rankings/teams/2022-23/PTS/" aria-current="page">Team stats</a>
+  
+</nav>
+
+<form class="day-picker">
+  <select aria-label="Season" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/rankings/teams/2026-27/W-L/">2026-27 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2025-26/W-L/">2025-26 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2024-25/W-L/">2024-25 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2023-24/W-L/">2023-24 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2022-23/W-L/" selected>2022-23 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2021-22/W-L/">2021-22 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2020-21/W-L/">2020-21 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2019-20/W-L/">2019-20 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2018-19/W-L/">2018-19 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2017-18/W-L/">2017-18 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2016-17/W-L/">2016-17 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2015-16/W-L/">2015-16 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2014-15/W-L/">2014-15 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2013-14/W-L/">2013-14 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2012-13/W-L/">2012-13 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2011-12/W-L/">2011-12 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2010-11/W-L/">2010-11 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2009-10/W-L/">2009-10 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2008-09/W-L/">2008-09 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2007-08/W-L/">2007-08 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2006-07/W-L/">2006-07 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2005-06/W-L/">2005-06 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2004-05/W-L/">2004-05 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2003-04/W-L/">2003-04 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2002-03/W-L/">2002-03 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2001-02/W-L/">2001-02 season</option>
+    
+    <option value="/nba_stats/rankings/teams/2000-01/W-L/">2000-01 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1999-00/W-L/">1999-00 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1998-99/W-L/">1998-99 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1997-98/W-L/">1997-98 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1996-97/W-L/">1996-97 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1995-96/W-L/">1995-96 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1994-95/W-L/">1994-95 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1993-94/W-L/">1993-94 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1992-93/W-L/">1992-93 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1991-92/W-L/">1991-92 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1990-91/W-L/">1990-91 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1989-90/W-L/">1989-90 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1988-89/W-L/">1988-89 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1987-88/W-L/">1987-88 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1986-87/W-L/">1986-87 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1985-86/W-L/">1985-86 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1984-85/W-L/">1984-85 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1983-84/W-L/">1983-84 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1982-83/W-L/">1982-83 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1981-82/W-L/">1981-82 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1980-81/W-L/">1980-81 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1979-80/W-L/">1979-80 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1978-79/W-L/">1978-79 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1977-78/W-L/">1977-78 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1976-77/W-L/">1976-77 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1975-76/W-L/">1975-76 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1974-75/W-L/">1974-75 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1973-74/W-L/">1973-74 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1972-73/W-L/">1972-73 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1971-72/W-L/">1971-72 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1970-71/W-L/">1970-71 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1969-70/W-L/">1969-70 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1968-69/W-L/">1968-69 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1967-68/W-L/">1967-68 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1966-67/W-L/">1966-67 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1965-66/W-L/">1965-66 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1964-65/W-L/">1964-65 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1963-64/W-L/">1963-64 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1962-63/W-L/">1962-63 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1961-62/W-L/">1961-62 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1960-61/W-L/">1960-61 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1959-60/W-L/">1959-60 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1958-59/W-L/">1958-59 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1957-58/W-L/">1957-58 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1956-57/W-L/">1956-57 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1955-56/W-L/">1955-56 season</option>
+    
+    <option value="/nba_stats/rankings/teams/1954-55/W-L/">1954-55 season</option>
+    
+    <option>1953-54 season</option>
+    
+    <option>1952-53 season</option>
+    
+    <option>1951-52 season</option>
+    
+    <option>1950-51 season</option>
+    
+    <option>1949-50 season</option>
+    
+    <option>1948-49 season</option>
+    
+    <option>1947-48 season</option>
+    
+    <option>1946-47 season</option>
+    
+  </select>
+</form>
+<nav class="picker" aria-label="Stat to rank by">
+  
+  <a href="/nba_stats/rankings/teams/2022-23/W-L/" aria-current="page">W-L</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/PTS/">PTS</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/REB/">REB</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/AST/">AST</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/STL/">STL</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/BLK/">BLK</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/TOV/">TOV</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/3P%25/">3P%</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/Offense/">Offense</a>
+  
+  <a href="/nba_stats/rankings/teams/2022-23/Defense/">Defense</a>
+  
+</nav>
+
+
+
+<section class="player-section">
+  <h2>Every team</h2>
+  
+  <p class="section-note">Regular season, highest first.
+    
+    
+    
+  </p>
+  <div class="seasons">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th class="ranking-name">Team</th><th>W-L</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr id="row-1610612749">
+          <td>1</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612749/stats/">Milwaukee Bucks</a></td>
+          <td><strong>58-24</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612738">
+          <td>2</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612738/stats/">Boston Celtics</a></td>
+          <td><strong>57-25</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612755">
+          <td>3</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612755/stats/">Philadelphia 76ers</a></td>
+          <td><strong>54-28</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612743">
+          <td>4</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612743/stats/">Denver Nuggets</a></td>
+          <td><strong>53-29</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612739">
+          <td>5</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612739/stats/">Cleveland Cavaliers</a></td>
+          <td><strong>51-31</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612763">
+          <td>5</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612763/stats/">Memphis Grizzlies</a></td>
+          <td><strong>51-31</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612758">
+          <td>7</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612758/stats/">Sacramento Kings</a></td>
+          <td><strong>48-34</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612752">
+          <td>8</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612752/stats/">New York Knicks</a></td>
+          <td><strong>47-35</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612751">
+          <td>9</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612751/stats/">Brooklyn Nets</a></td>
+          <td><strong>45-37</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612756">
+          <td>9</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612756/stats/">Phoenix Suns</a></td>
+          <td><strong>45-37</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612744">
+          <td>11</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612744/stats/">Golden State Warriors</a></td>
+          <td><strong>44-38</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612746">
+          <td>11</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612746/stats/">LA Clippers</a></td>
+          <td><strong>44-38</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612748">
+          <td>11</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612748/stats/">Miami Heat</a></td>
+          <td><strong>44-38</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612747">
+          <td>14</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612747/stats/">Los Angeles Lakers</a></td>
+          <td><strong>43-39</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612750">
+          <td>15</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612750/stats/">Minnesota Timberwolves</a></td>
+          <td><strong>42-40</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612740">
+          <td>15</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612740/stats/">New Orleans Pelicans</a></td>
+          <td><strong>42-40</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612737">
+          <td>17</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612737/stats/">Atlanta Hawks</a></td>
+          <td><strong>41-41</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612761">
+          <td>17</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612761/stats/">Toronto Raptors</a></td>
+          <td><strong>41-41</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612741">
+          <td>19</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612741/stats/">Chicago Bulls</a></td>
+          <td><strong>40-42</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612760">
+          <td>19</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612760/stats/">Oklahoma City Thunder</a></td>
+          <td><strong>40-42</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612742">
+          <td>21</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612742/stats/">Dallas Mavericks</a></td>
+          <td><strong>38-44</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612762">
+          <td>22</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612762/stats/">Utah Jazz</a></td>
+          <td><strong>37-45</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612754">
+          <td>23</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612754/stats/">Indiana Pacers</a></td>
+          <td><strong>35-47</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612764">
+          <td>23</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612764/stats/">Washington Wizards</a></td>
+          <td><strong>35-47</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612753">
+          <td>25</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612753/stats/">Orlando Magic</a></td>
+          <td><strong>34-48</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612757">
+          <td>26</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612757/stats/">Portland Trail Blazers</a></td>
+          <td><strong>33-49</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612766">
+          <td>27</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612766/stats/">Charlotte Hornets</a></td>
+          <td><strong>27-55</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612745">
+          <td>28</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612745/stats/">Houston Rockets</a></td>
+          <td><strong>22-60</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612759">
+          <td>28</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612759/stats/">San Antonio Spurs</a></td>
+          <td><strong>22-60</strong></td>
+          
+        </tr>
+        
+        <tr id="row-1610612765">
+          <td>30</td>
+          <td class="ranking-name"><a href="/nba_stats/team/1610612765/stats/">Detroit Pistons</a></td>
+          <td><strong>17-65</strong></td>
+          
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+<script>
+  // Seasons that aren't in the copy yet have no page to go to.
+  for (const season of document.querySelectorAll("option:not([value])")) season.remove();
+
+  // The copy has one page per ranking, so the phone points out the chosen player or team itself.
+  const row = document.getElementById("row-" + new URLSearchParams(location.search).get("selected"));
+  row?.classList.add("ranking-highlight");
+  row?.scrollIntoView({ block: "center" });
+</script>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

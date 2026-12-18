@@ -1,0 +1,45 @@
+{% extends "team_tabs.html" %}
+{% from "salary.html" import millions, salary_credit %}
+{% block source %}{{ salary_credit() }}{% endblock %}
+
+{% block tab %}
+{# The stack and the lines share one scale, with a little room above the highest. #}
+{% set top = [team.payroll, team.active, team.limits.values()|max]|max * 1.04 %}
+<section class="player-section">
+  <h2>{{ team.season }} salaries: {{ millions(team.payroll) }}</h2>
+  <p class="section-note">
+    {% if team.rest %}The grey box is the rest of the payroll, mostly players who left but still count. {% endif -%}
+    {% if team.apron_payroll > team.payroll %}The aprons also count possible bonuses, which makes it {{ millions(team.apron_payroll) }} for those. {% endif -%}
+    Click a player for their contract.</p>
+  <div class="salaries">
+    <div class="salary-plot">
+      <div class="salary-stack">
+        {% if team.rest %}
+        <p class="salary-rest" title="The rest: {{ millions(team.rest) }}" style="height: {{ "%.2f%%"|format(team.rest / top * 100) }}">
+          {%- if team.rest / top >= 0.03 %}<span>The rest</span><span>{{ millions(team.rest) }}</span>{% endif -%}
+        </p>
+        {% endif %}
+        {% for player in team.paid %}
+        <a href="{{ url_for('player', player_id=player.id) }}" title="{{ player.name }}: {{ millions(player.salary) }}" style="height: {{ "%.2f%%"|format(player.salary / top * 100) }}">
+          {%- if player.salary / top >= 0.03 %}<span>{{ player.name }}</span><span>{{ millions(player.salary) }}</span>{% endif -%}
+        </a>
+        {% endfor %}
+      </div>
+      {% for label, limit in team.limits.items() %}
+      <p class="salary-line" style="bottom: {{ "%.2f%%"|format(limit / top * 100) }}"><span>{{ label }} {{ millions(limit) }}</span></p>
+      {% endfor %}
+    </div>
+    <ol class="facts">
+      {% for player in team.paid %}
+      <li><a href="{{ url_for('player', player_id=player.id) }}">{{ player.name }}</a> <strong>{{ millions(player.salary) }}</strong></li>
+      {% endfor %}
+      {% if team.rest %}<li>The rest <strong>{{ millions(team.rest) }}</strong></li>{% endif %}
+      <li><strong>Total</strong> <strong>{{ millions(team.payroll) }}</strong></li>
+    </ol>
+  </div>
+  {% if team.two_way %}
+  <p class="salary-two-way">On two-way contracts, which don't count:
+    {% for player in team.two_way %}<a class="facts-link" href="{{ url_for('player', player_id=player.id) }}">{{ player.name }}</a>{{ "" if loop.last else ", " }}{% endfor %}.</p>
+  {% endif %}
+</section>
+{% endblock %}
