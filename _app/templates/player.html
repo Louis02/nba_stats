@@ -1,0 +1,57 @@
+{% extends "player_tabs.html" %}
+
+{% from "salary.html" import millions, salary_credit %}
+{% block source %}Stats from NBA.com. {{ salary_credit() }}{% endblock %}
+
+{% block tab %}
+<dl class="facts">
+  {% for label, text in player.facts.items() %}
+  <div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>
+  {% endfor %}
+</dl>
+
+{% if player.team_id %}
+<section class="player-section">
+  <h2>Contract</h2>
+  {% if player.contract and player.contract.years %}
+  <dl class="facts">
+    <div><dt>Years left</dt><dd>{{ player.contract.years|length }}, counting this season</dd></div>
+    {% for year in player.contract.years %}
+    <div><dt>{{ year.season }}</dt><dd>{{ millions(year.salary) }}{% if year.remark %} ({{ year.remark }}){% endif %}</dd></div>
+    {% endfor %}
+    {% if player.contract.free_agent %}
+    <div><dt>{{ player.contract.free_agent }}</dt><dd>Free agent</dd></div>
+    {% endif %}
+  </dl>
+  {% else %}
+  <p>{{ "On a two-way contract, shared with the team's G League team." if player.contract else "No contract listed." }}</p>
+  {% endif %}
+</section>
+{% endif %}
+
+{% if player.seasons %}
+{% set latest = player.seasons|last %}
+<section class="player-section">
+  <h2>{{ latest.season }} averages</h2>
+  <p class="section-note">{% if player.ranks %}The # is this player's place in the league. {% endif %}
+    {%- if player.ranks and none in player.ranks.values() %}Unranked means not enough games, minutes or made shots. {% endif -%}
+    Click a stat for the full rankings.</p>
+  {{ stat_tiles(latest.stats, latest.season) }}
+</section>
+
+<section class="player-section">
+  <h2>Teams</h2>
+  <ol class="facts">
+    {% for stretch in player.teams|reverse %}
+    <li><strong>{{ stretch.team }}</strong>
+      {{ stretch.first }}{% if stretch.last != stretch.first %} to {{ stretch.last }}{% endif %}</li>
+    {% endfor %}
+  </ol>
+</section>
+{% else %}
+<section class="player-section">
+  <h2>No stats yet</h2>
+  <p>{{ player.name }} hasn't played in an NBA regular season game yet.</p>
+</section>
+{% endif %}
+{% endblock %}

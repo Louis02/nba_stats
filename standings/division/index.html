@@ -1,0 +1,389 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Teams · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=3ad01719">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>Teams</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/standings/division/" aria-current="page">Division</a>
+  
+  <a href="/nba_stats/">Conference</a>
+  
+  <a href="/nba_stats/standings/league/">League</a>
+  
+</nav>
+
+<div class="conferences conferences-division">
+  
+  <section class="conference conference-west">
+    <h2>Western Conference</h2>
+    
+    <h3>Northwest</h3>
+    <ul class="teams">
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612750/">
+          <span class="team-place">1</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Minnesota</span> Timberwolves</span>
+          <span class="team-record">21-11</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612743/">
+          <span class="team-place">2</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612743/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Denver</span> Nuggets</span>
+          <span class="team-record">17-12</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612757/">
+          <span class="team-place">3</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Portland</span> Trail Blazers</span>
+          <span class="team-record">17-14</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612760/">
+          <span class="team-place">4</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Oklahoma City</span> Thunder</span>
+          <span class="team-record">17-14</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612762/">
+          <span class="team-place">5</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Utah</span> Jazz</span>
+          <span class="team-record">8-23</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+    <h3>Pacific</h3>
+    <ul class="teams">
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612747/">
+          <span class="team-place">1</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Los Angeles</span> Lakers</span>
+          <span class="team-record">23-8</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612756/">
+          <span class="team-place">2</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Phoenix</span> Suns</span>
+          <span class="team-record">15-15</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612744/">
+          <span class="team-place">3</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Golden State</span> Warriors</span>
+          <span class="team-record">15-16</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612746/">
+          <span class="team-place">4</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">LA</span> Clippers</span>
+          <span class="team-record">6-23</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612758/">
+          <span class="team-place">5</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Sacramento</span> Kings</span>
+          <span class="team-record">4-25</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+    <h3>Southwest</h3>
+    <ul class="teams">
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612759/">
+          <span class="team-place">1</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">San Antonio</span> Spurs</span>
+          <span class="team-record">27-6</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612745/">
+          <span class="team-place">2</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Houston</span> Rockets</span>
+          <span class="team-record">22-8</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612763/">
+          <span class="team-place">3</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Memphis</span> Grizzlies</span>
+          <span class="team-record">21-11</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612742/">
+          <span class="team-place">4</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Dallas</span> Mavericks</span>
+          <span class="team-record">18-11</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612740/">
+          <span class="team-place">5</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">New Orleans</span> Pelicans</span>
+          <span class="team-record">8-24</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+  </section>
+  
+  <section class="conference conference-east">
+    <h2>Eastern Conference</h2>
+    
+    <h3>Atlantic</h3>
+    <ul class="teams">
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612738/">
+          <span class="team-place">1</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Boston</span> Celtics</span>
+          <span class="team-record">23-8</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612755/">
+          <span class="team-place">2</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Philadelphia</span> 76ers</span>
+          <span class="team-record">20-11</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612752/">
+          <span class="team-place">3</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">New York</span> Knicks</span>
+          <span class="team-record">15-16</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612761/">
+          <span class="team-place">4</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Toronto</span> Raptors</span>
+          <span class="team-record">12-18</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612751/">
+          <span class="team-place">5</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Brooklyn</span> Nets</span>
+          <span class="team-record">11-19</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+    <h3>Central</h3>
+    <ul class="teams">
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612765/">
+          <span class="team-place">1</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Detroit</span> Pistons</span>
+          <span class="team-record">17-13</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612739/">
+          <span class="team-place">2</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Cleveland</span> Cavaliers</span>
+          <span class="team-record">14-17</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612741/">
+          <span class="team-place">3</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Chicago</span> Bulls</span>
+          <span class="team-record">13-17</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612754/">
+          <span class="team-place">4</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Indiana</span> Pacers</span>
+          <span class="team-record">13-17</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612749/">
+          <span class="team-place">5</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Milwaukee</span> Bucks</span>
+          <span class="team-record">5-27</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+    <h3>Southeast</h3>
+    <ul class="teams">
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612748/">
+          <span class="team-place">1</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Miami</span> Heat</span>
+          <span class="team-record">20-11</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612737/">
+          <span class="team-place">2</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Atlanta</span> Hawks</span>
+          <span class="team-record">18-12</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612753/">
+          <span class="team-place">3</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Orlando</span> Magic</span>
+          <span class="team-record">15-14</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612766/">
+          <span class="team-place">4</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Charlotte</span> Hornets</span>
+          <span class="team-record">12-18</span>
+        </a>
+      </li>
+      
+      <li>
+        <a class="team" href="/nba_stats/team/1610612764/">
+          <span class="team-place">5</span>
+          <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+          <span class="team-name"><span class="team-city">Washington</span> Wizards</span>
+          <span class="team-record">12-20</span>
+        </a>
+      </li>
+      
+    </ul>
+    
+  </section>
+  
+</div>
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

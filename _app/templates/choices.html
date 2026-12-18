@@ -1,0 +1,26 @@
+{# What there is to choose from on both the Graphs and the Search tab. #}
+
+{# Every stat, in groups. Where its history is goes along: this season game by game, and season by season. #}
+{% macro stat_options(kind, stats, history) %}
+{% for group, names in stats.items() %}
+<optgroup label="{{ group }}">
+  {% for name, stat in names.items() %}
+  <option value="{{ name }}"
+    {%- for span in ("games", "seasons") if name in history[span] %} data-{{ span }}="{{ url_for('graph_history', kind=kind, span=span, stat=name) }}"{% endfor %}>{{ stat.label }}</option>
+  {% endfor %}
+</optgroup>
+{% endfor %}
+{% endmacro %}
+
+{# Every season that is saved, each with where its numbers are. #}
+{% macro season_options(kind, seasons) %}
+{% for season in seasons %}<option value="{{ url_for('graph_numbers', kind=kind, season=season) }}" data-season="{{ season }}">{{ season }}</option>{% endfor %}
+{% endmacro %}
+
+{# The scripts of a tab, and the parts they share. Those have to be named here, to get their version. #}
+{% macro scripts(main, parts) %}
+<script type="importmap">{"imports": { {%- for part in parts %}"{{ part }}": "{{ url_for('static', filename=part ~ '.js') }}"{{ ", " if not loop.last }}{% endfor -%} }}</script>
+{% for part in parts %}<link rel="modulepreload" href="{{ url_for('static', filename=part ~ '.js') }}">
+{% endfor %}
+<script src="{{ url_for('static', filename=main ~ '.js') }}" type="module"></script>
+{% endmacro %}

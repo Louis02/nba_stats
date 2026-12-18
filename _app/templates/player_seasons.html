@@ -1,0 +1,27 @@
+{% extends "player_tabs.html" %}
+{% from "seasons_table.html" import seasons_table %}
+
+{% block tab %}
+{% if player.last_game %}
+<section class="player-section">
+  <h2>Last game played</h2>
+  <p class="section-note">{{ player.last_game.date.strftime("%a, %b %-d, %Y") }} ·
+    {{ player.last_game.matchup }} · {{ "Won" if player.last_game.won else "Lost" }}</p>
+  {{ stat_tiles(player.last_game.stats) }}
+</section>
+{% endif %}
+
+{% if player.seasons %}
+<section class="player-section">
+  <h2>Every season</h2>
+  <p class="section-note">Regular season, per game. Double-click (or double-tap) a stat to see how every player ranked that season.
+    <a class="facts-link" href="{{ url_for('player_graphs') }}?view=time&amp;stat=points&amp;span=seasons&amp;picks={{ player.id }}">See it as a graph</a></p>
+  {{ seasons_table(player.seasons, player.career, "Career", "players", player.id) }}
+</section>
+{% else %}
+<section class="player-section">
+  <h2>No stats yet</h2>
+  <p>{{ player.name }} hasn't played in an NBA regular season game yet.</p>
+</section>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,25 @@
+{# `pages` is a list of (page function, label). Anything else given goes into the links. #}
+{% macro tabs(pages, current) %}
+<nav class="tabs">
+  {% for page, label in pages %}
+  <a href="{{ url_for(page, **kwargs) }}"{% if page == current %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}
+
+{# On every page. Along the bottom of a phone, with icons. On the Mac, pages with a back link hide it. #}
+{% macro main_tabs(current) %}
+<nav class="tabs main-tabs">
+  {% for page, label, icon in [
+    ("teams", "Teams", "M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"),
+    ("search", "Search", "M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"),
+    ("schedule", "Schedule", "M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"),
+    ("player_stats", "Stats", "M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"),
+    ("player_graphs", "Graphs", "M5 20v-8M12 20V4M19 20v-12"),
+  ] %}
+  <a href="{{ url_for(page) }}"{% if page == current %} aria-current="page"{% endif %}>
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="{{ icon }}"/></svg>
+    {{ label }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}

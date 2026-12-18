@@ -1,0 +1,4096 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>2017-18 player rankings: FTM · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=3ad01719">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+
+
+  <header class="page-header">
+    <h1>2017-18 player rankings: FTM</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="tabs">
+  
+  
+  <a href="/nba_stats/rankings/players/2017-18/PTS/" aria-current="page">Player stats</a>
+  
+  
+  <a href="/nba_stats/rankings/teams/2017-18/PTS/">Team stats</a>
+  
+</nav>
+
+<form class="day-picker">
+  <select aria-label="Season" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/rankings/players/2026-27/FTM/">2026-27 season</option>
+    
+    <option value="/nba_stats/rankings/players/2025-26/FTM/">2025-26 season</option>
+    
+    <option value="/nba_stats/rankings/players/2024-25/FTM/">2024-25 season</option>
+    
+    <option value="/nba_stats/rankings/players/2023-24/FTM/">2023-24 season</option>
+    
+    <option value="/nba_stats/rankings/players/2022-23/FTM/">2022-23 season</option>
+    
+    <option value="/nba_stats/rankings/players/2021-22/FTM/">2021-22 season</option>
+    
+    <option value="/nba_stats/rankings/players/2020-21/FTM/">2020-21 season</option>
+    
+    <option value="/nba_stats/rankings/players/2019-20/FTM/">2019-20 season</option>
+    
+    <option value="/nba_stats/rankings/players/2018-19/FTM/">2018-19 season</option>
+    
+    <option value="/nba_stats/rankings/players/2017-18/FTM/" selected>2017-18 season</option>
+    
+    <option value="/nba_stats/rankings/players/2016-17/FTM/">2016-17 season</option>
+    
+    <option value="/nba_stats/rankings/players/2015-16/FTM/">2015-16 season</option>
+    
+    <option value="/nba_stats/rankings/players/2014-15/FTM/">2014-15 season</option>
+    
+    <option value="/nba_stats/rankings/players/2013-14/FTM/">2013-14 season</option>
+    
+    <option value="/nba_stats/rankings/players/2012-13/FTM/">2012-13 season</option>
+    
+    <option value="/nba_stats/rankings/players/2011-12/FTM/">2011-12 season</option>
+    
+    <option value="/nba_stats/rankings/players/2010-11/FTM/">2010-11 season</option>
+    
+    <option value="/nba_stats/rankings/players/2009-10/FTM/">2009-10 season</option>
+    
+    <option value="/nba_stats/rankings/players/2008-09/FTM/">2008-09 season</option>
+    
+    <option value="/nba_stats/rankings/players/2007-08/FTM/">2007-08 season</option>
+    
+    <option value="/nba_stats/rankings/players/2006-07/FTM/">2006-07 season</option>
+    
+    <option value="/nba_stats/rankings/players/2005-06/FTM/">2005-06 season</option>
+    
+    <option value="/nba_stats/rankings/players/2004-05/FTM/">2004-05 season</option>
+    
+    <option value="/nba_stats/rankings/players/2003-04/FTM/">2003-04 season</option>
+    
+    <option value="/nba_stats/rankings/players/2002-03/FTM/">2002-03 season</option>
+    
+    <option value="/nba_stats/rankings/players/2001-02/FTM/">2001-02 season</option>
+    
+    <option value="/nba_stats/rankings/players/2000-01/FTM/">2000-01 season</option>
+    
+    <option value="/nba_stats/rankings/players/1999-00/FTM/">1999-00 season</option>
+    
+    <option value="/nba_stats/rankings/players/1998-99/FTM/">1998-99 season</option>
+    
+    <option value="/nba_stats/rankings/players/1997-98/FTM/">1997-98 season</option>
+    
+    <option value="/nba_stats/rankings/players/1996-97/FTM/">1996-97 season</option>
+    
+    <option value="/nba_stats/rankings/players/1995-96/FTM/">1995-96 season</option>
+    
+    <option value="/nba_stats/rankings/players/1994-95/FTM/">1994-95 season</option>
+    
+    <option value="/nba_stats/rankings/players/1993-94/FTM/">1993-94 season</option>
+    
+    <option value="/nba_stats/rankings/players/1992-93/FTM/">1992-93 season</option>
+    
+    <option value="/nba_stats/rankings/players/1991-92/FTM/">1991-92 season</option>
+    
+    <option value="/nba_stats/rankings/players/1990-91/FTM/">1990-91 season</option>
+    
+    <option value="/nba_stats/rankings/players/1989-90/FTM/">1989-90 season</option>
+    
+    <option value="/nba_stats/rankings/players/1988-89/FTM/">1988-89 season</option>
+    
+    <option value="/nba_stats/rankings/players/1987-88/FTM/">1987-88 season</option>
+    
+    <option value="/nba_stats/rankings/players/1986-87/FTM/">1986-87 season</option>
+    
+    <option value="/nba_stats/rankings/players/1985-86/FTM/">1985-86 season</option>
+    
+    <option value="/nba_stats/rankings/players/1984-85/FTM/">1984-85 season</option>
+    
+    <option value="/nba_stats/rankings/players/1983-84/FTM/">1983-84 season</option>
+    
+    <option value="/nba_stats/rankings/players/1982-83/FTM/">1982-83 season</option>
+    
+    <option value="/nba_stats/rankings/players/1981-82/FTM/">1981-82 season</option>
+    
+    <option value="/nba_stats/rankings/players/1980-81/FTM/">1980-81 season</option>
+    
+    <option value="/nba_stats/rankings/players/1979-80/FTM/">1979-80 season</option>
+    
+    <option value="/nba_stats/rankings/players/1978-79/FTM/">1978-79 season</option>
+    
+    <option value="/nba_stats/rankings/players/1977-78/FTM/">1977-78 season</option>
+    
+    <option value="/nba_stats/rankings/players/1976-77/FTM/">1976-77 season</option>
+    
+    <option value="/nba_stats/rankings/players/1975-76/FTM/">1975-76 season</option>
+    
+    <option value="/nba_stats/rankings/players/1974-75/FTM/">1974-75 season</option>
+    
+    <option value="/nba_stats/rankings/players/1973-74/FTM/">1973-74 season</option>
+    
+    <option value="/nba_stats/rankings/players/1972-73/FTM/">1972-73 season</option>
+    
+    <option value="/nba_stats/rankings/players/1971-72/FTM/">1971-72 season</option>
+    
+    <option value="/nba_stats/rankings/players/1970-71/FTM/">1970-71 season</option>
+    
+    <option value="/nba_stats/rankings/players/1969-70/FTM/">1969-70 season</option>
+    
+    <option value="/nba_stats/rankings/players/1968-69/FTM/">1968-69 season</option>
+    
+    <option value="/nba_stats/rankings/players/1967-68/FTM/">1967-68 season</option>
+    
+    <option value="/nba_stats/rankings/players/1966-67/FTM/">1966-67 season</option>
+    
+    <option value="/nba_stats/rankings/players/1965-66/FTM/">1965-66 season</option>
+    
+    <option value="/nba_stats/rankings/players/1964-65/FTM/">1964-65 season</option>
+    
+    <option value="/nba_stats/rankings/players/1963-64/FTM/">1963-64 season</option>
+    
+    <option value="/nba_stats/rankings/players/1962-63/FTM/">1962-63 season</option>
+    
+    <option value="/nba_stats/rankings/players/1961-62/FTM/">1961-62 season</option>
+    
+    <option value="/nba_stats/rankings/players/1960-61/FTM/">1960-61 season</option>
+    
+    <option value="/nba_stats/rankings/players/1959-60/FTM/">1959-60 season</option>
+    
+    <option value="/nba_stats/rankings/players/1958-59/FTM/">1958-59 season</option>
+    
+    <option value="/nba_stats/rankings/players/1957-58/FTM/">1957-58 season</option>
+    
+    <option value="/nba_stats/rankings/players/1956-57/FTM/">1956-57 season</option>
+    
+    <option value="/nba_stats/rankings/players/1955-56/FTM/">1955-56 season</option>
+    
+    <option value="/nba_stats/rankings/players/1954-55/FTM/">1954-55 season</option>
+    
+    <option value="/nba_stats/rankings/players/1953-54/FTM/">1953-54 season</option>
+    
+    <option value="/nba_stats/rankings/players/1952-53/FTM/">1952-53 season</option>
+    
+    <option value="/nba_stats/rankings/players/1951-52/FTM/">1951-52 season</option>
+    
+  </select>
+</form>
+<nav class="picker" aria-label="Stat to rank by">
+  
+  <a href="/nba_stats/rankings/players/2017-18/PTS/">PTS</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/OREB/">OREB</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/DREB/">DREB</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/REB/">REB</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/AST/">AST</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/STL/">STL</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/BLK/">BLK</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/TOV/">TOV</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/DRTG/">DRTG</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/OPP%20PAINT/">OPP PAINT</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/+/-/">+/-</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/MIN/">MIN</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/FGM/">FGM</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/FGA/">FGA</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/FG%25/">FG%</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/3PM/">3PM</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/3PA/">3PA</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/3P%25/">3P%</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/FTM/" aria-current="page">FTM</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/FTA/">FTA</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/FT%25/">FT%</a>
+  
+  <a href="/nba_stats/rankings/players/2017-18/Games/">Games</a>
+  
+</nav>
+
+
+
+<section class="player-section">
+  <h2>Every player</h2>
+  
+  <p class="section-note">Regular season, per game, highest first.
+    A rank takes at least 41 games. Everyone else is at the bottom.
+    
+    
+  </p>
+  <div class="seasons">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th class="ranking-name">Player</th><th>FTM</th><th>FTA</th><th>FT%</th><th>Games</th><th>Team</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr id="row-201935">
+          <td>1</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201935/">James Harden</a></td>
+          <td><strong>8.7</strong></td><td>10.1</td><td>85.8</td><td>72</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-203081">
+          <td>2</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203081/">Damian Lillard</a></td>
+          <td><strong>6.8</strong></td><td>7.4</td><td>91.6</td><td>73</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-203076">
+          <td>3</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203076/">Anthony Davis</a></td>
+          <td><strong>6.6</strong></td><td>8.0</td><td>82.8</td><td>75</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-203507">
+          <td>4</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203507/">Giannis Antetokounmpo</a></td>
+          <td><strong>6.5</strong></td><td>8.5</td><td>76.0</td><td>75</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-202710">
+          <td>5</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202710/">Jimmy Butler III</a></td>
+          <td><strong>6.2</strong></td><td>7.2</td><td>85.4</td><td>59</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-202326">
+          <td>6</td>
+          <td class="ranking-name"><a>DeMarcus Cousins</a></td>
+          <td><strong>6.1</strong></td><td>8.2</td><td>74.6</td><td>48</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-201942">
+          <td>7</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201942/">DeMar DeRozan</a></td>
+          <td><strong>5.8</strong></td><td>7.0</td><td>82.5</td><td>80</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-203954">
+          <td>8</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203954/">Joel Embiid</a></td>
+          <td><strong>5.7</strong></td><td>7.4</td><td>76.9</td><td>63</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-101150">
+          <td>9</td>
+          <td class="ranking-name"><a>Lou Williams</a></td>
+          <td><strong>5.5</strong></td><td>6.2</td><td>88.0</td><td>79</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-201939">
+          <td>9</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201939/">Stephen Curry</a></td>
+          <td><strong>5.5</strong></td><td>5.9</td><td>92.1</td><td>51</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-1626164">
+          <td>11</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626164/">Devin Booker</a></td>
+          <td><strong>5.4</strong></td><td>6.1</td><td>87.8</td><td>54</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-201142">
+          <td>12</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201142/">Kevin Durant</a></td>
+          <td><strong>5.3</strong></td><td>5.9</td><td>88.9</td><td>68</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-201566">
+          <td>13</td>
+          <td class="ranking-name"><a>Russell Westbrook</a></td>
+          <td><strong>5.2</strong></td><td>7.1</td><td>73.7</td><td>80</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-2544">
+          <td>14</td>
+          <td class="ranking-name"><a href="/nba_stats/player/2544/">LeBron James</a></td>
+          <td><strong>4.7</strong></td><td>6.5</td><td>73.1</td><td>82</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-201933">
+          <td>15</td>
+          <td class="ranking-name"><a>Blake Griffin</a></td>
+          <td><strong>4.5</strong></td><td>5.7</td><td>78.5</td><td>58</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-202689">
+          <td>15</td>
+          <td class="ranking-name"><a>Kemba Walker</a></td>
+          <td><strong>4.5</strong></td><td>5.3</td><td>86.4</td><td>80</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-204001">
+          <td>15</td>
+          <td class="ranking-name"><a href="/nba_stats/player/204001/">Kristaps Porziņģis</a></td>
+          <td><strong>4.5</strong></td><td>5.7</td><td>79.3</td><td>48</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-200746">
+          <td>15</td>
+          <td class="ranking-name"><a>LaMarcus Aldridge</a></td>
+          <td><strong>4.5</strong></td><td>5.3</td><td>83.7</td><td>75</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-202322">
+          <td>19</td>
+          <td class="ranking-name"><a>John Wall</a></td>
+          <td><strong>4.3</strong></td><td>5.9</td><td>72.6</td><td>41</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-202331">
+          <td>19</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202331/">Paul George</a></td>
+          <td><strong>4.3</strong></td><td>5.2</td><td>82.2</td><td>79</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1626157">
+          <td>21</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626157/">Karl-Anthony Towns</a></td>
+          <td><strong>4.2</strong></td><td>4.9</td><td>85.8</td><td>82</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-2730">
+          <td>22</td>
+          <td class="ranking-name"><a>Dwight Howard</a></td>
+          <td><strong>4.1</strong></td><td>7.2</td><td>57.4</td><td>81</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-201567">
+          <td>23</td>
+          <td class="ranking-name"><a>Kevin Love</a></td>
+          <td><strong>4.0</strong></td><td>4.5</td><td>88.0</td><td>59</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203114">
+          <td>24</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203114/">Khris Middleton</a></td>
+          <td><strong>3.9</strong></td><td>4.4</td><td>88.4</td><td>82</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-202681">
+          <td>24</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202681/">Kyrie Irving</a></td>
+          <td><strong>3.9</strong></td><td>4.4</td><td>88.9</td><td>60</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-203506">
+          <td>24</td>
+          <td class="ranking-name"><a>Victor Oladipo</a></td>
+          <td><strong>3.9</strong></td><td>4.9</td><td>79.9</td><td>75</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-201188">
+          <td>27</td>
+          <td class="ranking-name"><a>Marc Gasol</a></td>
+          <td><strong>3.8</strong></td><td>4.6</td><td>83.4</td><td>73</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-203944">
+          <td>28</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203944/">Julius Randle</a></td>
+          <td><strong>3.7</strong></td><td>5.2</td><td>71.8</td><td>82</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1626178">
+          <td>28</td>
+          <td class="ranking-name"><a>Rondae Hollis-Jefferson</a></td>
+          <td><strong>3.7</strong></td><td>4.6</td><td>78.8</td><td>68</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-203078">
+          <td>30</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203078/">Bradley Beal</a></td>
+          <td><strong>3.6</strong></td><td>4.5</td><td>79.1</td><td>82</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-203497">
+          <td>30</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203497/">Rudy Gobert</a></td>
+          <td><strong>3.6</strong></td><td>5.3</td><td>68.2</td><td>56</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-101108">
+          <td>32</td>
+          <td class="ranking-name"><a>Chris Paul</a></td>
+          <td><strong>3.5</strong></td><td>3.8</td><td>91.9</td><td>58</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-203999">
+          <td>32</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203999/">Nikola Jokić</a></td>
+          <td><strong>3.5</strong></td><td>4.2</td><td>85.0</td><td>75</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203471">
+          <td>34</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203471/">Dennis Schröder</a></td>
+          <td><strong>3.4</strong></td><td>4.0</td><td>84.9</td><td>67</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-202339">
+          <td>34</td>
+          <td class="ranking-name"><a>Eric Bledsoe</a></td>
+          <td><strong>3.4</strong></td><td>4.3</td><td>79.5</td><td>74</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-203084">
+          <td>34</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203084/">Harrison Barnes</a></td>
+          <td><strong>3.4</strong></td><td>4.1</td><td>82.7</td><td>77</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1627742">
+          <td>37</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627742/">Brandon Ingram</a></td>
+          <td><strong>3.3</strong></td><td>4.8</td><td>68.1</td><td>59</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-201936">
+          <td>38</td>
+          <td class="ranking-name"><a>Tyreke Evans</a></td>
+          <td><strong>3.2</strong></td><td>4.0</td><td>78.5</td><td>52</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-203083">
+          <td>39</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203083/">Andre Drummond</a></td>
+          <td><strong>3.1</strong></td><td>5.1</td><td>60.5</td><td>78</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1628378">
+          <td>40</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628378/">Donovan Mitchell</a></td>
+          <td><strong>3.0</strong></td><td>3.8</td><td>80.5</td><td>79</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-203933">
+          <td>40</td>
+          <td class="ranking-name"><a>T.J. Warren</a></td>
+          <td><strong>3.0</strong></td><td>3.9</td><td>75.7</td><td>65</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-201609">
+          <td>42</td>
+          <td class="ranking-name"><a>Goran Dragic</a></td>
+          <td><strong>2.9</strong></td><td>3.6</td><td>80.1</td><td>75</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-201952">
+          <td>42</td>
+          <td class="ranking-name"><a>Jeff Teague</a></td>
+          <td><strong>2.9</strong></td><td>3.4</td><td>84.5</td><td>70</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-200768">
+          <td>42</td>
+          <td class="ranking-name"><a>Kyle Lowry</a></td>
+          <td><strong>2.9</strong></td><td>3.3</td><td>85.4</td><td>78</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-201937">
+          <td>42</td>
+          <td class="ranking-name"><a>Ricky Rubio</a></td>
+          <td><strong>2.9</strong></td><td>3.3</td><td>86.6</td><td>77</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-201569">
+          <td>46</td>
+          <td class="ranking-name"><a>Eric Gordon</a></td>
+          <td><strong>2.8</strong></td><td>3.5</td><td>80.9</td><td>69</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-200755">
+          <td>46</td>
+          <td class="ranking-name"><a>JJ Redick</a></td>
+          <td><strong>2.8</strong></td><td>3.1</td><td>90.4</td><td>70</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627750">
+          <td>46</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627750/">Jamal Murray</a></td>
+          <td><strong>2.8</strong></td><td>3.1</td><td>90.5</td><td>81</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203932">
+          <td>49</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203932/">Aaron Gordon</a></td>
+          <td><strong>2.7</strong></td><td>3.9</td><td>69.8</td><td>58</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1628369">
+          <td>49</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628369/">Jayson Tatum</a></td>
+          <td><strong>2.7</strong></td><td>3.2</td><td>82.6</td><td>80</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-203613">
+          <td>49</td>
+          <td class="ranking-name"><a>Jonathon Simmons</a></td>
+          <td><strong>2.7</strong></td><td>3.5</td><td>76.8</td><td>69</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-203915">
+          <td>49</td>
+          <td class="ranking-name"><a>Spencer Dinwiddie</a></td>
+          <td><strong>2.7</strong></td><td>3.4</td><td>81.3</td><td>80</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-203468">
+          <td>53</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203468/">CJ McCollum</a></td>
+          <td><strong>2.6</strong></td><td>3.1</td><td>83.6</td><td>81</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-201960">
+          <td>53</td>
+          <td class="ranking-name"><a>DeMarre Carroll</a></td>
+          <td><strong>2.6</strong></td><td>3.4</td><td>76.4</td><td>73</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-203095">
+          <td>53</td>
+          <td class="ranking-name"><a>Evan Fournier</a></td>
+          <td><strong>2.6</strong></td><td>3.0</td><td>86.7</td><td>57</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-201145">
+          <td>53</td>
+          <td class="ranking-name"><a>Jeff Green</a></td>
+          <td><strong>2.6</strong></td><td>3.0</td><td>86.8</td><td>78</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203501">
+          <td>53</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203501/">Tim Hardaway Jr.</a></td>
+          <td><strong>2.6</strong></td><td>3.1</td><td>81.6</td><td>57</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-203952">
+          <td>58</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203952/">Andrew Wiggins</a></td>
+          <td><strong>2.5</strong></td><td>3.8</td><td>64.3</td><td>82</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-203145">
+          <td>58</td>
+          <td class="ranking-name"><a>Kent Bazemore</a></td>
+          <td><strong>2.5</strong></td><td>3.1</td><td>79.6</td><td>65</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1626167">
+          <td>58</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626167/">Myles Turner</a></td>
+          <td><strong>2.5</strong></td><td>3.2</td><td>77.7</td><td>65</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-202704">
+          <td>58</td>
+          <td class="ranking-name"><a>Reggie Jackson</a></td>
+          <td><strong>2.5</strong></td><td>3.0</td><td>83.6</td><td>45</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1627732">
+          <td>62</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627732/">Ben Simmons</a></td>
+          <td><strong>2.4</strong></td><td>4.2</td><td>56.0</td><td>81</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-201599">
+          <td>62</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201599/">DeAndre Jordan</a></td>
+          <td><strong>2.4</strong></td><td>4.1</td><td>58.0</td><td>77</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-202355">
+          <td>62</td>
+          <td class="ranking-name"><a>Hassan Whiteside</a></td>
+          <td><strong>2.4</strong></td><td>3.4</td><td>70.3</td><td>54</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1626162">
+          <td>62</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626162/">Kelly Oubre Jr.</a></td>
+          <td><strong>2.4</strong></td><td>2.9</td><td>82.0</td><td>81</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-203458">
+          <td>66</td>
+          <td class="ranking-name"><a>Alex Len</a></td>
+          <td><strong>2.3</strong></td><td>3.3</td><td>68.4</td><td>69</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-203967">
+          <td>66</td>
+          <td class="ranking-name"><a>Dario Saric</a></td>
+          <td><strong>2.3</strong></td><td>2.7</td><td>86.0</td><td>78</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627734">
+          <td>66</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627734/">Domantas Sabonis</a></td>
+          <td><strong>2.3</strong></td><td>3.0</td><td>75.0</td><td>74</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1628367">
+          <td>66</td>
+          <td class="ranking-name"><a>Josh Jackson</a></td>
+          <td><strong>2.3</strong></td><td>3.6</td><td>63.4</td><td>77</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-201950">
+          <td>66</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201950/">Jrue Holiday</a></td>
+          <td><strong>2.3</strong></td><td>2.9</td><td>78.6</td><td>81</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-202694">
+          <td>66</td>
+          <td class="ranking-name"><a>Marcus Morris Sr.</a></td>
+          <td><strong>2.3</strong></td><td>2.9</td><td>80.5</td><td>54</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1626150">
+          <td>72</td>
+          <td class="ranking-name"><a>Andrew Harrison</a></td>
+          <td><strong>2.2</strong></td><td>2.8</td><td>78.0</td><td>56</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-202711">
+          <td>72</td>
+          <td class="ranking-name"><a>Bojan Bogdanovic</a></td>
+          <td><strong>2.2</strong></td><td>2.6</td><td>86.8</td><td>80</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-201571">
+          <td>72</td>
+          <td class="ranking-name"><a>D.J. Augustin</a></td>
+          <td><strong>2.2</strong></td><td>2.5</td><td>86.8</td><td>75</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-202683">
+          <td>72</td>
+          <td class="ranking-name"><a>Enes Freedom</a></td>
+          <td><strong>2.2</strong></td><td>2.6</td><td>84.8</td><td>71</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-203087">
+          <td>72</td>
+          <td class="ranking-name"><a>Jeremy Lamb</a></td>
+          <td><strong>2.2</strong></td><td>2.6</td><td>86.1</td><td>80</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-202685">
+          <td>72</td>
+          <td class="ranking-name"><a>Jonas Valanciunas</a></td>
+          <td><strong>2.2</strong></td><td>2.7</td><td>80.6</td><td>77</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-203994">
+          <td>72</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203994/">Jusuf Nurkić</a></td>
+          <td><strong>2.2</strong></td><td>3.5</td><td>63.0</td><td>79</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-202699">
+          <td>72</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202699/">Tobias Harris</a></td>
+          <td><strong>2.2</strong></td><td>2.7</td><td>82.9</td><td>80</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-203115">
+          <td>72</td>
+          <td class="ranking-name"><a>Will Barton</a></td>
+          <td><strong>2.2</strong></td><td>2.8</td><td>80.5</td><td>81</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-1627759">
+          <td>81</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627759/">Jaylen Brown</a></td>
+          <td><strong>2.1</strong></td><td>3.3</td><td>64.4</td><td>70</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-203484">
+          <td>81</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203484/">Kentavious Caldwell-Pope</a></td>
+          <td><strong>2.1</strong></td><td>2.6</td><td>78.9</td><td>74</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628374">
+          <td>81</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628374/">Lauri Markkanen</a></td>
+          <td><strong>2.1</strong></td><td>2.4</td><td>84.3</td><td>68</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-2200">
+          <td>81</td>
+          <td class="ranking-name"><a>Pau Gasol</a></td>
+          <td><strong>2.1</strong></td><td>2.7</td><td>75.6</td><td>77</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-203500">
+          <td>81</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203500/">Steven Adams</a></td>
+          <td><strong>2.1</strong></td><td>3.8</td><td>55.9</td><td>76</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1626161">
+          <td>81</td>
+          <td class="ranking-name"><a>Willie Cauley-Stein</a></td>
+          <td><strong>2.1</strong></td><td>3.4</td><td>61.9</td><td>73</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1626156">
+          <td>87</td>
+          <td class="ranking-name"><a>D&#39;Angelo Russell</a></td>
+          <td><strong>2.0</strong></td><td>2.7</td><td>74.0</td><td>48</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-2734">
+          <td>87</td>
+          <td class="ranking-name"><a>Devin Harris</a></td>
+          <td><strong>2.0</strong></td><td>2.4</td><td>83.5</td><td>71</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-2548">
+          <td>87</td>
+          <td class="ranking-name"><a>Dwyane Wade</a></td>
+          <td><strong>2.0</strong></td><td>2.8</td><td>71.4</td><td>67</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1626163">
+          <td>87</td>
+          <td class="ranking-name"><a>Frank Kaminsky</a></td>
+          <td><strong>2.0</strong></td><td>2.5</td><td>79.9</td><td>79</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-203914">
+          <td>87</td>
+          <td class="ranking-name"><a>Gary Harris</a></td>
+          <td><strong>2.0</strong></td><td>2.4</td><td>82.7</td><td>67</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203924">
+          <td>87</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203924/">Jerami Grant</a></td>
+          <td><strong>2.0</strong></td><td>3.0</td><td>67.5</td><td>81</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-202703">
+          <td>87</td>
+          <td class="ranking-name"><a>Nikola Mirotic</a></td>
+          <td><strong>2.0</strong></td><td>2.5</td><td>81.8</td><td>55</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-200752">
+          <td>87</td>
+          <td class="ranking-name"><a>Rudy Gay</a></td>
+          <td><strong>2.0</strong></td><td>2.5</td><td>77.2</td><td>57</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1628389">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628389/">Bam Adebayo</a></td>
+          <td><strong>1.9</strong></td><td>2.6</td><td>72.1</td><td>69</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1627747">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627747/">Caris LeVert</a></td>
+          <td><strong>1.9</strong></td><td>2.6</td><td>71.1</td><td>71</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-2546">
+          <td>95</td>
+          <td class="ranking-name"><a>Carmelo Anthony</a></td>
+          <td><strong>1.9</strong></td><td>2.5</td><td>76.7</td><td>78</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-203991">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203991/">Clint Capela</a></td>
+          <td><strong>1.9</strong></td><td>3.5</td><td>56.0</td><td>74</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1628021">
+          <td>95</td>
+          <td class="ranking-name"><a>David Nwaba</a></td>
+          <td><strong>1.9</strong></td><td>2.9</td><td>65.5</td><td>70</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1628368">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628368/">De&#39;Aaron Fox</a></td>
+          <td><strong>1.9</strong></td><td>2.7</td><td>72.3</td><td>73</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1628372">
+          <td>95</td>
+          <td class="ranking-name"><a>Dennis Smith Jr.</a></td>
+          <td><strong>1.9</strong></td><td>2.8</td><td>69.4</td><td>69</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-203110">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203110/">Draymond Green</a></td>
+          <td><strong>1.9</strong></td><td>2.5</td><td>77.5</td><td>70</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-1626170">
+          <td>95</td>
+          <td class="ranking-name"><a>Jerian Grant</a></td>
+          <td><strong>1.9</strong></td><td>2.5</td><td>74.5</td><td>74</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-203903">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203903/">Jordan Clarkson</a></td>
+          <td><strong>1.9</strong></td><td>2.3</td><td>80.0</td><td>81</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203200">
+          <td>95</td>
+          <td class="ranking-name"><a>Justin Holiday</a></td>
+          <td><strong>1.9</strong></td><td>2.3</td><td>82.3</td><td>72</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1628398">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628398/">Kyle Kuzma</a></td>
+          <td><strong>1.9</strong></td><td>2.7</td><td>70.7</td><td>77</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-201158">
+          <td>95</td>
+          <td class="ranking-name"><a>Marco Belinelli</a></td>
+          <td><strong>1.9</strong></td><td>2.0</td><td>90.8</td><td>80</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-203918">
+          <td>95</td>
+          <td class="ranking-name"><a>Rodney Hood</a></td>
+          <td><strong>1.9</strong></td><td>2.2</td><td>86.0</td><td>60</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1627752">
+          <td>95</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627752/">Taurean Prince</a></td>
+          <td><strong>1.9</strong></td><td>2.2</td><td>84.4</td><td>82</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-201954">
+          <td>110</td>
+          <td class="ranking-name"><a>Darren Collison</a></td>
+          <td><strong>1.8</strong></td><td>2.1</td><td>88.2</td><td>69</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-202324">
+          <td>110</td>
+          <td class="ranking-name"><a>Derrick Favors</a></td>
+          <td><strong>1.8</strong></td><td>2.8</td><td>65.1</td><td>77</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1628412">
+          <td>110</td>
+          <td class="ranking-name"><a>Frank Mason III</a></td>
+          <td><strong>1.8</strong></td><td>2.2</td><td>81.7</td><td>52</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1628381">
+          <td>110</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628381/">John Collins</a></td>
+          <td><strong>1.8</strong></td><td>2.5</td><td>71.5</td><td>74</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-203482">
+          <td>110</td>
+          <td class="ranking-name"><a>Kelly Olynyk</a></td>
+          <td><strong>1.8</strong></td><td>2.3</td><td>77.0</td><td>76</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-203935">
+          <td>110</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203935/">Marcus Smart</a></td>
+          <td><strong>1.8</strong></td><td>2.5</td><td>72.9</td><td>54</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-201596">
+          <td>110</td>
+          <td class="ranking-name"><a>Mario Chalmers</a></td>
+          <td><strong>1.8</strong></td><td>2.1</td><td>85.5</td><td>66</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1626149">
+          <td>110</td>
+          <td class="ranking-name"><a>Montrezl Harrell</a></td>
+          <td><strong>1.8</strong></td><td>2.9</td><td>62.6</td><td>76</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-202692">
+          <td>118</td>
+          <td class="ranking-name"><a>Alec Burks</a></td>
+          <td><strong>1.7</strong></td><td>1.9</td><td>86.3</td><td>64</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-203085">
+          <td>118</td>
+          <td class="ranking-name"><a>Austin Rivers</a></td>
+          <td><strong>1.7</strong></td><td>2.6</td><td>64.2</td><td>61</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-203939">
+          <td>118</td>
+          <td class="ranking-name"><a>Dwight Powell</a></td>
+          <td><strong>1.7</strong></td><td>2.3</td><td>71.9</td><td>79</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-203901">
+          <td>118</td>
+          <td class="ranking-name"><a>Elfrid Payton</a></td>
+          <td><strong>1.7</strong></td><td>2.7</td><td>64.9</td><td>63</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-202328">
+          <td>118</td>
+          <td class="ranking-name"><a>Greg Monroe</a></td>
+          <td><strong>1.7</strong></td><td>2.3</td><td>73.9</td><td>51</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1938">
+          <td>118</td>
+          <td class="ranking-name"><a>Manu Ginobili</a></td>
+          <td><strong>1.7</strong></td><td>2.0</td><td>84.0</td><td>65</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-201563">
+          <td>118</td>
+          <td class="ranking-name"><a>Michael Beasley</a></td>
+          <td><strong>1.7</strong></td><td>2.1</td><td>78.0</td><td>74</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-201587">
+          <td>118</td>
+          <td class="ranking-name"><a>Nicolas Batum</a></td>
+          <td><strong>1.7</strong></td><td>2.0</td><td>83.1</td><td>64</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-201959">
+          <td>118</td>
+          <td class="ranking-name"><a>Taj Gibson</a></td>
+          <td><strong>1.7</strong></td><td>2.3</td><td>76.8</td><td>82</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-1626171">
+          <td>127</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626171/">Bobby Portis Jr.</a></td>
+          <td><strong>1.6</strong></td><td>2.1</td><td>76.9</td><td>73</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-201588">
+          <td>127</td>
+          <td class="ranking-name"><a>George Hill</a></td>
+          <td><strong>1.6</strong></td><td>2.1</td><td>78.6</td><td>67</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1628386">
+          <td>127</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628386/">Jarrett Allen</a></td>
+          <td><strong>1.6</strong></td><td>2.0</td><td>77.6</td><td>72</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1627739">
+          <td>127</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627739/">Kris Dunn</a></td>
+          <td><strong>1.6</strong></td><td>2.2</td><td>73.7</td><td>52</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1627763">
+          <td>127</td>
+          <td class="ranking-name"><a>Malcolm Brogdon</a></td>
+          <td><strong>1.6</strong></td><td>1.8</td><td>88.2</td><td>48</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-203077">
+          <td>127</td>
+          <td class="ranking-name"><a>Michael Kidd-Gilchrist</a></td>
+          <td><strong>1.6</strong></td><td>2.3</td><td>68.4</td><td>74</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-203894">
+          <td>127</td>
+          <td class="ranking-name"><a>Shabazz Napier</a></td>
+          <td><strong>1.6</strong></td><td>1.9</td><td>84.1</td><td>74</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-1627746">
+          <td>127</td>
+          <td class="ranking-name"><a>Skal Labissiere</a></td>
+          <td><strong>1.6</strong></td><td>2.0</td><td>80.5</td><td>60</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1626169">
+          <td>127</td>
+          <td class="ranking-name"><a>Stanley Johnson</a></td>
+          <td><strong>1.6</strong></td><td>2.1</td><td>77.2</td><td>69</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-203459">
+          <td>136</td>
+          <td class="ranking-name"><a>Allen Crabbe</a></td>
+          <td><strong>1.5</strong></td><td>1.8</td><td>85.2</td><td>75</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-201572">
+          <td>136</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201572/">Brook Lopez</a></td>
+          <td><strong>1.5</strong></td><td>2.1</td><td>70.3</td><td>74</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-201584">
+          <td>136</td>
+          <td class="ranking-name"><a>Courtney Lee</a></td>
+          <td><strong>1.5</strong></td><td>1.6</td><td>91.9</td><td>76</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-1628415">
+          <td>136</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628415/">Dillon Brooks</a></td>
+          <td><strong>1.5</strong></td><td>2.0</td><td>74.7</td><td>82</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1626144">
+          <td>136</td>
+          <td class="ranking-name"><a>Emmanuel Mudiay</a></td>
+          <td><strong>1.5</strong></td><td>2.0</td><td>76.0</td><td>64</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-101141">
+          <td>136</td>
+          <td class="ranking-name"><a>Ersan Ilyasova</a></td>
+          <td><strong>1.5</strong></td><td>2.0</td><td>77.8</td><td>69</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627819">
+          <td>136</td>
+          <td class="ranking-name"><a>Isaiah Taylor</a></td>
+          <td><strong>1.5</strong></td><td>2.1</td><td>70.2</td><td>67</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-203210">
+          <td>136</td>
+          <td class="ranking-name"><a>JaMychal Green</a></td>
+          <td><strong>1.5</strong></td><td>2.0</td><td>72.1</td><td>55</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-203109">
+          <td>136</td>
+          <td class="ranking-name"><a>Jae Crowder</a></td>
+          <td><strong>1.5</strong></td><td>1.9</td><td>81.8</td><td>80</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-201949">
+          <td>136</td>
+          <td class="ranking-name"><a>James Johnson</a></td>
+          <td><strong>1.5</strong></td><td>2.2</td><td>69.8</td><td>73</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1626196">
+          <td>136</td>
+          <td class="ranking-name"><a>Josh Richardson</a></td>
+          <td><strong>1.5</strong></td><td>1.8</td><td>84.5</td><td>81</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-203496">
+          <td>136</td>
+          <td class="ranking-name"><a>Robert Covington</a></td>
+          <td><strong>1.5</strong></td><td>1.7</td><td>85.3</td><td>80</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-204020">
+          <td>136</td>
+          <td class="ranking-name"><a>Tyler Johnson</a></td>
+          <td><strong>1.5</strong></td><td>1.8</td><td>82.2</td><td>72</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-202340">
+          <td>149</td>
+          <td class="ranking-name"><a>Avery Bradley</a></td>
+          <td><strong>1.4</strong></td><td>1.8</td><td>76.8</td><td>46</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-1626153">
+          <td>149</td>
+          <td class="ranking-name"><a>Delon Wright</a></td>
+          <td><strong>1.4</strong></td><td>1.7</td><td>82.9</td><td>69</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-203937">
+          <td>149</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203937/">Kyle Anderson</a></td>
+          <td><strong>1.4</strong></td><td>2.0</td><td>71.2</td><td>74</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1626204">
+          <td>149</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626204/">Larry Nance Jr.</a></td>
+          <td><strong>1.4</strong></td><td>2.1</td><td>66.4</td><td>66</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1627098">
+          <td>149</td>
+          <td class="ranking-name"><a>Malcolm Delaney</a></td>
+          <td><strong>1.4</strong></td><td>1.7</td><td>80.4</td><td>54</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-202693">
+          <td>149</td>
+          <td class="ranking-name"><a>Markieff Morris</a></td>
+          <td><strong>1.4</strong></td><td>1.8</td><td>82.0</td><td>73</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-203487">
+          <td>149</td>
+          <td class="ranking-name"><a>Michael Carter-Williams</a></td>
+          <td><strong>1.4</strong></td><td>1.7</td><td>82.0</td><td>52</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-202696">
+          <td>149</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202696/">Nikola Vučević</a></td>
+          <td><strong>1.4</strong></td><td>1.6</td><td>81.9</td><td>57</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-203490">
+          <td>149</td>
+          <td class="ranking-name"><a>Otto Porter Jr.</a></td>
+          <td><strong>1.4</strong></td><td>1.7</td><td>82.8</td><td>77</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-1626179">
+          <td>149</td>
+          <td class="ranking-name"><a>Terry Rozier</a></td>
+          <td><strong>1.4</strong></td><td>1.9</td><td>77.2</td><td>80</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1626168">
+          <td>149</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626168/">Trey Lyles</a></td>
+          <td><strong>1.4</strong></td><td>2.0</td><td>70.6</td><td>73</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-2216">
+          <td>149</td>
+          <td class="ranking-name"><a>Zach Randolph</a></td>
+          <td><strong>1.4</strong></td><td>1.8</td><td>78.5</td><td>59</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-201143">
+          <td>161</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201143/">Al Horford</a></td>
+          <td><strong>1.3</strong></td><td>1.7</td><td>78.3</td><td>72</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-201229">
+          <td>161</td>
+          <td class="ranking-name"><a>Anthony Tolliver</a></td>
+          <td><strong>1.3</strong></td><td>1.7</td><td>79.7</td><td>79</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-203992">
+          <td>161</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203992/">Bogdan Bogdanović</a></td>
+          <td><strong>1.3</strong></td><td>1.5</td><td>84.0</td><td>78</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1627749">
+          <td>161</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627749/">Dejounte Murray</a></td>
+          <td><strong>1.3</strong></td><td>1.8</td><td>70.9</td><td>81</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1717">
+          <td>161</td>
+          <td class="ranking-name"><a>Dirk Nowitzki</a></td>
+          <td><strong>1.3</strong></td><td>1.4</td><td>89.8</td><td>77</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-2037">
+          <td>161</td>
+          <td class="ranking-name"><a>Jamal Crawford</a></td>
+          <td><strong>1.3</strong></td><td>1.4</td><td>90.3</td><td>80</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-203516">
+          <td>161</td>
+          <td class="ranking-name"><a>James Ennis III</a></td>
+          <td><strong>1.3</strong></td><td>1.6</td><td>83.6</td><td>72</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-201975">
+          <td>161</td>
+          <td class="ranking-name"><a>Jodie Meeks</a></td>
+          <td><strong>1.3</strong></td><td>1.5</td><td>86.3</td><td>77</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-203124">
+          <td>161</td>
+          <td class="ranking-name"><a>Kyle O&#39;Quinn</a></td>
+          <td><strong>1.3</strong></td><td>1.6</td><td>77.2</td><td>77</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-101162">
+          <td>161</td>
+          <td class="ranking-name"><a>Marcin Gortat</a></td>
+          <td><strong>1.3</strong></td><td>2.0</td><td>67.5</td><td>82</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-1627737">
+          <td>161</td>
+          <td class="ranking-name"><a>Marquese Chriss</a></td>
+          <td><strong>1.3</strong></td><td>2.2</td><td>60.8</td><td>72</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-101107">
+          <td>161</td>
+          <td class="ranking-name"><a>Marvin Williams</a></td>
+          <td><strong>1.3</strong></td><td>1.6</td><td>82.9</td><td>78</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-2403">
+          <td>161</td>
+          <td class="ranking-name"><a>Nene</a></td>
+          <td><strong>1.3</strong></td><td>2.1</td><td>63.6</td><td>52</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-201988">
+          <td>161</td>
+          <td class="ranking-name"><a>Patty Mills</a></td>
+          <td><strong>1.3</strong></td><td>1.4</td><td>89.0</td><td>82</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-2199">
+          <td>161</td>
+          <td class="ranking-name"><a>Tyson Chandler</a></td>
+          <td><strong>1.3</strong></td><td>2.0</td><td>62.4</td><td>46</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-202083">
+          <td>161</td>
+          <td class="ranking-name"><a>Wesley Matthews</a></td>
+          <td><strong>1.3</strong></td><td>1.6</td><td>82.2</td><td>63</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-202687">
+          <td>177</td>
+          <td class="ranking-name"><a>Bismack Biyombo</a></td>
+          <td><strong>1.2</strong></td><td>1.9</td><td>65.0</td><td>82</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-101139">
+          <td>177</td>
+          <td class="ranking-name"><a>CJ Miles</a></td>
+          <td><strong>1.2</strong></td><td>1.4</td><td>83.5</td><td>70</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-202323">
+          <td>177</td>
+          <td class="ranking-name"><a>Evan Turner</a></td>
+          <td><strong>1.2</strong></td><td>1.4</td><td>85.0</td><td>79</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-101123">
+          <td>177</td>
+          <td class="ranking-name"><a>Gerald Green</a></td>
+          <td><strong>1.2</strong></td><td>1.5</td><td>85.0</td><td>41</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-101133">
+          <td>177</td>
+          <td class="ranking-name"><a>Ian Mahinmi</a></td>
+          <td><strong>1.2</strong></td><td>1.7</td><td>70.3</td><td>77</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-200826">
+          <td>177</td>
+          <td class="ranking-name"><a>J.J. Barea</a></td>
+          <td><strong>1.2</strong></td><td>1.5</td><td>78.4</td><td>69</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1626185">
+          <td>177</td>
+          <td class="ranking-name"><a>Jarell Martin</a></td>
+          <td><strong>1.2</strong></td><td>1.6</td><td>76.7</td><td>73</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-203089">
+          <td>177</td>
+          <td class="ranking-name"><a>John Henson</a></td>
+          <td><strong>1.2</strong></td><td>2.1</td><td>57.0</td><td>76</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-203930">
+          <td>177</td>
+          <td class="ranking-name"><a>Sean Kilpatrick</a></td>
+          <td><strong>1.2</strong></td><td>1.4</td><td>88.9</td><td>52</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-201586">
+          <td>177</td>
+          <td class="ranking-name"><a>Serge Ibaka</a></td>
+          <td><strong>1.2</strong></td><td>1.6</td><td>79.7</td><td>76</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-1627755">
+          <td>177</td>
+          <td class="ranking-name"><a>Tyler Ulis</a></td>
+          <td><strong>1.2</strong></td><td>1.4</td><td>83.2</td><td>71</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-1626195">
+          <td>177</td>
+          <td class="ranking-name"><a>Willy Hernangomez</a></td>
+          <td><strong>1.2</strong></td><td>1.9</td><td>65.6</td><td>48</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-201163">
+          <td>177</td>
+          <td class="ranking-name"><a>Wilson Chandler</a></td>
+          <td><strong>1.2</strong></td><td>1.5</td><td>77.2</td><td>74</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203473">
+          <td>190</td>
+          <td class="ranking-name"><a>Dewayne Dedmon</a></td>
+          <td><strong>1.1</strong></td><td>1.4</td><td>77.9</td><td>62</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1627832">
+          <td>190</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627832/">Fred VanVleet</a></td>
+          <td><strong>1.1</strong></td><td>1.3</td><td>83.2</td><td>76</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-203925">
+          <td>190</td>
+          <td class="ranking-name"><a>Joe Harris</a></td>
+          <td><strong>1.1</strong></td><td>1.3</td><td>82.7</td><td>78</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-202691">
+          <td>190</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202691/">Klay Thompson</a></td>
+          <td><strong>1.1</strong></td><td>1.3</td><td>83.7</td><td>73</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-201601">
+          <td>190</td>
+          <td class="ranking-name"><a>Luc Mbah a Moute</a></td>
+          <td><strong>1.1</strong></td><td>1.6</td><td>68.4</td><td>61</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1626209">
+          <td>190</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626209/">Mario Hezonja</a></td>
+          <td><strong>1.1</strong></td><td>1.4</td><td>81.9</td><td>75</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-203486">
+          <td>190</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203486/">Mason Plumlee</a></td>
+          <td><strong>1.1</strong></td><td>2.4</td><td>45.8</td><td>74</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203488">
+          <td>190</td>
+          <td class="ranking-name"><a>Mike Muscala</a></td>
+          <td><strong>1.1</strong></td><td>1.2</td><td>91.9</td><td>53</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-201577">
+          <td>190</td>
+          <td class="ranking-name"><a>Robin Lopez</a></td>
+          <td><strong>1.1</strong></td><td>1.4</td><td>75.6</td><td>64</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-201583">
+          <td>190</td>
+          <td class="ranking-name"><a>Ryan Anderson</a></td>
+          <td><strong>1.1</strong></td><td>1.4</td><td>77.4</td><td>66</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-2772">
+          <td>190</td>
+          <td class="ranking-name"><a>Trevor Ariza</a></td>
+          <td><strong>1.1</strong></td><td>1.3</td><td>85.4</td><td>67</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-2585">
+          <td>190</td>
+          <td class="ranking-name"><a>Zaza Pachulia</a></td>
+          <td><strong>1.1</strong></td><td>1.3</td><td>80.6</td><td>69</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-1627767">
+          <td>202</td>
+          <td class="ranking-name"><a>Cheick Diallo</a></td>
+          <td><strong>1.0</strong></td><td>1.3</td><td>75.8</td><td>52</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1626245">
+          <td>202</td>
+          <td class="ranking-name"><a>Cristiano Felicio</a></td>
+          <td><strong>1.0</strong></td><td>1.5</td><td>66.7</td><td>55</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1628464">
+          <td>202</td>
+          <td class="ranking-name"><a>Daniel Theis</a></td>
+          <td><strong>1.0</strong></td><td>1.3</td><td>75.3</td><td>63</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-203476">
+          <td>202</td>
+          <td class="ranking-name"><a>Gorgui Dieng</a></td>
+          <td><strong>1.0</strong></td><td>1.3</td><td>77.5</td><td>79</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-202397">
+          <td>202</td>
+          <td class="ranking-name"><a>Ish Smith</a></td>
+          <td><strong>1.0</strong></td><td>1.4</td><td>69.8</td><td>82</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-101127">
+          <td>202</td>
+          <td class="ranking-name"><a>Jarrett Jack</a></td>
+          <td><strong>1.0</strong></td><td>1.2</td><td>84.0</td><td>62</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-1628404">
+          <td>202</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628404/">Josh Hart</a></td>
+          <td><strong>1.0</strong></td><td>1.5</td><td>70.2</td><td>63</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1626159">
+          <td>202</td>
+          <td class="ranking-name"><a>Justise Winslow</a></td>
+          <td><strong>1.0</strong></td><td>1.5</td><td>63.5</td><td>68</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-203920">
+          <td>202</td>
+          <td class="ranking-name"><a>Khem Birch</a></td>
+          <td><strong>1.0</strong></td><td>1.5</td><td>68.9</td><td>42</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-202362">
+          <td>202</td>
+          <td class="ranking-name"><a>Lance Stephenson</a></td>
+          <td><strong>1.0</strong></td><td>1.5</td><td>66.1</td><td>82</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-202714">
+          <td>202</td>
+          <td class="ranking-name"><a>Shelvin Mack</a></td>
+          <td><strong>1.0</strong></td><td>1.4</td><td>71.1</td><td>69</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-203107">
+          <td>202</td>
+          <td class="ranking-name"><a>Tomas Satoransky</a></td>
+          <td><strong>1.0</strong></td><td>1.3</td><td>78.1</td><td>73</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-2225">
+          <td>202</td>
+          <td class="ranking-name"><a>Tony Parker</a></td>
+          <td><strong>1.0</strong></td><td>1.4</td><td>70.5</td><td>55</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-202344">
+          <td>202</td>
+          <td class="ranking-name"><a>Trevor Booker</a></td>
+          <td><strong>1.0</strong></td><td>1.4</td><td>71.0</td><td>68</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1627812">
+          <td>202</td>
+          <td class="ranking-name"><a>Yogi Ferrell</a></td>
+          <td><strong>1.0</strong></td><td>1.3</td><td>79.6</td><td>82</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-202329">
+          <td>217</td>
+          <td class="ranking-name"><a>Al-Farouq Aminu</a></td>
+          <td><strong>0.9</strong></td><td>1.2</td><td>73.8</td><td>69</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-2738">
+          <td>217</td>
+          <td class="ranking-name"><a>Andre Iguodala</a></td>
+          <td><strong>0.9</strong></td><td>1.4</td><td>63.2</td><td>64</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-203463">
+          <td>217</td>
+          <td class="ranking-name"><a>Ben McLemore</a></td>
+          <td><strong>0.9</strong></td><td>1.1</td><td>82.8</td><td>56</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1627741">
+          <td>217</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627741/">Buddy Hield</a></td>
+          <td><strong>0.9</strong></td><td>1.0</td><td>87.7</td><td>80</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-201147">
+          <td>217</td>
+          <td class="ranking-name"><a>Corey Brewer</a></td>
+          <td><strong>0.9</strong></td><td>1.3</td><td>72.2</td><td>72</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-202709">
+          <td>217</td>
+          <td class="ranking-name"><a>Cory Joseph</a></td>
+          <td><strong>0.9</strong></td><td>1.1</td><td>74.5</td><td>82</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-202334">
+          <td>217</td>
+          <td class="ranking-name"><a>Ed Davis</a></td>
+          <td><strong>0.9</strong></td><td>1.4</td><td>66.7</td><td>78</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-202066">
+          <td>217</td>
+          <td class="ranking-name"><a>Garrett Temple</a></td>
+          <td><strong>0.9</strong></td><td>1.2</td><td>76.9</td><td>65</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1627826">
+          <td>217</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627826/">Ivica Zubac</a></td>
+          <td><strong>0.9</strong></td><td>1.2</td><td>76.5</td><td>43</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-2594">
+          <td>217</td>
+          <td class="ranking-name"><a>Kyle Korver</a></td>
+          <td><strong>0.9</strong></td><td>1.0</td><td>88.9</td><td>73</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1628379">
+          <td>217</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628379/">Luke Kennard</a></td>
+          <td><strong>0.9</strong></td><td>1.0</td><td>85.5</td><td>73</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1628462">
+          <td>217</td>
+          <td class="ranking-name"><a>Milos Teodosic</a></td>
+          <td><strong>0.9</strong></td><td>1.0</td><td>84.8</td><td>45</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-201956">
+          <td>217</td>
+          <td class="ranking-name"><a>Omri Casspi</a></td>
+          <td><strong>0.9</strong></td><td>1.3</td><td>72.5</td><td>53</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-1626220">
+          <td>217</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626220/">Royce O&#39;Neale</a></td>
+          <td><strong>0.9</strong></td><td>1.1</td><td>80.3</td><td>69</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-203498">
+          <td>217</td>
+          <td class="ranking-name"><a>Shabazz Muhammad</a></td>
+          <td><strong>0.9</strong></td><td>1.2</td><td>78.0</td><td>43</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1627748">
+          <td>217</td>
+          <td class="ranking-name"><a>Thon Maker</a></td>
+          <td><strong>0.9</strong></td><td>1.3</td><td>69.9</td><td>74</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1627789">
+          <td>217</td>
+          <td class="ranking-name"><a>Timothe Luwawu-Cabarrot</a></td>
+          <td><strong>0.9</strong></td><td>1.1</td><td>79.3</td><td>52</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-203092">
+          <td>217</td>
+          <td class="ranking-name"><a>Tyler Zeller</a></td>
+          <td><strong>0.9</strong></td><td>1.2</td><td>72.2</td><td>66</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1626145">
+          <td>217</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626145/">Tyus Jones</a></td>
+          <td><strong>0.9</strong></td><td>1.0</td><td>87.7</td><td>82</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-201961">
+          <td>217</td>
+          <td class="ranking-name"><a>Wayne Ellington</a></td>
+          <td><strong>0.9</strong></td><td>1.0</td><td>85.9</td><td>77</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-2561">
+          <td>237</td>
+          <td class="ranking-name"><a>David West</a></td>
+          <td><strong>0.8</strong></td><td>1.1</td><td>75.9</td><td>73</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-203926">
+          <td>237</td>
+          <td class="ranking-name"><a>Doug McDermott</a></td>
+          <td><strong>0.8</strong></td><td>1.0</td><td>79.0</td><td>81</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1628393">
+          <td>237</td>
+          <td class="ranking-name"><a>Jawun Evans</a></td>
+          <td><strong>0.8</strong></td><td>1.0</td><td>77.6</td><td>48</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-204060">
+          <td>237</td>
+          <td class="ranking-name"><a>Joe Ingles</a></td>
+          <td><strong>0.8</strong></td><td>1.0</td><td>79.5</td><td>82</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-201578">
+          <td>237</td>
+          <td class="ranking-name"><a>Marreese Speights</a></td>
+          <td><strong>0.8</strong></td><td>1.1</td><td>72.7</td><td>52</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1626158">
+          <td>237</td>
+          <td class="ranking-name"><a>Richaun Holmes</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>66.1</td><td>48</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1628414">
+          <td>237</td>
+          <td class="ranking-name"><a>Sindarius Thornwell</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>67.0</td><td>73</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-202684">
+          <td>237</td>
+          <td class="ranking-name"><a>Tristan Thompson</a></td>
+          <td><strong>0.8</strong></td><td>1.5</td><td>54.4</td><td>53</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1628416">
+          <td>237</td>
+          <td class="ranking-name"><a>Tyler Dorsey</a></td>
+          <td><strong>0.8</strong></td><td>1.1</td><td>71.4</td><td>56</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-203186">
+          <td>237</td>
+          <td class="ranking-name"><a>Willie Reed</a></td>
+          <td><strong>0.8</strong></td><td>1.3</td><td>58.2</td><td>42</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-101161">
+          <td>247</td>
+          <td class="ranking-name"><a>Amir Johnson</a></td>
+          <td><strong>0.7</strong></td><td>1.1</td><td>61.2</td><td>74</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-203382">
+          <td>247</td>
+          <td class="ranking-name"><a>Aron Baynes</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>75.6</td><td>81</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-201980">
+          <td>247</td>
+          <td class="ranking-name"><a>Danny Green</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>76.9</td><td>70</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-203121">
+          <td>247</td>
+          <td class="ranking-name"><a>Darius Miller</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>86.6</td><td>82</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-202327">
+          <td>247</td>
+          <td class="ranking-name"><a>Ekpe Udoh</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>75.0</td><td>63</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1627751">
+          <td>247</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627751/">Jakob Poeltl</a></td>
+          <td><strong>0.7</strong></td><td>1.2</td><td>59.4</td><td>82</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-2207">
+          <td>247</td>
+          <td class="ranking-name"><a>Joe Johnson</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>88.9</td><td>55</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-203090">
+          <td>247</td>
+          <td class="ranking-name"><a>Maurice Harkless</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>71.2</td><td>59</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-203118">
+          <td>247</td>
+          <td class="ranking-name"><a>Mike Scott</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>65.8</td><td>76</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-201156">
+          <td>247</td>
+          <td class="ranking-name"><a>Nick Young</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>86.2</td><td>80</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-203943">
+          <td>247</td>
+          <td class="ranking-name"><a>Noah Vonleh</a></td>
+          <td><strong>0.7</strong></td><td>1.1</td><td>62.1</td><td>54</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1627783">
+          <td>247</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627783/">Pascal Siakam</a></td>
+          <td><strong>0.7</strong></td><td>1.1</td><td>62.1</td><td>81</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-203112">
+          <td>247</td>
+          <td class="ranking-name"><a>Quincy Acy</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>81.7</td><td>70</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-2733">
+          <td>247</td>
+          <td class="ranking-name"><a>Shaun Livingston</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>82.0</td><td>71</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-201152">
+          <td>247</td>
+          <td class="ranking-name"><a>Thaddeus Young</a></td>
+          <td><strong>0.7</strong></td><td>1.1</td><td>59.8</td><td>81</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1626203">
+          <td>247</td>
+          <td class="ranking-name"><a>Treveon Graham</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>69.5</td><td>63</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-203584">
+          <td>247</td>
+          <td class="ranking-name"><a>Troy Daniels</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>87.5</td><td>79</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-1627854">
+          <td>264</td>
+          <td class="ranking-name"><a>Bryn Forbes</a></td>
+          <td><strong>0.6</strong></td><td>0.9</td><td>66.7</td><td>80</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1627738">
+          <td>264</td>
+          <td class="ranking-name"><a>Deyonta Davis</a></td>
+          <td><strong>0.6</strong></td><td>0.9</td><td>66.7</td><td>62</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-202734">
+          <td>264</td>
+          <td class="ranking-name"><a>E&#39;Twaun Moore</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>70.6</td><td>82</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1628373">
+          <td>264</td>
+          <td class="ranking-name"><a>Frank Ntilikina</a></td>
+          <td><strong>0.6</strong></td><td>0.9</td><td>72.1</td><td>78</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-203546">
+          <td>264</td>
+          <td class="ranking-name"><a>Ian Clark</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>76.3</td><td>74</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-201580">
+          <td>264</td>
+          <td class="ranking-name"><a>JaVale McGee</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>73.1</td><td>65</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-201162">
+          <td>264</td>
+          <td class="ranking-name"><a>Jared Dudley</a></td>
+          <td><strong>0.6</strong></td><td>0.7</td><td>77.1</td><td>48</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-201973">
+          <td>264</td>
+          <td class="ranking-name"><a>Jonas Jerebko</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>80.7</td><td>74</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1626172">
+          <td>264</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626172/">Kevon Looney</a></td>
+          <td><strong>0.6</strong></td><td>1.2</td><td>54.5</td><td>66</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-202498">
+          <td>264</td>
+          <td class="ranking-name"><a>Lance Thomas</a></td>
+          <td><strong>0.6</strong></td><td>0.7</td><td>83.0</td><td>73</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-204038">
+          <td>264</td>
+          <td class="ranking-name"><a>Langston Galloway</a></td>
+          <td><strong>0.6</strong></td><td>0.7</td><td>80.5</td><td>58</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1628366">
+          <td>264</td>
+          <td class="ranking-name"><a>Lonzo Ball</a></td>
+          <td><strong>0.6</strong></td><td>1.4</td><td>45.1</td><td>52</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628467">
+          <td>264</td>
+          <td class="ranking-name"><a>Maxi Kleber</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>74.6</td><td>72</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-203526">
+          <td>264</td>
+          <td class="ranking-name"><a>Raul Neto</a></td>
+          <td><strong>0.6</strong></td><td>0.9</td><td>74.3</td><td>41</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-203493">
+          <td>264</td>
+          <td class="ranking-name"><a>Reggie Bullock Jr.</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>79.6</td><td>62</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1626257">
+          <td>264</td>
+          <td class="ranking-name"><a>Salah Mejri</a></td>
+          <td><strong>0.6</strong></td><td>1.1</td><td>57.6</td><td>61</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-203499">
+          <td>264</td>
+          <td class="ranking-name"><a>Shane Larkin</a></td>
+          <td><strong>0.6</strong></td><td>0.7</td><td>86.5</td><td>54</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-204028">
+          <td>264</td>
+          <td class="ranking-name"><a>Tarik Black</a></td>
+          <td><strong>0.6</strong></td><td>1.2</td><td>46.0</td><td>51</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-202325">
+          <td>264</td>
+          <td class="ranking-name"><a>Wesley Johnson</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>74.1</td><td>74</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-1627846">
+          <td>283</td>
+          <td class="ranking-name"><a>Abdel Nader</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>59.0</td><td>48</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-203518">
+          <td>283</td>
+          <td class="ranking-name"><a>Alex Abrines</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>84.8</td><td>75</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-202722">
+          <td>283</td>
+          <td class="ranking-name"><a>Davis Bertans</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>81.6</td><td>77</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1627756">
+          <td>283</td>
+          <td class="ranking-name"><a>Denzel Valentine</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>74.5</td><td>77</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1627733">
+          <td>283</td>
+          <td class="ranking-name"><a>Dragan Bender</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>76.5</td><td>82</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-2747">
+          <td>283</td>
+          <td class="ranking-name"><a>JR Smith</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>69.6</td><td>80</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203530">
+          <td>283</td>
+          <td class="ranking-name"><a>Joffrey Lauvergne</a></td>
+          <td><strong>0.5</strong></td><td>0.9</td><td>63.8</td><td>55</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1628395">
+          <td>283</td>
+          <td class="ranking-name"><a>Jordan Bell</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>68.2</td><td>57</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-201585">
+          <td>283</td>
+          <td class="ranking-name"><a>Kosta Koufos</a></td>
+          <td><strong>0.5</strong></td><td>1.0</td><td>44.6</td><td>71</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1628370">
+          <td>283</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628370/">Malik Monk</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>84.2</td><td>63</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-203101">
+          <td>283</td>
+          <td class="ranking-name"><a>Miles Plumlee</a></td>
+          <td><strong>0.5</strong></td><td>1.1</td><td>45.0</td><td>55</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-202357">
+          <td>283</td>
+          <td class="ranking-name"><a>Nemanja Bjelica</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>80.0</td><td>67</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-203917">
+          <td>283</td>
+          <td class="ranking-name"><a>Nik Stauskas</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>72.4</td><td>41</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1626181">
+          <td>283</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1626181/">Norman Powell</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>82.1</td><td>70</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-1628384">
+          <td>283</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628384/">OG Anunoby</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>62.9</td><td>74</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-200782">
+          <td>283</td>
+          <td class="ranking-name"><a>P.J. Tucker</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>71.7</td><td>82</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1626192">
+          <td>283</td>
+          <td class="ranking-name"><a>Pat Connaughton</a></td>
+          <td><strong>0.5</strong></td><td>0.5</td><td>84.1</td><td>82</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-1627775">
+          <td>283</td>
+          <td class="ranking-name"><a>Patrick McCaw</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>76.5</td><td>57</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-202335">
+          <td>283</td>
+          <td class="ranking-name"><a>Patrick Patterson</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>87.0</td><td>82</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1626155">
+          <td>283</td>
+          <td class="ranking-name"><a>Sam Dekker</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>66.1</td><td>73</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-203503">
+          <td>283</td>
+          <td class="ranking-name"><a>Tony Snell</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>79.2</td><td>75</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1713">
+          <td>283</td>
+          <td class="ranking-name"><a>Vince Carter</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>75.7</td><td>58</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1628411">
+          <td>283</td>
+          <td class="ranking-name"><a>Wes Iwundu</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>72.3</td><td>62</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-201167">
+          <td>306</td>
+          <td class="ranking-name"><a>Arron Afflalo</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>84.6</td><td>53</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1626224">
+          <td>306</td>
+          <td class="ranking-name"><a>Cedi Osman</a></td>
+          <td><strong>0.4</strong></td><td>0.8</td><td>56.5</td><td>61</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1628422">
+          <td>306</td>
+          <td class="ranking-name"><a>Damyean Dotson</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>69.6</td><td>44</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-201967">
+          <td>306</td>
+          <td class="ranking-name"><a>Dante Cunningham</a></td>
+          <td><strong>0.4</strong></td><td>0.7</td><td>59.6</td><td>73</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1628407">
+          <td>306</td>
+          <td class="ranking-name"><a>Dwayne Bacon</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>80.0</td><td>53</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-1626202">
+          <td>306</td>
+          <td class="ranking-name"><a>Joe Young</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>75.9</td><td>53</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-101181">
+          <td>306</td>
+          <td class="ranking-name"><a>Jose Calderon</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>80.0</td><td>57</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-1628382">
+          <td>306</td>
+          <td class="ranking-name"><a>Justin Jackson</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>72.2</td><td>68</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-203512">
+          <td>306</td>
+          <td class="ranking-name"><a>Lucas Nogueira</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>67.9</td><td>49</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-1627736">
+          <td>306</td>
+          <td class="ranking-name"><a>Malik Beasley</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>66.7</td><td>62</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-1627835">
+          <td>306</td>
+          <td class="ranking-name"><a>Paul Zipser</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>76.0</td><td>54</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-200765">
+          <td>306</td>
+          <td class="ranking-name"><a>Rajon Rondo</a></td>
+          <td><strong>0.4</strong></td><td>0.7</td><td>54.3</td><td>65</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-101109">
+          <td>306</td>
+          <td class="ranking-name"><a>Raymond Felton</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>81.8</td><td>82</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1628425">
+          <td>306</td>
+          <td class="ranking-name"><a>Sterling Brown</a></td>
+          <td><strong>0.4</strong></td><td>0.4</td><td>87.5</td><td>54</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-204456">
+          <td>306</td>
+          <td class="ranking-name"><a href="/nba_stats/player/204456/">T.J. McConnell</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>79.5</td><td>76</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-204025">
+          <td>306</td>
+          <td class="ranking-name"><a>Tim Frazier</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>76.7</td><td>59</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-203898">
+          <td>306</td>
+          <td class="ranking-name"><a>Tyler Ennis</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>75.9</td><td>54</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628380">
+          <td>306</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628380/">Zach Collins</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>64.3</td><td>66</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-203464">
+          <td>324</td>
+          <td class="ranking-name"><a>Brandon Paul</a></td>
+          <td><strong>0.3</strong></td><td>0.7</td><td>51.2</td><td>64</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-101112">
+          <td>324</td>
+          <td class="ranking-name"><a>Channing Frye</a></td>
+          <td><strong>0.3</strong></td><td>0.4</td><td>89.5</td><td>53</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-2749">
+          <td>324</td>
+          <td class="ranking-name"><a>Jameer Nelson</a></td>
+          <td><strong>0.3</strong></td><td>0.4</td><td>80.0</td><td>50</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-202337">
+          <td>324</td>
+          <td class="ranking-name"><a>Luke Babbitt</a></td>
+          <td><strong>0.3</strong></td><td>0.4</td><td>77.3</td><td>50</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1627875">
+          <td>324</td>
+          <td class="ranking-name"><a>Marcus Georges-Hunt</a></td>
+          <td><strong>0.3</strong></td><td>0.5</td><td>61.9</td><td>42</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-1628400">
+          <td>324</td>
+          <td class="ranking-name"><a>Semi Ojeleye</a></td>
+          <td><strong>0.3</strong></td><td>0.6</td><td>61.0</td><td>73</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-203961">
+          <td>330</td>
+          <td class="ranking-name"><a>Eric Moreland</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>37.9</td><td>67</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1891">
+          <td>330</td>
+          <td class="ranking-name"><a>Jason Terry</a></td>
+          <td><strong>0.2</strong></td><td>0.2</td><td>88.9</td><td>51</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1628388">
+          <td>330</td>
+          <td class="ranking-name"><a>T.J. Leaf</a></td>
+          <td><strong>0.2</strong></td><td>0.3</td><td>62.5</td><td>53</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-203962">
+          <td>333</td>
+          <td class="ranking-name"><a>Josh Huestis</a></td>
+          <td><strong>0.1</strong></td><td>0.3</td><td>30.0</td><td>69</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1628390">
+          <td>333</td>
+          <td class="ranking-name"><a>Terrance Ferguson</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>90.0</td><td>61</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-202732">
+          <td>335</td>
+          <td class="ranking-name"><a>DeAndre Liggins</a></td>
+          <td><strong>0.0</strong></td><td>0.1</td><td>40.0</td><td>58</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-202391">
+          <td>–</td>
+          <td class="ranking-name"><a>Jeremy Lin</a></td>
+          <td><strong>7.0</strong></td><td>7.0</td><td>100.0</td><td>1</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-201144">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/201144/">Mike Conley</a></td>
+          <td><strong>4.4</strong></td><td>5.5</td><td>80.3</td><td>12</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-201568">
+          <td>–</td>
+          <td class="ranking-name"><a>Danilo Gallinari</a></td>
+          <td><strong>3.9</strong></td><td>4.1</td><td>93.1</td><td>21</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-202738">
+          <td>–</td>
+          <td class="ranking-name"><a>Isaiah Thomas</a></td>
+          <td><strong>3.7</strong></td><td>4.1</td><td>89.3</td><td>32</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-203897">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/203897/">Zach LaVine</a></td>
+          <td><strong>3.6</strong></td><td>4.5</td><td>81.3</td><td>24</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-202695">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/202695/">Kawhi Leonard</a></td>
+          <td><strong>3.4</strong></td><td>4.2</td><td>81.6</td><td>9</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-202705">
+          <td>–</td>
+          <td class="ranking-name"><a>MarShon Brooks</a></td>
+          <td><strong>2.9</strong></td><td>3.3</td><td>87.0</td><td>7</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-200794">
+          <td>–</td>
+          <td class="ranking-name"><a>Paul Millsap</a></td>
+          <td><strong>2.9</strong></td><td>4.2</td><td>69.6</td><td>38</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203477">
+          <td>–</td>
+          <td class="ranking-name"><a>Isaiah Canaan</a></td>
+          <td><strong>2.3</strong></td><td>2.6</td><td>90.2</td><td>20</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-1626246">
+          <td>–</td>
+          <td class="ranking-name"><a>Boban Marjanovic</a></td>
+          <td><strong>2.0</strong></td><td>2.5</td><td>79.4</td><td>39</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-204022">
+          <td>–</td>
+          <td class="ranking-name"><a>Jack Cooley</a></td>
+          <td><strong>2.0</strong></td><td>2.7</td><td>73.7</td><td>7</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1627820">
+          <td>–</td>
+          <td class="ranking-name"><a>Tyrone Wallace</a></td>
+          <td><strong>2.0</strong></td><td>2.6</td><td>78.2</td><td>30</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-203469">
+          <td>–</td>
+          <td class="ranking-name"><a>Cody Zeller</a></td>
+          <td><strong>1.8</strong></td><td>2.6</td><td>71.8</td><td>33</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-203957">
+          <td>–</td>
+          <td class="ranking-name"><a>Dante Exum</a></td>
+          <td><strong>1.8</strong></td><td>2.2</td><td>80.6</td><td>14</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1628455">
+          <td>–</td>
+          <td class="ranking-name"><a>Mike James</a></td>
+          <td><strong>1.8</strong></td><td>2.3</td><td>76.2</td><td>36</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-203079">
+          <td>–</td>
+          <td class="ranking-name"><a>Dion Waiters</a></td>
+          <td><strong>1.7</strong></td><td>2.3</td><td>73.9</td><td>30</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1628469">
+          <td>–</td>
+          <td class="ranking-name"><a>Antonio Blakeney</a></td>
+          <td><strong>1.6</strong></td><td>2.1</td><td>76.9</td><td>19</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-201565">
+          <td>–</td>
+          <td class="ranking-name"><a>Derrick Rose</a></td>
+          <td><strong>1.6</strong></td><td>1.8</td><td>87.0</td><td>25</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-202720">
+          <td>–</td>
+          <td class="ranking-name"><a>Jon Leuer</a></td>
+          <td><strong>1.6</strong></td><td>1.9</td><td>86.7</td><td>8</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-201196">
+          <td>–</td>
+          <td class="ranking-name"><a>Ramon Sessions</a></td>
+          <td><strong>1.6</strong></td><td>2.0</td><td>77.2</td><td>28</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-201281">
+          <td>–</td>
+          <td class="ranking-name"><a>Andre Ingram</a></td>
+          <td><strong>1.5</strong></td><td>1.5</td><td>100.0</td><td>2</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1627814">
+          <td>–</td>
+          <td class="ranking-name"><a>Damion Lee</a></td>
+          <td><strong>1.5</strong></td><td>1.9</td><td>75.9</td><td>15</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1627850">
+          <td>–</td>
+          <td class="ranking-name"><a>Marshall Plumlee</a></td>
+          <td><strong>1.5</strong></td><td>2.0</td><td>75.0</td><td>8</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1626151">
+          <td>–</td>
+          <td class="ranking-name"><a>Aaron Harrison</a></td>
+          <td><strong>1.4</strong></td><td>1.9</td><td>76.5</td><td>9</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1628405">
+          <td>–</td>
+          <td class="ranking-name"><a>Johnathan Motley</a></td>
+          <td><strong>1.4</strong></td><td>2.5</td><td>53.6</td><td>11</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1627982">
+          <td>–</td>
+          <td class="ranking-name"><a>Josh Gray</a></td>
+          <td><strong>1.4</strong></td><td>2.2</td><td>63.6</td><td>5</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-204065">
+          <td>–</td>
+          <td class="ranking-name"><a>David Stockton</a></td>
+          <td><strong>1.3</strong></td><td>1.3</td><td>100.0</td><td>3</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-203953">
+          <td>–</td>
+          <td class="ranking-name"><a>Jabari Parker</a></td>
+          <td><strong>1.3</strong></td><td>1.7</td><td>74.1</td><td>31</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-201976">
+          <td>–</td>
+          <td class="ranking-name"><a>Patrick Beverley</a></td>
+          <td><strong>1.3</strong></td><td>1.5</td><td>82.4</td><td>11</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-1627782">
+          <td>–</td>
+          <td class="ranking-name"><a>Wayne Selden</a></td>
+          <td><strong>1.3</strong></td><td>1.7</td><td>74.6</td><td>35</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1626210">
+          <td>–</td>
+          <td class="ranking-name"><a>Alan Williams</a></td>
+          <td><strong>1.2</strong></td><td>1.8</td><td>66.7</td><td>5</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-202779">
+          <td>–</td>
+          <td class="ranking-name"><a>Dwight Buycks</a></td>
+          <td><strong>1.2</strong></td><td>1.4</td><td>87.8</td><td>29</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1627885">
+          <td>–</td>
+          <td class="ranking-name"><a>Shaquille Harrison</a></td>
+          <td><strong>1.2</strong></td><td>1.7</td><td>73.7</td><td>23</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-200757">
+          <td>–</td>
+          <td class="ranking-name"><a>Thabo Sefolosha</a></td>
+          <td><strong>1.2</strong></td><td>1.4</td><td>81.5</td><td>38</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1627863">
+          <td>–</td>
+          <td class="ranking-name"><a>Danuel House Jr.</a></td>
+          <td><strong>1.1</strong></td><td>1.3</td><td>80.6</td><td>23</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-202702">
+          <td>–</td>
+          <td class="ranking-name"><a>Kenneth Faried</a></td>
+          <td><strong>1.1</strong></td><td>1.6</td><td>70.6</td><td>32</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203082">
+          <td>–</td>
+          <td class="ranking-name"><a>Terrence Ross</a></td>
+          <td><strong>1.1</strong></td><td>1.5</td><td>75.0</td><td>24</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1628935">
+          <td>–</td>
+          <td class="ranking-name"><a>Aaron Jackson</a></td>
+          <td><strong>1.0</strong></td><td>2.0</td><td>50.0</td><td>1</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-203940">
+          <td>–</td>
+          <td class="ranking-name"><a>Adreian Payne</a></td>
+          <td><strong>1.0</strong></td><td>1.2</td><td>83.3</td><td>5</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1627866">
+          <td>–</td>
+          <td class="ranking-name"><a>Jameel Warney</a></td>
+          <td><strong>1.0</strong></td><td>1.7</td><td>60.0</td><td>3</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-2570">
+          <td>–</td>
+          <td class="ranking-name"><a>Kendrick Perkins</a></td>
+          <td><strong>1.0</strong></td><td>2.0</td><td>50.0</td><td>1</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203816">
+          <td>–</td>
+          <td class="ranking-name"><a>Scotty Hopson</a></td>
+          <td><strong>1.0</strong></td><td>2.0</td><td>50.0</td><td>1</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-203504">
+          <td>–</td>
+          <td class="ranking-name"><a>Trey Burke</a></td>
+          <td><strong>1.0</strong></td><td>1.6</td><td>64.9</td><td>36</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-1627786">
+          <td>–</td>
+          <td class="ranking-name"><a>Troy Williams</a></td>
+          <td><strong>1.0</strong></td><td>1.4</td><td>66.7</td><td>21</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-201573">
+          <td>–</td>
+          <td class="ranking-name"><a>Jerryd Bayless</a></td>
+          <td><strong>0.9</strong></td><td>1.1</td><td>79.5</td><td>39</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627735">
+          <td>–</td>
+          <td class="ranking-name"><a>Wade Baldwin IV</a></td>
+          <td><strong>0.9</strong></td><td>1.4</td><td>60.0</td><td>7</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-2744">
+          <td>–</td>
+          <td class="ranking-name"><a>Al Jefferson</a></td>
+          <td><strong>0.8</strong></td><td>1.0</td><td>83.3</td><td>36</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-201148">
+          <td>–</td>
+          <td class="ranking-name"><a>Brandan Wright</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>63.6</td><td>28</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1627884">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627884/">Derrick Jones Jr.</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>66.7</td><td>20</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1628401">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628401/">Derrick White</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>70.0</td><td>17</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-202697">
+          <td>–</td>
+          <td class="ranking-name"><a>Iman Shumpert</a></td>
+          <td><strong>0.8</strong></td><td>1.1</td><td>73.3</td><td>14</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1627785">
+          <td>–</td>
+          <td class="ranking-name"><a>Isaiah Whitehead</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>68.4</td><td>16</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1628397">
+          <td>–</td>
+          <td class="ranking-name"><a>Ivan Rabb</a></td>
+          <td><strong>0.8</strong></td><td>1.0</td><td>80.6</td><td>36</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1626143">
+          <td>–</td>
+          <td class="ranking-name"><a>Jahlil Okafor</a></td>
+          <td><strong>0.8</strong></td><td>1.0</td><td>72.4</td><td>28</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1627883">
+          <td>–</td>
+          <td class="ranking-name"><a>Jalen Jones</a></td>
+          <td><strong>0.8</strong></td><td>1.2</td><td>63.2</td><td>16</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1628424">
+          <td>–</td>
+          <td class="ranking-name"><a>Kobi Simmons</a></td>
+          <td><strong>0.8</strong></td><td>0.8</td><td>100.0</td><td>32</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1628681">
+          <td>–</td>
+          <td class="ranking-name"><a>Rodney Purvis</a></td>
+          <td><strong>0.8</strong></td><td>0.9</td><td>86.7</td><td>16</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1628504">
+          <td>–</td>
+          <td class="ranking-name"><a>Xavier Rathan-Mayes</a></td>
+          <td><strong>0.8</strong></td><td>1.8</td><td>44.4</td><td>5</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1627790">
+          <td>–</td>
+          <td class="ranking-name"><a>Ante Zizic</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>72.4</td><td>32</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-201943">
+          <td>–</td>
+          <td class="ranking-name"><a>Brandon Jennings</a></td>
+          <td><strong>0.7</strong></td><td>0.7</td><td>100.0</td><td>14</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1627761">
+          <td>–</td>
+          <td class="ranking-name"><a>DeAndre&#39; Bembry</a></td>
+          <td><strong>0.7</strong></td><td>1.3</td><td>57.6</td><td>26</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-2731">
+          <td>–</td>
+          <td class="ranking-name"><a>Emeka Okafor</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>81.8</td><td>26</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1627740">
+          <td>–</td>
+          <td class="ranking-name"><a>Henry Ellenson</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>86.2</td><td>38</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1628439">
+          <td>–</td>
+          <td class="ranking-name"><a>Isaiah Hicks</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>66.7</td><td>18</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-203949">
+          <td>–</td>
+          <td class="ranking-name"><a>James Michael McAdoo</a></td>
+          <td><strong>0.7</strong></td><td>0.7</td><td>100.0</td><td>3</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-203923">
+          <td>–</td>
+          <td class="ranking-name"><a>James Young</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>66.7</td><td>6</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1628371">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628371/">Jonathan Isaac</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>76.0</td><td>27</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1626147">
+          <td>–</td>
+          <td class="ranking-name"><a>Justin Anderson</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>73.7</td><td>38</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627770">
+          <td>–</td>
+          <td class="ranking-name"><a>Kay Felder</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>91.7</td><td>16</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-1627858">
+          <td>–</td>
+          <td class="ranking-name"><a>Kyle Collinsworth</a></td>
+          <td><strong>0.7</strong></td><td>1.3</td><td>52.5</td><td>32</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1627781">
+          <td>–</td>
+          <td class="ranking-name"><a>Malachi Richardson</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>77.3</td><td>26</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-1628365">
+          <td>–</td>
+          <td class="ranking-name"><a>Markelle Fultz</a></td>
+          <td><strong>0.7</strong></td><td>1.5</td><td>47.6</td><td>14</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-203104">
+          <td>–</td>
+          <td class="ranking-name"><a>Marquis Teague</a></td>
+          <td><strong>0.7</strong></td><td>1.7</td><td>40.0</td><td>3</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-203521">
+          <td>–</td>
+          <td class="ranking-name"><a>Matthew Dellavedova</a></td>
+          <td><strong>0.7</strong></td><td>0.7</td><td>92.6</td><td>38</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1628420">
+          <td>–</td>
+          <td class="ranking-name"><a>Monte Morris</a></td>
+          <td><strong>0.7</strong></td><td>0.7</td><td>100.0</td><td>3</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203457">
+          <td>–</td>
+          <td class="ranking-name"><a>Nerlens Noel</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>75.0</td><td>30</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1626188">
+          <td>–</td>
+          <td class="ranking-name"><a>Quinn Cook</a></td>
+          <td><strong>0.7</strong></td><td>0.8</td><td>88.0</td><td>33</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-1627758">
+          <td>–</td>
+          <td class="ranking-name"><a>Ron Baker</a></td>
+          <td><strong>0.7</strong></td><td>0.9</td><td>76.9</td><td>29</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-1627817">
+          <td>–</td>
+          <td class="ranking-name"><a>Tim Quarterman</a></td>
+          <td><strong>0.7</strong></td><td>0.7</td><td>100.0</td><td>3</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-202389">
+          <td>–</td>
+          <td class="ranking-name"><a>Timofey Mozgov</a></td>
+          <td><strong>0.7</strong></td><td>1.0</td><td>76.7</td><td>31</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1627936">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627936/">Alex Caruso</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>70.0</td><td>37</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-201160">
+          <td>–</td>
+          <td class="ranking-name"><a>Jason Smith</a></td>
+          <td><strong>0.6</strong></td><td>0.6</td><td>90.5</td><td>33</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-203948">
+          <td>–</td>
+          <td class="ranking-name"><a>Johnny O&#39;Bryant III</a></td>
+          <td><strong>0.6</strong></td><td>0.7</td><td>84.0</td><td>36</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-1626175">
+          <td>–</td>
+          <td class="ranking-name"><a>Jordan Mickey</a></td>
+          <td><strong>0.6</strong></td><td>0.8</td><td>68.4</td><td>23</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-202713">
+          <td>–</td>
+          <td class="ranking-name"><a>Kyle Singler</a></td>
+          <td><strong>0.6</strong></td><td>1.1</td><td>53.8</td><td>12</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-202347">
+          <td>–</td>
+          <td class="ranking-name"><a>Quincy Pondexter</a></td>
+          <td><strong>0.6</strong></td><td>0.7</td><td>82.4</td><td>23</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1628470">
+          <td>–</td>
+          <td class="ranking-name"><a>Torrey Craig</a></td>
+          <td><strong>0.6</strong></td><td>0.9</td><td>62.9</td><td>39</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-1626166">
+          <td>–</td>
+          <td class="ranking-name"><a>Cameron Payne</a></td>
+          <td><strong>0.5</strong></td><td>0.6</td><td>75.0</td><td>25</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-202718">
+          <td>–</td>
+          <td class="ranking-name"><a>Chandler Parsons</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>63.0</td><td>36</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1626191">
+          <td>–</td>
+          <td class="ranking-name"><a>Chris McCullough</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>64.3</td><td>19</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-1627827">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627827/">Dorian Finney-Smith</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>73.3</td><td>21</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-1627824">
+          <td>–</td>
+          <td class="ranking-name"><a>Guerschon Yabusele</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>68.2</td><td>33</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1628387">
+          <td>–</td>
+          <td class="ranking-name"><a>Ike Anigbogu</a></td>
+          <td><strong>0.5</strong></td><td>0.5</td><td>83.3</td><td>11</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-203960">
+          <td>–</td>
+          <td class="ranking-name"><a>JaKarr Sampson</a></td>
+          <td><strong>0.5</strong></td><td>0.7</td><td>62.5</td><td>22</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1628444">
+          <td>–</td>
+          <td class="ranking-name"><a>Jabari Bird</a></td>
+          <td><strong>0.5</strong></td><td>1.0</td><td>46.2</td><td>13</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1628503">
+          <td>–</td>
+          <td class="ranking-name"><a>Jamel Artis</a></td>
+          <td><strong>0.5</strong></td><td>0.8</td><td>58.3</td><td>15</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-1627762">
+          <td>–</td>
+          <td class="ranking-name"><a>Joel Bolomboy</a></td>
+          <td><strong>0.5</strong></td><td>1.0</td><td>50.0</td><td>6</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-2754">
+          <td>–</td>
+          <td class="ranking-name"><a>Tony Allen</a></td>
+          <td><strong>0.5</strong></td><td>1.0</td><td>52.4</td><td>22</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-204037">
+          <td>–</td>
+          <td class="ranking-name"><a>Travis Wear</a></td>
+          <td><strong>0.5</strong></td><td>0.5</td><td>100.0</td><td>17</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628409">
+          <td>–</td>
+          <td class="ranking-name"><a>Alec Peters</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>80.0</td><td>20</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-1627362">
+          <td>–</td>
+          <td class="ranking-name"><a>Briante Weber</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>80.0</td><td>18</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-203998">
+          <td>–</td>
+          <td class="ranking-name"><a>Bruno Caboclo</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>83.3</td><td>12</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1628403">
+          <td>–</td>
+          <td class="ranking-name"><a>Caleb Swanigan</a></td>
+          <td><strong>0.4</strong></td><td>0.7</td><td>66.7</td><td>27</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-1626177">
+          <td>–</td>
+          <td class="ranking-name"><a>Dakari Johnson</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>55.0</td><td>31</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1626199">
+          <td>–</td>
+          <td class="ranking-name"><a>Darrun Hilliard</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>85.7</td><td>14</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1628432">
+          <td>–</td>
+          <td class="ranking-name"><a>Davon Reed</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>66.7</td><td>21</td>
+          <td>PHX</td>
+        </tr>
+        
+        <tr id="row-1628476">
+          <td>–</td>
+          <td class="ranking-name"><a>Derrick Walton Jr.</a></td>
+          <td><strong>0.4</strong></td><td>0.4</td><td>100.0</td><td>16</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-203922">
+          <td>–</td>
+          <td class="ranking-name"><a>Glenn Robinson III</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>81.8</td><td>23</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-204066">
+          <td>–</td>
+          <td class="ranking-name"><a>John Holland</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>69.2</td><td>24</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203705">
+          <td>–</td>
+          <td class="ranking-name"><a>Josh Magette</a></td>
+          <td><strong>0.4</strong></td><td>0.4</td><td>100.0</td><td>18</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1627823">
+          <td>–</td>
+          <td class="ranking-name"><a>Juancho Hernangomez</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>83.3</td><td>25</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-1628443">
+          <td>–</td>
+          <td class="ranking-name"><a>Kadeem Allen</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>77.8</td><td>18</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1628436">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628436/">Luke Kornet</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>72.7</td><td>20</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-1627779">
+          <td>–</td>
+          <td class="ranking-name"><a>Marcus Paige</a></td>
+          <td><strong>0.4</strong></td><td>0.4</td><td>100.0</td><td>5</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-1628495">
+          <td>–</td>
+          <td class="ranking-name"><a>Milton Doyle</a></td>
+          <td><strong>0.4</strong></td><td>0.8</td><td>50.0</td><td>10</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-1626154">
+          <td>–</td>
+          <td class="ranking-name"><a>RJ Hunter</a></td>
+          <td><strong>0.4</strong></td><td>0.4</td><td>100.0</td><td>5</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1628463">
+          <td>–</td>
+          <td class="ranking-name"><a>Tyler Cavanaugh</a></td>
+          <td><strong>0.4</strong></td><td>0.5</td><td>81.0</td><td>39</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1627215">
+          <td>–</td>
+          <td class="ranking-name"><a>Walt Lemon Jr.</a></td>
+          <td><strong>0.4</strong></td><td>0.6</td><td>66.7</td><td>5</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1627753">
+          <td>–</td>
+          <td class="ranking-name"><a>Zhou Qi</a></td>
+          <td><strong>0.4</strong></td><td>0.7</td><td>66.7</td><td>18</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-201166">
+          <td>–</td>
+          <td class="ranking-name"><a>Aaron Brooks</a></td>
+          <td><strong>0.3</strong></td><td>0.3</td><td>72.7</td><td>32</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-203460">
+          <td>–</td>
+          <td class="ranking-name"><a>Andre Roberson</a></td>
+          <td><strong>0.3</strong></td><td>1.0</td><td>31.6</td><td>39</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-203710">
+          <td>–</td>
+          <td class="ranking-name"><a>C.J. Williams</a></td>
+          <td><strong>0.3</strong></td><td>0.4</td><td>81.3</td><td>38</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-1628492">
+          <td>–</td>
+          <td class="ranking-name"><a>Gian Clavell</a></td>
+          <td><strong>0.3</strong></td><td>0.3</td><td>100.0</td><td>7</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-201149">
+          <td>–</td>
+          <td class="ranking-name"><a>Joakim Noah</a></td>
+          <td><strong>0.3</strong></td><td>0.6</td><td>50.0</td><td>7</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-1626259">
+          <td>–</td>
+          <td class="ranking-name"><a>Malcolm Miller</a></td>
+          <td><strong>0.3</strong></td><td>0.3</td><td>100.0</td><td>15</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-203086">
+          <td>–</td>
+          <td class="ranking-name"><a>Meyers Leonard</a></td>
+          <td><strong>0.3</strong></td><td>0.3</td><td>81.8</td><td>33</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-1627988">
+          <td>–</td>
+          <td class="ranking-name"><a>Myke Henry</a></td>
+          <td><strong>0.3</strong></td><td>0.5</td><td>60.0</td><td>20</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-2555">
+          <td>–</td>
+          <td class="ranking-name"><a>Nick Collison</a></td>
+          <td><strong>0.3</strong></td><td>0.9</td><td>38.5</td><td>15</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-1627855">
+          <td>–</td>
+          <td class="ranking-name"><a>Okaro White</a></td>
+          <td><strong>0.3</strong></td><td>0.5</td><td>66.7</td><td>6</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-203524">
+          <td>–</td>
+          <td class="ranking-name"><a>Solomon Hill</a></td>
+          <td><strong>0.3</strong></td><td>0.5</td><td>50.0</td><td>12</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1628418">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628418/">Thomas Bryant</a></td>
+          <td><strong>0.3</strong></td><td>0.6</td><td>55.6</td><td>15</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628499">
+          <td>–</td>
+          <td class="ranking-name"><a>Antonius Cleveland</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>66.7</td><td>17</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1627744">
+          <td>–</td>
+          <td class="ranking-name"><a>Brice Johnson</a></td>
+          <td><strong>0.2</strong></td><td>0.3</td><td>60.0</td><td>18</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1627745">
+          <td>–</td>
+          <td class="ranking-name"><a>Damian Jones</a></td>
+          <td><strong>0.2</strong></td><td>0.3</td><td>60.0</td><td>15</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-2863">
+          <td>–</td>
+          <td class="ranking-name"><a>Damien Wilkins</a></td>
+          <td><strong>0.2</strong></td><td>0.2</td><td>75.0</td><td>19</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1628451">
+          <td>–</td>
+          <td class="ranking-name"><a>Jacob Wiley</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>50.0</td><td>5</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-202348">
+          <td>–</td>
+          <td class="ranking-name"><a>Jordan Crawford</a></td>
+          <td><strong>0.2</strong></td><td>0.2</td><td>100.0</td><td>5</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1628506">
+          <td>–</td>
+          <td class="ranking-name"><a>London Perrantes</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>60.0</td><td>14</td>
+          <td>CLE</td>
+        </tr>
+        
+        <tr id="row-201600">
+          <td>–</td>
+          <td class="ranking-name"><a>Omer Asik</a></td>
+          <td><strong>0.2</strong></td><td>0.7</td><td>30.8</td><td>18</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-2210">
+          <td>–</td>
+          <td class="ranking-name"><a>Richard Jefferson</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>57.1</td><td>20</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-203585">
+          <td>–</td>
+          <td class="ranking-name"><a>Rodney McGruder</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>50.0</td><td>18</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1627853">
+          <td>–</td>
+          <td class="ranking-name"><a>Ryan Arcidiacono</a></td>
+          <td><strong>0.2</strong></td><td>0.3</td><td>83.3</td><td>24</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1628396">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1628396/">Tony Bradley</a></td>
+          <td><strong>0.2</strong></td><td>0.2</td><td>100.0</td><td>9</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-203505">
+          <td>–</td>
+          <td class="ranking-name"><a>Vander Blue</a></td>
+          <td><strong>0.2</strong></td><td>0.4</td><td>50.0</td><td>5</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-204098">
+          <td>–</td>
+          <td class="ranking-name"><a>Xavier Munford</a></td>
+          <td><strong>0.2</strong></td><td>0.3</td><td>50.0</td><td>6</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1628035">
+          <td>–</td>
+          <td class="ranking-name"><a>Alfonzo McKinnie</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>66.7</td><td>14</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-101106">
+          <td>–</td>
+          <td class="ranking-name"><a>Andrew Bogut</a></td>
+          <td><strong>0.1</strong></td><td>0.1</td><td>100.0</td><td>24</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628510">
+          <td>–</td>
+          <td class="ranking-name"><a>Andrew White III</a></td>
+          <td><strong>0.1</strong></td><td>0.3</td><td>25.0</td><td>15</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-201628">
+          <td>–</td>
+          <td class="ranking-name"><a>Bobby Brown</a></td>
+          <td><strong>0.1</strong></td><td>0.1</td><td>50.0</td><td>20</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1628429">
+          <td>–</td>
+          <td class="ranking-name"><a>Charles Cooke</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>50.0</td><td>13</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-202332">
+          <td>–</td>
+          <td class="ranking-name"><a>Cole Aldrich</a></td>
+          <td><strong>0.1</strong></td><td>0.3</td><td>33.3</td><td>21</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-201589">
+          <td>–</td>
+          <td class="ranking-name"><a>Darrell Arthur</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>66.7</td><td>19</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-1627743">
+          <td>–</td>
+          <td class="ranking-name"><a>Demetrius Jackson</a></td>
+          <td><strong>0.1</strong></td><td>0.1</td><td>50.0</td><td>15</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627788">
+          <td>–</td>
+          <td class="ranking-name"><a>Furkan Korkmaz</a></td>
+          <td><strong>0.1</strong></td><td>0.3</td><td>50.0</td><td>14</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627780">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627780/">Gary Payton II</a></td>
+          <td><strong>0.1</strong></td><td>0.4</td><td>33.3</td><td>23</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1627777">
+          <td>–</td>
+          <td class="ranking-name"><a href="/nba_stats/player/1627777/">Georges Niang</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>50.0</td><td>9</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1627774">
+          <td>–</td>
+          <td class="ranking-name"><a>Jake Layman</a></td>
+          <td><strong>0.1</strong></td><td>0.1</td><td>66.7</td><td>35</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-203966">
+          <td>–</td>
+          <td class="ranking-name"><a>Jamil Wilson</a></td>
+          <td><strong>0.1</strong></td><td>0.3</td><td>50.0</td><td>15</td>
+          <td>LAC</td>
+        </tr>
+        
+        <tr id="row-203481">
+          <td>–</td>
+          <td class="ranking-name"><a>Jeff Withey</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>50.0</td><td>10</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-203485">
+          <td>–</td>
+          <td class="ranking-name"><a>Lorenzo Brown</a></td>
+          <td><strong>0.1</strong></td><td>0.1</td><td>100.0</td><td>14</td>
+          <td>TOR</td>
+        </tr>
+        
+        <tr id="row-1628502">
+          <td>–</td>
+          <td class="ranking-name"><a>Nigel Hayes-Davis</a></td>
+          <td><strong>0.1</strong></td><td>0.3</td><td>33.3</td><td>9</td>
+          <td>SAC</td>
+        </tr>
+        
+        <tr id="row-1626173">
+          <td>–</td>
+          <td class="ranking-name"><a>Rashad Vaughn</a></td>
+          <td><strong>0.1</strong></td><td>0.2</td><td>66.7</td><td>28</td>
+          <td>ORL</td>
+        </tr>
+        
+        <tr id="row-2617">
+          <td>–</td>
+          <td class="ranking-name"><a>Udonis Haslem</a></td>
+          <td><strong>0.1</strong></td><td>0.1</td><td>50.0</td><td>14</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1627816">
+          <td>–</td>
+          <td class="ranking-name"><a>Alex Poythress</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>25</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1626148">
+          <td>–</td>
+          <td class="ranking-name"><a>Anthony Brown</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-1628500">
+          <td>–</td>
+          <td class="ranking-name"><a>Ben Moore</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>2</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1627778">
+          <td>–</td>
+          <td class="ranking-name"><a>Chinanu Onuaku</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1628449">
+          <td>–</td>
+          <td class="ranking-name"><a>Chris Boucher</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>GSW</td>
+        </tr>
+        
+        <tr id="row-1628391">
+          <td>–</td>
+          <td class="ranking-name"><a>D.J. Wilson</a></td>
+          <td><strong>0.0</strong></td><td>0.1</td><td>50.0</td><td>22</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-1627772">
+          <td>–</td>
+          <td class="ranking-name"><a>Daniel Hamilton</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>6</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-202682">
+          <td>–</td>
+          <td class="ranking-name"><a>Derrick Williams</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>2</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628421">
+          <td>–</td>
+          <td class="ranking-name"><a>Devin Robinson</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>WAS</td>
+        </tr>
+        
+        <tr id="row-1628410">
+          <td>–</td>
+          <td class="ranking-name"><a>Edmond Sumner</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1628571">
+          <td>–</td>
+          <td class="ranking-name"><a>Erik McCree</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1627834">
+          <td>–</td>
+          <td class="ranking-name"><a>Georgios Papagiannis</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>17</td>
+          <td>POR</td>
+        </tr>
+        
+        <tr id="row-202330">
+          <td>–</td>
+          <td class="ranking-name"><a>Gordon Hayward</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-1626643">
+          <td>–</td>
+          <td class="ranking-name"><a>Jacob Pullen</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>3</td>
+          <td>PHI</td>
+        </tr>
+        
+        <tr id="row-1627821">
+          <td>–</td>
+          <td class="ranking-name"><a>James Webb III</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>10</td>
+          <td>BKN</td>
+        </tr>
+        
+        <tr id="row-204067">
+          <td>–</td>
+          <td class="ranking-name"><a>Jarell Eddie</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>3</td>
+          <td>CHI</td>
+        </tr>
+        
+        <tr id="row-1628537">
+          <td>–</td>
+          <td class="ranking-name"><a>Jaylen Morris</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>6</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-202379">
+          <td>–</td>
+          <td class="ranking-name"><a>Jeremy Evans</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-1626780">
+          <td>–</td>
+          <td class="ranking-name"><a>Jonathan Gibson</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-201177">
+          <td>–</td>
+          <td class="ranking-name"><a>Josh McRoberts</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>2</td>
+          <td>DAL</td>
+        </tr>
+        
+        <tr id="row-2746">
+          <td>–</td>
+          <td class="ranking-name"><a>Josh Smith</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>3</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-202933">
+          <td>–</td>
+          <td class="ranking-name"><a>Julyan Stone</a></td>
+          <td><strong>0.0</strong></td><td>0.1</td><td>50.0</td><td>23</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-1628383">
+          <td>–</td>
+          <td class="ranking-name"><a>Justin Patton</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>MIN</td>
+        </tr>
+        
+        <tr id="row-203580">
+          <td>–</td>
+          <td class="ranking-name"><a>Larry Drew II</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>10</td>
+          <td>NOP</td>
+        </tr>
+        
+        <tr id="row-1626242">
+          <td>–</td>
+          <td class="ranking-name"><a>Luis Montero</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>2</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-2736">
+          <td>–</td>
+          <td class="ranking-name"><a>Luol Deng</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-1628493">
+          <td>–</td>
+          <td class="ranking-name"><a>Mangok Mathiang</a></td>
+          <td><strong>0.0</strong></td><td>0.3</td><td>0.0</td><td>4</td>
+          <td>CHA</td>
+        </tr>
+        
+        <tr id="row-203900">
+          <td>–</td>
+          <td class="ranking-name"><a>Markel Brown</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>HOU</td>
+        </tr>
+        
+        <tr id="row-1627856">
+          <td>–</td>
+          <td class="ranking-name"><a>Matt Costello</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>SAS</td>
+        </tr>
+        
+        <tr id="row-1628475">
+          <td>–</td>
+          <td class="ranking-name"><a>Matt Williams Jr.</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>3</td>
+          <td>MIA</td>
+        </tr>
+        
+        <tr id="row-1627851">
+          <td>–</td>
+          <td class="ranking-name"><a>Mindaugas Kuzminskas</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-203141">
+          <td>–</td>
+          <td class="ranking-name"><a>Mirza Teletovic</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>10</td>
+          <td>MIL</td>
+        </tr>
+        
+        <tr id="row-203489">
+          <td>–</td>
+          <td class="ranking-name"><a>Nate Wolters</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>5</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1628513">
+          <td>–</td>
+          <td class="ranking-name"><a>Naz Mitrou-Long</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>UTA</td>
+        </tr>
+        
+        <tr id="row-1627852">
+          <td>–</td>
+          <td class="ranking-name"><a>Nicolas Brussino</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>ATL</td>
+        </tr>
+        
+        <tr id="row-204179">
+          <td>–</td>
+          <td class="ranking-name"><a>Omari Johnson</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-1628408">
+          <td>–</td>
+          <td class="ranking-name"><a>PJ Dozier</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>2</td>
+          <td>OKC</td>
+        </tr>
+        
+        <tr id="row-203687">
+          <td>–</td>
+          <td class="ranking-name"><a>Reggie Hearn</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>3</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-203590">
+          <td>–</td>
+          <td class="ranking-name"><a>Trey McKinney-Jones</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>IND</td>
+        </tr>
+        
+        <tr id="row-1628399">
+          <td>–</td>
+          <td class="ranking-name"><a>Tyler Lydon</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>1</td>
+          <td>DEN</td>
+        </tr>
+        
+        <tr id="row-1626205">
+          <td>–</td>
+          <td class="ranking-name"><a>Vincent Hunter</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>4</td>
+          <td>MEM</td>
+        </tr>
+        
+        <tr id="row-202918">
+          <td>–</td>
+          <td class="ranking-name"><a>Xavier Silas</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>0.0</td><td>2</td>
+          <td>BOS</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+<script>
+  // Seasons that aren't in the copy yet have no page to go to.
+  for (const season of document.querySelectorAll("option:not([value])")) season.remove();
+
+  // The copy has one page per ranking, so the phone points out the chosen player or team itself.
+  const row = document.getElementById("row-" + new URLSearchParams(location.search).get("selected"));
+  row?.classList.add("ranking-highlight");
+  row?.scrollIntoView({ block: "center" });
+</script>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

@@ -1,0 +1,267 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tuesday, October 13 · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=3ad01719">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>Tuesday, October 13</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+
+<script>
+  const today = new Date().toLocaleDateString("en-CA");  // Written like 2026-12-15.
+  const onTab = location.pathname === "/nba_stats/schedule/";
+  if (onTab && today !== "2026-10-13" && today >= "2026-10-03" && today <= "2027-04-11") location.replace(today + "/");
+</script>
+
+<form class="day-picker">
+  <a href="/nba_stats/schedule/2026-10-12/" aria-label="Previous day">‹<span class="day-word"> Previous day</span></a>
+  <input type="date" name="date" aria-label="Pick a day" value="2026-10-13" min="2026-10-03" max="2027-04-11" onchange="if (this.value && this.checkValidity()) location.href = '/nba_stats/schedule/' + this.value">
+  <a href="/nba_stats/schedule/2026-10-14/" aria-label="Next day"><span class="day-word">Next day </span>›</a>
+  <a href="/nba_stats/schedule/">Today</a>
+</form>
+
+
+<ul class="games">
+  
+  <li>
+
+<a class="game" href="/nba_stats/game/0012600045/">
+  <p class="game-when">
+    Final
+    
+    <span class="game-label">Preseason</span>
+  </p>
+  
+  
+  <div class="game-team">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Cleveland Cavaliers
+      <span class="game-local">DAZN-CLE</span>
+    </span>
+    <span class="game-score">116</span>
+  </div>
+  
+  
+  <div class="game-team game-won">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Orlando Magic
+      
+    </span>
+    <span class="game-score">132</span>
+  </div>
+  
+  
+  <ul class="channels" aria-label="Where to watch">
+    <li>Peacock</li><li>NBC Sports Network</li>
+    
+  </ul>
+  
+</a>
+</li>
+  
+  <li>
+
+<a class="game" href="/nba_stats/game/0012600046/">
+  <p class="game-when">
+    Final
+    
+    <span class="game-label">Preseason</span>
+  </p>
+  
+  
+  <div class="game-team">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">New York Knicks
+      <span class="game-local">MSG 2/ MSG on DAZN</span>
+    </span>
+    <span class="game-score">98</span>
+  </div>
+  
+  
+  <div class="game-team game-won">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Toronto Raptors
+      <span class="game-local">SN/SN+</span>
+    </span>
+    <span class="game-score">148</span>
+  </div>
+  
+  
+  <ul class="channels" aria-label="Where to watch">
+    
+    <li class="channel-league-pass">League Pass</li>
+  </ul>
+  
+</a>
+</li>
+  
+  <li>
+
+<a class="game" href="/nba_stats/game/0012600047/">
+  <p class="game-when">
+    Final/OT
+    
+    <span class="game-label">Preseason</span>
+  </p>
+  
+  
+  <div class="game-team">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Indiana Pacers
+      <span class="game-local">DAZN-IND</span>
+    </span>
+    <span class="game-score">112</span>
+  </div>
+  
+  
+  <div class="game-team game-won">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Oklahoma City Thunder
+      <span class="game-local">KSBI OKC · Thunder+</span>
+    </span>
+    <span class="game-score">114</span>
+  </div>
+  
+  
+  <ul class="channels" aria-label="Where to watch">
+    
+    <li class="channel-league-pass">League Pass</li>
+  </ul>
+  
+</a>
+</li>
+  
+  <li>
+
+<a class="game" href="/nba_stats/game/0012600048/">
+  <p class="game-when">
+    Final
+    
+    <span class="game-label">Preseason</span>
+  </p>
+  
+  
+  <div class="game-team game-won">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Golden State Warriors
+      
+    </span>
+    <span class="game-score">101</span>
+  </div>
+  
+  
+  <div class="game-team">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Los Angeles Lakers
+      <span class="game-local">Spectrum SportsNet · Spectrum SportsNet+</span>
+    </span>
+    <span class="game-score">89</span>
+  </div>
+  
+  
+  <ul class="channels" aria-label="Where to watch">
+    <li>NBA TV</li>
+    <li class="channel-league-pass">League Pass</li>
+  </ul>
+  
+</a>
+</li>
+  
+  <li>
+
+<a class="game" href="/nba_stats/game/0012600049/">
+  <p class="game-when">
+    Final
+    
+    <span class="game-label">Preseason</span>
+  </p>
+  
+  
+  <div class="game-team game-won">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Portland Trail Blazers
+      <span class="game-local">BlazerVision</span>
+    </span>
+    <span class="game-score">110</span>
+  </div>
+  
+  
+  <div class="game-team">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="game-name">Sacramento Kings
+      <span class="game-local">NBCSCA/PCK-SAC</span>
+    </span>
+    <span class="game-score">98</span>
+  </div>
+  
+  
+  <ul class="channels" aria-label="Where to watch">
+    
+    <li class="channel-league-pass">League Pass</li>
+  </ul>
+  
+</a>
+</li>
+  
+</ul>
+<p class="section-note games-note">Under each team are its local channels. League Pass has every game that
+  isn't on national TV, except in the two teams' home areas. Click a game for its stats.</p>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

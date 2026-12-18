@@ -1,0 +1,40 @@
+# Runs on GitHub's computers, from the online copy (online_copy.py puts it there): it renews the scores,
+# the schedule and the game pages, in case the Mac is off. GitHub is asked to start it every 15 minutes, but
+# really does so only every few hours. So once started, it keeps renewing them for as long as games are on.
+name: Scores
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: scores
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: _app/requirements.txt
+      - run: pip install -q -r _app/requirements.txt
+      - run: |
+          git config user.name "NBA Stats"
+          git config user.email nba-stats@localhost
+          for turn in $(seq 20); do  # 5 hours. GitHub stops anything that takes longer than 6.
+            # The Mac may have sent a newer copy in the meantime.
+            git fetch --quiet --depth 1 origin main && git reset --quiet --hard origin/main
+            before=$(git rev-parse HEAD)
+            export TZ=$(cat _app/time_zone)
+            # If this goes wrong once, such as when the Mac sends its copy at the same moment, the next turn is soon.
+            python _app/online_copy.py scores || echo "Couldn't renew the scores"
+            # GitHub only puts the site up by itself after the Mac's uploads, so ask for it.
+            if [ "$(git rev-parse HEAD)" != "$before" ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
+            python _app/online_copy.py games-on || break
+            sleep 900
+          done
+        env:
+          GH_TOKEN: ${{ github.token }}

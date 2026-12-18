@@ -1,0 +1,23 @@
+{# Double-clicking a stat opens that season's rankings of its `kind`, "players" or "teams", pointing out `id`. #}
+{% macro seasons_table(seasons, totals, totals_label, kind, id) %}
+<div class="seasons">
+  <table>
+    <thead>
+      <tr><th>Season</th><th>Team</th>{% for name in (seasons|last).stats %}<th>{{ name }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for row in seasons|reverse %}
+      <tr><th>{{ row.season }}</th><td>{{ row.team }}</td>
+        {%- for name, value in row.stats.items() -%}
+        <td{% if value != "–" %} data-rankings="{{ url_for('rankings', kind=kind, season=row.season, stat=name, selected=id) }}"{% endif %}>{{ value }}</td>
+        {%- endfor %}</tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      {% for stats in totals %}
+      <tr><th>{{ totals_label }}</th><td></td>{% for value in stats.values() %}<td>{{ value }}</td>{% endfor %}</tr>
+      {% endfor %}
+    </tfoot>
+  </table>
+</div>
+{% endmacro %}

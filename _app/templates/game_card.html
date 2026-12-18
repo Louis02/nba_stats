@@ -1,0 +1,32 @@
+{% from "logo.html" import team_logo %}
+
+{# A game's teams, score or tip-off time, and where to watch it. On the schedule, `link` makes the
+   whole card open the game's page. On that page, each team links to its own. #}
+{% macro game_card(game, link=False) %}
+{% set card = "a" if link else "div" %}
+<{{ card }} class="game"{% if link %} href="{{ url_for('game', game_id=game.id) }}"{% endif %}>
+  <p class="game-when">
+    {% if game.finished %}{{ game.result }}
+    {% elif game.started %}Playing now
+    {% elif game.starts %}{{ game.starts.strftime("%-I:%M %p") }}
+    {% else %}Time not set{% endif %}
+    <span class="game-label">{{ game.label }}</span>
+  </p>
+  {% for team in game.teams %}
+  {% set tag = "a" if team.has_page and not link else "div" %}
+  <{{ tag }} class="game-team{% if team.won %} game-won{% endif %}"{% if tag == "a" %} href="{{ url_for('team', team_id=team.id) }}"{% endif %}>
+    {{ team_logo(team.id) }}
+    <span class="game-name">{{ team.name }}
+      {% if team.local %}<span class="game-local">{{ team.local|join(" · ") }}</span>{% endif %}
+    </span>
+    {% if game.finished %}<span class="game-score">{{ team.score }}</span>{% endif %}
+  </{{ tag }}>
+  {% endfor %}
+  {% if game.national or game.league_pass %}
+  <ul class="channels" aria-label="Where to watch">
+    {% for channel in game.national %}<li>{{ channel }}</li>{% endfor %}
+    {% if game.league_pass %}<li class="channel-league-pass">League Pass</li>{% endif %}
+  </ul>
+  {% endif %}
+</{{ card }}>
+{% endmacro %}

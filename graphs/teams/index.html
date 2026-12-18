@@ -1,0 +1,679 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Graphs · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=3ad01719">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>Graphs</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/graphs/">Players</a>
+  
+  <a href="/nba_stats/graphs/teams/" aria-current="page">Teams</a>
+  
+</nav>
+
+<nav class="picker" id="graph-views" aria-label="Kind of graph">
+  <a href="?view=map">Two stats</a><a href="?view=rank">Ranking</a><a href="?view=time">Over time</a><a href="?view=duel">Side by side</a>
+</nav>
+
+<div class="graph-controls">
+<form class="choices" id="graph-choices">
+  
+<label data-views="map"><span>Up</span>
+  <select name="y" autocomplete="off">
+
+<optgroup label="Scoring">
+  
+  <option value="points" data-games="/nba_stats/graphs/teams/games/points.json" data-seasons="/nba_stats/graphs/teams/seasons/points.json">Points</option>
+  
+  <option value="offense" data-games="/nba_stats/graphs/teams/games/offense.json" data-seasons="/nba_stats/graphs/teams/seasons/offense.json">Offense</option>
+  
+  <option value="paint_points" data-seasons="/nba_stats/graphs/teams/seasons/paint_points.json">Points in the paint</option>
+  
+  <option value="fast_break_points" data-seasons="/nba_stats/graphs/teams/seasons/fast_break_points.json">Fast-break points</option>
+  
+  <option value="second_chance_points" data-seasons="/nba_stats/graphs/teams/seasons/second_chance_points.json">Second-chance points</option>
+  
+  <option value="turnover_points" data-seasons="/nba_stats/graphs/teams/seasons/turnover_points.json">Points off turnovers</option>
+  
+</optgroup>
+
+<optgroup label="Shooting">
+  
+  <option value="true_shooting" data-games="/nba_stats/graphs/teams/games/true_shooting.json" data-seasons="/nba_stats/graphs/teams/seasons/true_shooting.json">True shooting</option>
+  
+  <option value="shooting" data-games="/nba_stats/graphs/teams/games/shooting.json" data-seasons="/nba_stats/graphs/teams/seasons/shooting.json">Shooting, 3s count extra</option>
+  
+  <option value="shots" data-games="/nba_stats/graphs/teams/games/shots.json" data-seasons="/nba_stats/graphs/teams/seasons/shots.json">Shots tried</option>
+  
+  <option value="shots_made" data-games="/nba_stats/graphs/teams/games/shots_made.json" data-seasons="/nba_stats/graphs/teams/seasons/shots_made.json">Shots made</option>
+  
+  <option value="shot_percent" data-games="/nba_stats/graphs/teams/games/shot_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/shot_percent.json">Field goal accuracy</option>
+  
+  <option value="threes" data-games="/nba_stats/graphs/teams/games/threes.json" data-seasons="/nba_stats/graphs/teams/seasons/threes.json">3-pointers tried</option>
+  
+  <option value="threes_made" data-games="/nba_stats/graphs/teams/games/threes_made.json" data-seasons="/nba_stats/graphs/teams/seasons/threes_made.json">3-pointers made</option>
+  
+  <option value="three_percent" data-games="/nba_stats/graphs/teams/games/three_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/three_percent.json">3-point accuracy</option>
+  
+  <option value="free_throw_tries" data-games="/nba_stats/graphs/teams/games/free_throw_tries.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throw_tries.json">Free throws tried</option>
+  
+  <option value="free_throws_made" data-games="/nba_stats/graphs/teams/games/free_throws_made.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throws_made.json">Free throws made</option>
+  
+  <option value="free_throw_percent" data-games="/nba_stats/graphs/teams/games/free_throw_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throw_percent.json">Free throw accuracy</option>
+  
+  <option value="free_throws" data-seasons="/nba_stats/graphs/teams/seasons/free_throws.json">Free throws per 100 shots</option>
+  
+</optgroup>
+
+<optgroup label="Passing and ball control">
+  
+  <option value="assists" data-games="/nba_stats/graphs/teams/games/assists.json" data-seasons="/nba_stats/graphs/teams/seasons/assists.json">Assists</option>
+  
+  <option value="turnovers" data-games="/nba_stats/graphs/teams/games/turnovers.json" data-seasons="/nba_stats/graphs/teams/seasons/turnovers.json">Turnovers</option>
+  
+  <option value="turnover_share" data-seasons="/nba_stats/graphs/teams/seasons/turnover_share.json">Turnover rate</option>
+  
+</optgroup>
+
+<optgroup label="Rebounds">
+  
+  <option value="rebounds" data-games="/nba_stats/graphs/teams/games/rebounds.json" data-seasons="/nba_stats/graphs/teams/seasons/rebounds.json">Rebounds</option>
+  
+  <option value="offensive_boards" data-games="/nba_stats/graphs/teams/games/offensive_boards.json" data-seasons="/nba_stats/graphs/teams/seasons/offensive_boards.json">Offensive rebounds</option>
+  
+  <option value="defensive_boards" data-games="/nba_stats/graphs/teams/games/defensive_boards.json" data-seasons="/nba_stats/graphs/teams/seasons/defensive_boards.json">Defensive rebounds</option>
+  
+  <option value="offensive_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/offensive_rebounds.json">Own misses rebounded</option>
+  
+  <option value="defensive_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/defensive_rebounds.json">Opponent misses rebounded</option>
+  
+  <option value="all_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/all_rebounds.json">Share of all rebounds</option>
+  
+</optgroup>
+
+<optgroup label="Defense">
+  
+  <option value="steals" data-games="/nba_stats/graphs/teams/games/steals.json" data-seasons="/nba_stats/graphs/teams/seasons/steals.json">Steals</option>
+  
+  <option value="blocks" data-games="/nba_stats/graphs/teams/games/blocks.json" data-seasons="/nba_stats/graphs/teams/seasons/blocks.json">Blocks</option>
+  
+  <option value="defense" data-games="/nba_stats/graphs/teams/games/defense.json" data-seasons="/nba_stats/graphs/teams/seasons/defense.json">Defense</option>
+  
+  <option value="shooting_allowed" data-seasons="/nba_stats/graphs/teams/seasons/shooting_allowed.json">Opponent shooting</option>
+  
+  <option value="turnovers_forced" data-seasons="/nba_stats/graphs/teams/seasons/turnovers_forced.json">Turnovers forced</option>
+  
+  <option value="threes_allowed" data-seasons="/nba_stats/graphs/teams/seasons/threes_allowed.json">Opponent 3s tried</option>
+  
+  <option value="three_percent_allowed" data-seasons="/nba_stats/graphs/teams/seasons/three_percent_allowed.json">Opponent 3-point accuracy</option>
+  
+  <option value="free_throws_allowed" data-seasons="/nba_stats/graphs/teams/seasons/free_throws_allowed.json">Opponent free throws per 100 shots</option>
+  
+  <option value="paint_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/paint_points_allowed.json">Paint points allowed</option>
+  
+  <option value="fast_break_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/fast_break_points_allowed.json">Fast-break points allowed</option>
+  
+  <option value="second_chance_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/second_chance_points_allowed.json">Second-chance points allowed</option>
+  
+  <option value="turnover_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/turnover_points_allowed.json">Points allowed off turnovers</option>
+  
+</optgroup>
+
+<optgroup label="Winning and impact">
+  
+  <option value="wins" data-seasons="/nba_stats/graphs/teams/seasons/wins.json">Games won</option>
+  
+  <option value="net" data-games="/nba_stats/graphs/teams/games/net.json" data-seasons="/nba_stats/graphs/teams/seasons/net.json">Net rating</option>
+  
+  <option value="plus_minus" data-games="/nba_stats/graphs/teams/games/plus_minus.json" data-seasons="/nba_stats/graphs/teams/seasons/plus_minus.json">Plus-minus</option>
+  
+  <option value="home_wins">Home games won</option>
+  
+  <option value="road_wins">Road games won</option>
+  
+  <option value="close_wins">Close games won</option>
+  
+  <option value="wins_against_winners">Games won against good teams</option>
+  
+</optgroup>
+
+<optgroup label="Style">
+  
+  <option value="pace" data-games="/nba_stats/graphs/teams/games/pace.json" data-seasons="/nba_stats/graphs/teams/seasons/pace.json">Pace</option>
+  
+  <option value="paint_share" data-seasons="/nba_stats/graphs/teams/seasons/paint_share.json">Points from the paint</option>
+  
+  <option value="three_share" data-seasons="/nba_stats/graphs/teams/seasons/three_share.json">Points from 3s</option>
+  
+  <option value="mid_range_share" data-seasons="/nba_stats/graphs/teams/seasons/mid_range_share.json">Points from mid-range</option>
+  
+  <option value="assisted_share" data-seasons="/nba_stats/graphs/teams/seasons/assisted_share.json">Assisted baskets</option>
+  
+</optgroup>
+
+<optgroup label="Lately">
+  
+  <option value="recent_net" data-seasons="/nba_stats/graphs/teams/seasons/recent_net.json">Net rating, last 10</option>
+  
+  <option value="recent_offense" data-seasons="/nba_stats/graphs/teams/seasons/recent_offense.json">Offense, last 10</option>
+  
+  <option value="recent_defense" data-seasons="/nba_stats/graphs/teams/seasons/recent_defense.json">Defense, last 10</option>
+  
+  <option value="net_change" data-seasons="/nba_stats/graphs/teams/seasons/net_change.json">Net rating, last 10 vs. season</option>
+  
+  <option value="offense_change" data-seasons="/nba_stats/graphs/teams/seasons/offense_change.json">Offense, last 10 vs. season</option>
+  
+  <option value="defense_change" data-seasons="/nba_stats/graphs/teams/seasons/defense_change.json">Defense, last 10 vs. season</option>
+  
+</optgroup>
+
+<optgroup label="Playing time, age and money">
+  
+  <option value="payroll">Payroll</option>
+  
+</optgroup>
+
+</select>
+</label>
+
+  
+<label data-views="map"><span>Across</span>
+  <select name="x" autocomplete="off">
+
+<optgroup label="Scoring">
+  
+  <option value="points" data-games="/nba_stats/graphs/teams/games/points.json" data-seasons="/nba_stats/graphs/teams/seasons/points.json">Points</option>
+  
+  <option value="offense" data-games="/nba_stats/graphs/teams/games/offense.json" data-seasons="/nba_stats/graphs/teams/seasons/offense.json">Offense</option>
+  
+  <option value="paint_points" data-seasons="/nba_stats/graphs/teams/seasons/paint_points.json">Points in the paint</option>
+  
+  <option value="fast_break_points" data-seasons="/nba_stats/graphs/teams/seasons/fast_break_points.json">Fast-break points</option>
+  
+  <option value="second_chance_points" data-seasons="/nba_stats/graphs/teams/seasons/second_chance_points.json">Second-chance points</option>
+  
+  <option value="turnover_points" data-seasons="/nba_stats/graphs/teams/seasons/turnover_points.json">Points off turnovers</option>
+  
+</optgroup>
+
+<optgroup label="Shooting">
+  
+  <option value="true_shooting" data-games="/nba_stats/graphs/teams/games/true_shooting.json" data-seasons="/nba_stats/graphs/teams/seasons/true_shooting.json">True shooting</option>
+  
+  <option value="shooting" data-games="/nba_stats/graphs/teams/games/shooting.json" data-seasons="/nba_stats/graphs/teams/seasons/shooting.json">Shooting, 3s count extra</option>
+  
+  <option value="shots" data-games="/nba_stats/graphs/teams/games/shots.json" data-seasons="/nba_stats/graphs/teams/seasons/shots.json">Shots tried</option>
+  
+  <option value="shots_made" data-games="/nba_stats/graphs/teams/games/shots_made.json" data-seasons="/nba_stats/graphs/teams/seasons/shots_made.json">Shots made</option>
+  
+  <option value="shot_percent" data-games="/nba_stats/graphs/teams/games/shot_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/shot_percent.json">Field goal accuracy</option>
+  
+  <option value="threes" data-games="/nba_stats/graphs/teams/games/threes.json" data-seasons="/nba_stats/graphs/teams/seasons/threes.json">3-pointers tried</option>
+  
+  <option value="threes_made" data-games="/nba_stats/graphs/teams/games/threes_made.json" data-seasons="/nba_stats/graphs/teams/seasons/threes_made.json">3-pointers made</option>
+  
+  <option value="three_percent" data-games="/nba_stats/graphs/teams/games/three_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/three_percent.json">3-point accuracy</option>
+  
+  <option value="free_throw_tries" data-games="/nba_stats/graphs/teams/games/free_throw_tries.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throw_tries.json">Free throws tried</option>
+  
+  <option value="free_throws_made" data-games="/nba_stats/graphs/teams/games/free_throws_made.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throws_made.json">Free throws made</option>
+  
+  <option value="free_throw_percent" data-games="/nba_stats/graphs/teams/games/free_throw_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throw_percent.json">Free throw accuracy</option>
+  
+  <option value="free_throws" data-seasons="/nba_stats/graphs/teams/seasons/free_throws.json">Free throws per 100 shots</option>
+  
+</optgroup>
+
+<optgroup label="Passing and ball control">
+  
+  <option value="assists" data-games="/nba_stats/graphs/teams/games/assists.json" data-seasons="/nba_stats/graphs/teams/seasons/assists.json">Assists</option>
+  
+  <option value="turnovers" data-games="/nba_stats/graphs/teams/games/turnovers.json" data-seasons="/nba_stats/graphs/teams/seasons/turnovers.json">Turnovers</option>
+  
+  <option value="turnover_share" data-seasons="/nba_stats/graphs/teams/seasons/turnover_share.json">Turnover rate</option>
+  
+</optgroup>
+
+<optgroup label="Rebounds">
+  
+  <option value="rebounds" data-games="/nba_stats/graphs/teams/games/rebounds.json" data-seasons="/nba_stats/graphs/teams/seasons/rebounds.json">Rebounds</option>
+  
+  <option value="offensive_boards" data-games="/nba_stats/graphs/teams/games/offensive_boards.json" data-seasons="/nba_stats/graphs/teams/seasons/offensive_boards.json">Offensive rebounds</option>
+  
+  <option value="defensive_boards" data-games="/nba_stats/graphs/teams/games/defensive_boards.json" data-seasons="/nba_stats/graphs/teams/seasons/defensive_boards.json">Defensive rebounds</option>
+  
+  <option value="offensive_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/offensive_rebounds.json">Own misses rebounded</option>
+  
+  <option value="defensive_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/defensive_rebounds.json">Opponent misses rebounded</option>
+  
+  <option value="all_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/all_rebounds.json">Share of all rebounds</option>
+  
+</optgroup>
+
+<optgroup label="Defense">
+  
+  <option value="steals" data-games="/nba_stats/graphs/teams/games/steals.json" data-seasons="/nba_stats/graphs/teams/seasons/steals.json">Steals</option>
+  
+  <option value="blocks" data-games="/nba_stats/graphs/teams/games/blocks.json" data-seasons="/nba_stats/graphs/teams/seasons/blocks.json">Blocks</option>
+  
+  <option value="defense" data-games="/nba_stats/graphs/teams/games/defense.json" data-seasons="/nba_stats/graphs/teams/seasons/defense.json">Defense</option>
+  
+  <option value="shooting_allowed" data-seasons="/nba_stats/graphs/teams/seasons/shooting_allowed.json">Opponent shooting</option>
+  
+  <option value="turnovers_forced" data-seasons="/nba_stats/graphs/teams/seasons/turnovers_forced.json">Turnovers forced</option>
+  
+  <option value="threes_allowed" data-seasons="/nba_stats/graphs/teams/seasons/threes_allowed.json">Opponent 3s tried</option>
+  
+  <option value="three_percent_allowed" data-seasons="/nba_stats/graphs/teams/seasons/three_percent_allowed.json">Opponent 3-point accuracy</option>
+  
+  <option value="free_throws_allowed" data-seasons="/nba_stats/graphs/teams/seasons/free_throws_allowed.json">Opponent free throws per 100 shots</option>
+  
+  <option value="paint_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/paint_points_allowed.json">Paint points allowed</option>
+  
+  <option value="fast_break_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/fast_break_points_allowed.json">Fast-break points allowed</option>
+  
+  <option value="second_chance_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/second_chance_points_allowed.json">Second-chance points allowed</option>
+  
+  <option value="turnover_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/turnover_points_allowed.json">Points allowed off turnovers</option>
+  
+</optgroup>
+
+<optgroup label="Winning and impact">
+  
+  <option value="wins" data-seasons="/nba_stats/graphs/teams/seasons/wins.json">Games won</option>
+  
+  <option value="net" data-games="/nba_stats/graphs/teams/games/net.json" data-seasons="/nba_stats/graphs/teams/seasons/net.json">Net rating</option>
+  
+  <option value="plus_minus" data-games="/nba_stats/graphs/teams/games/plus_minus.json" data-seasons="/nba_stats/graphs/teams/seasons/plus_minus.json">Plus-minus</option>
+  
+  <option value="home_wins">Home games won</option>
+  
+  <option value="road_wins">Road games won</option>
+  
+  <option value="close_wins">Close games won</option>
+  
+  <option value="wins_against_winners">Games won against good teams</option>
+  
+</optgroup>
+
+<optgroup label="Style">
+  
+  <option value="pace" data-games="/nba_stats/graphs/teams/games/pace.json" data-seasons="/nba_stats/graphs/teams/seasons/pace.json">Pace</option>
+  
+  <option value="paint_share" data-seasons="/nba_stats/graphs/teams/seasons/paint_share.json">Points from the paint</option>
+  
+  <option value="three_share" data-seasons="/nba_stats/graphs/teams/seasons/three_share.json">Points from 3s</option>
+  
+  <option value="mid_range_share" data-seasons="/nba_stats/graphs/teams/seasons/mid_range_share.json">Points from mid-range</option>
+  
+  <option value="assisted_share" data-seasons="/nba_stats/graphs/teams/seasons/assisted_share.json">Assisted baskets</option>
+  
+</optgroup>
+
+<optgroup label="Lately">
+  
+  <option value="recent_net" data-seasons="/nba_stats/graphs/teams/seasons/recent_net.json">Net rating, last 10</option>
+  
+  <option value="recent_offense" data-seasons="/nba_stats/graphs/teams/seasons/recent_offense.json">Offense, last 10</option>
+  
+  <option value="recent_defense" data-seasons="/nba_stats/graphs/teams/seasons/recent_defense.json">Defense, last 10</option>
+  
+  <option value="net_change" data-seasons="/nba_stats/graphs/teams/seasons/net_change.json">Net rating, last 10 vs. season</option>
+  
+  <option value="offense_change" data-seasons="/nba_stats/graphs/teams/seasons/offense_change.json">Offense, last 10 vs. season</option>
+  
+  <option value="defense_change" data-seasons="/nba_stats/graphs/teams/seasons/defense_change.json">Defense, last 10 vs. season</option>
+  
+</optgroup>
+
+<optgroup label="Playing time, age and money">
+  
+  <option value="payroll">Payroll</option>
+  
+</optgroup>
+
+</select>
+</label>
+
+  
+<label data-views="rank time"><span>Stat</span>
+  <select name="stat" autocomplete="off">
+
+<optgroup label="Scoring">
+  
+  <option value="points" data-games="/nba_stats/graphs/teams/games/points.json" data-seasons="/nba_stats/graphs/teams/seasons/points.json">Points</option>
+  
+  <option value="offense" data-games="/nba_stats/graphs/teams/games/offense.json" data-seasons="/nba_stats/graphs/teams/seasons/offense.json">Offense</option>
+  
+  <option value="paint_points" data-seasons="/nba_stats/graphs/teams/seasons/paint_points.json">Points in the paint</option>
+  
+  <option value="fast_break_points" data-seasons="/nba_stats/graphs/teams/seasons/fast_break_points.json">Fast-break points</option>
+  
+  <option value="second_chance_points" data-seasons="/nba_stats/graphs/teams/seasons/second_chance_points.json">Second-chance points</option>
+  
+  <option value="turnover_points" data-seasons="/nba_stats/graphs/teams/seasons/turnover_points.json">Points off turnovers</option>
+  
+</optgroup>
+
+<optgroup label="Shooting">
+  
+  <option value="true_shooting" data-games="/nba_stats/graphs/teams/games/true_shooting.json" data-seasons="/nba_stats/graphs/teams/seasons/true_shooting.json">True shooting</option>
+  
+  <option value="shooting" data-games="/nba_stats/graphs/teams/games/shooting.json" data-seasons="/nba_stats/graphs/teams/seasons/shooting.json">Shooting, 3s count extra</option>
+  
+  <option value="shots" data-games="/nba_stats/graphs/teams/games/shots.json" data-seasons="/nba_stats/graphs/teams/seasons/shots.json">Shots tried</option>
+  
+  <option value="shots_made" data-games="/nba_stats/graphs/teams/games/shots_made.json" data-seasons="/nba_stats/graphs/teams/seasons/shots_made.json">Shots made</option>
+  
+  <option value="shot_percent" data-games="/nba_stats/graphs/teams/games/shot_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/shot_percent.json">Field goal accuracy</option>
+  
+  <option value="threes" data-games="/nba_stats/graphs/teams/games/threes.json" data-seasons="/nba_stats/graphs/teams/seasons/threes.json">3-pointers tried</option>
+  
+  <option value="threes_made" data-games="/nba_stats/graphs/teams/games/threes_made.json" data-seasons="/nba_stats/graphs/teams/seasons/threes_made.json">3-pointers made</option>
+  
+  <option value="three_percent" data-games="/nba_stats/graphs/teams/games/three_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/three_percent.json">3-point accuracy</option>
+  
+  <option value="free_throw_tries" data-games="/nba_stats/graphs/teams/games/free_throw_tries.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throw_tries.json">Free throws tried</option>
+  
+  <option value="free_throws_made" data-games="/nba_stats/graphs/teams/games/free_throws_made.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throws_made.json">Free throws made</option>
+  
+  <option value="free_throw_percent" data-games="/nba_stats/graphs/teams/games/free_throw_percent.json" data-seasons="/nba_stats/graphs/teams/seasons/free_throw_percent.json">Free throw accuracy</option>
+  
+  <option value="free_throws" data-seasons="/nba_stats/graphs/teams/seasons/free_throws.json">Free throws per 100 shots</option>
+  
+</optgroup>
+
+<optgroup label="Passing and ball control">
+  
+  <option value="assists" data-games="/nba_stats/graphs/teams/games/assists.json" data-seasons="/nba_stats/graphs/teams/seasons/assists.json">Assists</option>
+  
+  <option value="turnovers" data-games="/nba_stats/graphs/teams/games/turnovers.json" data-seasons="/nba_stats/graphs/teams/seasons/turnovers.json">Turnovers</option>
+  
+  <option value="turnover_share" data-seasons="/nba_stats/graphs/teams/seasons/turnover_share.json">Turnover rate</option>
+  
+</optgroup>
+
+<optgroup label="Rebounds">
+  
+  <option value="rebounds" data-games="/nba_stats/graphs/teams/games/rebounds.json" data-seasons="/nba_stats/graphs/teams/seasons/rebounds.json">Rebounds</option>
+  
+  <option value="offensive_boards" data-games="/nba_stats/graphs/teams/games/offensive_boards.json" data-seasons="/nba_stats/graphs/teams/seasons/offensive_boards.json">Offensive rebounds</option>
+  
+  <option value="defensive_boards" data-games="/nba_stats/graphs/teams/games/defensive_boards.json" data-seasons="/nba_stats/graphs/teams/seasons/defensive_boards.json">Defensive rebounds</option>
+  
+  <option value="offensive_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/offensive_rebounds.json">Own misses rebounded</option>
+  
+  <option value="defensive_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/defensive_rebounds.json">Opponent misses rebounded</option>
+  
+  <option value="all_rebounds" data-seasons="/nba_stats/graphs/teams/seasons/all_rebounds.json">Share of all rebounds</option>
+  
+</optgroup>
+
+<optgroup label="Defense">
+  
+  <option value="steals" data-games="/nba_stats/graphs/teams/games/steals.json" data-seasons="/nba_stats/graphs/teams/seasons/steals.json">Steals</option>
+  
+  <option value="blocks" data-games="/nba_stats/graphs/teams/games/blocks.json" data-seasons="/nba_stats/graphs/teams/seasons/blocks.json">Blocks</option>
+  
+  <option value="defense" data-games="/nba_stats/graphs/teams/games/defense.json" data-seasons="/nba_stats/graphs/teams/seasons/defense.json">Defense</option>
+  
+  <option value="shooting_allowed" data-seasons="/nba_stats/graphs/teams/seasons/shooting_allowed.json">Opponent shooting</option>
+  
+  <option value="turnovers_forced" data-seasons="/nba_stats/graphs/teams/seasons/turnovers_forced.json">Turnovers forced</option>
+  
+  <option value="threes_allowed" data-seasons="/nba_stats/graphs/teams/seasons/threes_allowed.json">Opponent 3s tried</option>
+  
+  <option value="three_percent_allowed" data-seasons="/nba_stats/graphs/teams/seasons/three_percent_allowed.json">Opponent 3-point accuracy</option>
+  
+  <option value="free_throws_allowed" data-seasons="/nba_stats/graphs/teams/seasons/free_throws_allowed.json">Opponent free throws per 100 shots</option>
+  
+  <option value="paint_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/paint_points_allowed.json">Paint points allowed</option>
+  
+  <option value="fast_break_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/fast_break_points_allowed.json">Fast-break points allowed</option>
+  
+  <option value="second_chance_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/second_chance_points_allowed.json">Second-chance points allowed</option>
+  
+  <option value="turnover_points_allowed" data-seasons="/nba_stats/graphs/teams/seasons/turnover_points_allowed.json">Points allowed off turnovers</option>
+  
+</optgroup>
+
+<optgroup label="Winning and impact">
+  
+  <option value="wins" data-seasons="/nba_stats/graphs/teams/seasons/wins.json">Games won</option>
+  
+  <option value="net" data-games="/nba_stats/graphs/teams/games/net.json" data-seasons="/nba_stats/graphs/teams/seasons/net.json">Net rating</option>
+  
+  <option value="plus_minus" data-games="/nba_stats/graphs/teams/games/plus_minus.json" data-seasons="/nba_stats/graphs/teams/seasons/plus_minus.json">Plus-minus</option>
+  
+  <option value="home_wins">Home games won</option>
+  
+  <option value="road_wins">Road games won</option>
+  
+  <option value="close_wins">Close games won</option>
+  
+  <option value="wins_against_winners">Games won against good teams</option>
+  
+</optgroup>
+
+<optgroup label="Style">
+  
+  <option value="pace" data-games="/nba_stats/graphs/teams/games/pace.json" data-seasons="/nba_stats/graphs/teams/seasons/pace.json">Pace</option>
+  
+  <option value="paint_share" data-seasons="/nba_stats/graphs/teams/seasons/paint_share.json">Points from the paint</option>
+  
+  <option value="three_share" data-seasons="/nba_stats/graphs/teams/seasons/three_share.json">Points from 3s</option>
+  
+  <option value="mid_range_share" data-seasons="/nba_stats/graphs/teams/seasons/mid_range_share.json">Points from mid-range</option>
+  
+  <option value="assisted_share" data-seasons="/nba_stats/graphs/teams/seasons/assisted_share.json">Assisted baskets</option>
+  
+</optgroup>
+
+<optgroup label="Lately">
+  
+  <option value="recent_net" data-seasons="/nba_stats/graphs/teams/seasons/recent_net.json">Net rating, last 10</option>
+  
+  <option value="recent_offense" data-seasons="/nba_stats/graphs/teams/seasons/recent_offense.json">Offense, last 10</option>
+  
+  <option value="recent_defense" data-seasons="/nba_stats/graphs/teams/seasons/recent_defense.json">Defense, last 10</option>
+  
+  <option value="net_change" data-seasons="/nba_stats/graphs/teams/seasons/net_change.json">Net rating, last 10 vs. season</option>
+  
+  <option value="offense_change" data-seasons="/nba_stats/graphs/teams/seasons/offense_change.json">Offense, last 10 vs. season</option>
+  
+  <option value="defense_change" data-seasons="/nba_stats/graphs/teams/seasons/defense_change.json">Defense, last 10 vs. season</option>
+  
+</optgroup>
+
+<optgroup label="Playing time, age and money">
+  
+  <option value="payroll">Payroll</option>
+  
+</optgroup>
+
+</select>
+</label>
+
+  
+<label data-views="time"><span>When</span>
+  <select name="span" autocomplete="off">
+    <option value="games">This season</option>
+    <option value="seasons">Every season</option>
+    
+  </select>
+</label>
+
+  
+<label data-views="time-games"><span>Each point is</span>
+  <select name="smooth" autocomplete="off">
+    <option value="1">One game</option>
+    <option value="5">5-game average</option>
+    <option value="10">10-game average</option>
+    <option value="season">Season so far</option>
+  </select>
+</label>
+
+  
+<label data-views="time"><span>From</span>
+  <select name="from" autocomplete="off"><option value="">Start</option></select>
+</label>
+
+  
+<label data-views="time"><span>To</span>
+  <select name="to" autocomplete="off"><option value="">End</option></select>
+</label>
+
+  
+<label data-views="map rank duel"><span>Season</span>
+  <select name="season" autocomplete="off">
+    
+<option value="/nba_stats/graphs/teams/2026-27.json" data-season="2026-27">2026-27</option><option value="/nba_stats/graphs/teams/2025-26.json" data-season="2025-26">2025-26</option><option value="/nba_stats/graphs/teams/2024-25.json" data-season="2024-25">2024-25</option><option value="/nba_stats/graphs/teams/2023-24.json" data-season="2023-24">2023-24</option><option value="/nba_stats/graphs/teams/2022-23.json" data-season="2022-23">2022-23</option><option value="/nba_stats/graphs/teams/2021-22.json" data-season="2021-22">2021-22</option><option value="/nba_stats/graphs/teams/2020-21.json" data-season="2020-21">2020-21</option><option value="/nba_stats/graphs/teams/2019-20.json" data-season="2019-20">2019-20</option><option value="/nba_stats/graphs/teams/2018-19.json" data-season="2018-19">2018-19</option><option value="/nba_stats/graphs/teams/2017-18.json" data-season="2017-18">2017-18</option><option value="/nba_stats/graphs/teams/2016-17.json" data-season="2016-17">2016-17</option><option value="/nba_stats/graphs/teams/2015-16.json" data-season="2015-16">2015-16</option><option value="/nba_stats/graphs/teams/2014-15.json" data-season="2014-15">2014-15</option><option value="/nba_stats/graphs/teams/2013-14.json" data-season="2013-14">2013-14</option><option value="/nba_stats/graphs/teams/2012-13.json" data-season="2012-13">2012-13</option><option value="/nba_stats/graphs/teams/2011-12.json" data-season="2011-12">2011-12</option><option value="/nba_stats/graphs/teams/2010-11.json" data-season="2010-11">2010-11</option><option value="/nba_stats/graphs/teams/2009-10.json" data-season="2009-10">2009-10</option><option value="/nba_stats/graphs/teams/2008-09.json" data-season="2008-09">2008-09</option><option value="/nba_stats/graphs/teams/2007-08.json" data-season="2007-08">2007-08</option><option value="/nba_stats/graphs/teams/2006-07.json" data-season="2006-07">2006-07</option><option value="/nba_stats/graphs/teams/2005-06.json" data-season="2005-06">2005-06</option><option value="/nba_stats/graphs/teams/2004-05.json" data-season="2004-05">2004-05</option><option value="/nba_stats/graphs/teams/2003-04.json" data-season="2003-04">2003-04</option><option value="/nba_stats/graphs/teams/2002-03.json" data-season="2002-03">2002-03</option><option value="/nba_stats/graphs/teams/2001-02.json" data-season="2001-02">2001-02</option><option value="/nba_stats/graphs/teams/2000-01.json" data-season="2000-01">2000-01</option><option value="/nba_stats/graphs/teams/1999-00.json" data-season="1999-00">1999-00</option><option value="/nba_stats/graphs/teams/1998-99.json" data-season="1998-99">1998-99</option><option value="/nba_stats/graphs/teams/1997-98.json" data-season="1997-98">1997-98</option><option value="/nba_stats/graphs/teams/1996-97.json" data-season="1996-97">1996-97</option><option value="/nba_stats/graphs/teams/1995-96.json" data-season="1995-96">1995-96</option><option value="/nba_stats/graphs/teams/1994-95.json" data-season="1994-95">1994-95</option><option value="/nba_stats/graphs/teams/1993-94.json" data-season="1993-94">1993-94</option><option value="/nba_stats/graphs/teams/1992-93.json" data-season="1992-93">1992-93</option><option value="/nba_stats/graphs/teams/1991-92.json" data-season="1991-92">1991-92</option><option value="/nba_stats/graphs/teams/1990-91.json" data-season="1990-91">1990-91</option><option value="/nba_stats/graphs/teams/1989-90.json" data-season="1989-90">1989-90</option><option value="/nba_stats/graphs/teams/1988-89.json" data-season="1988-89">1988-89</option><option value="/nba_stats/graphs/teams/1987-88.json" data-season="1987-88">1987-88</option><option value="/nba_stats/graphs/teams/1986-87.json" data-season="1986-87">1986-87</option><option value="/nba_stats/graphs/teams/1985-86.json" data-season="1985-86">1985-86</option><option value="/nba_stats/graphs/teams/1984-85.json" data-season="1984-85">1984-85</option><option value="/nba_stats/graphs/teams/1983-84.json" data-season="1983-84">1983-84</option><option value="/nba_stats/graphs/teams/1982-83.json" data-season="1982-83">1982-83</option><option value="/nba_stats/graphs/teams/1981-82.json" data-season="1981-82">1981-82</option><option value="/nba_stats/graphs/teams/1980-81.json" data-season="1980-81">1980-81</option><option value="/nba_stats/graphs/teams/1979-80.json" data-season="1979-80">1979-80</option><option value="/nba_stats/graphs/teams/1978-79.json" data-season="1978-79">1978-79</option><option value="/nba_stats/graphs/teams/1977-78.json" data-season="1977-78">1977-78</option><option value="/nba_stats/graphs/teams/1976-77.json" data-season="1976-77">1976-77</option><option value="/nba_stats/graphs/teams/1975-76.json" data-season="1975-76">1975-76</option><option value="/nba_stats/graphs/teams/1974-75.json" data-season="1974-75">1974-75</option><option value="/nba_stats/graphs/teams/1973-74.json" data-season="1973-74">1973-74</option><option value="/nba_stats/graphs/teams/1972-73.json" data-season="1972-73">1972-73</option><option value="/nba_stats/graphs/teams/1971-72.json" data-season="1971-72">1971-72</option><option value="/nba_stats/graphs/teams/1970-71.json" data-season="1970-71">1970-71</option><option value="/nba_stats/graphs/teams/1969-70.json" data-season="1969-70">1969-70</option><option value="/nba_stats/graphs/teams/1968-69.json" data-season="1968-69">1968-69</option><option value="/nba_stats/graphs/teams/1967-68.json" data-season="1967-68">1967-68</option><option value="/nba_stats/graphs/teams/1966-67.json" data-season="1966-67">1966-67</option><option value="/nba_stats/graphs/teams/1965-66.json" data-season="1965-66">1965-66</option><option value="/nba_stats/graphs/teams/1964-65.json" data-season="1964-65">1964-65</option><option value="/nba_stats/graphs/teams/1963-64.json" data-season="1963-64">1963-64</option><option value="/nba_stats/graphs/teams/1962-63.json" data-season="1962-63">1962-63</option><option value="/nba_stats/graphs/teams/1961-62.json" data-season="1961-62">1961-62</option><option value="/nba_stats/graphs/teams/1960-61.json" data-season="1960-61">1960-61</option><option value="/nba_stats/graphs/teams/1959-60.json" data-season="1959-60">1959-60</option><option value="/nba_stats/graphs/teams/1958-59.json" data-season="1958-59">1958-59</option><option value="/nba_stats/graphs/teams/1957-58.json" data-season="1957-58">1957-58</option><option value="/nba_stats/graphs/teams/1956-57.json" data-season="1956-57">1956-57</option><option value="/nba_stats/graphs/teams/1955-56.json" data-season="1955-56">1955-56</option><option value="/nba_stats/graphs/teams/1954-55.json" data-season="1954-55">1954-55</option><option value="/nba_stats/graphs/teams/1953-54.json" data-season="1953-54">1953-54</option><option value="/nba_stats/graphs/teams/1952-53.json" data-season="1952-53">1952-53</option><option value="/nba_stats/graphs/teams/1951-52.json" data-season="1951-52">1951-52</option><option value="/nba_stats/graphs/teams/1950-51.json" data-season="1950-51">1950-51</option><option value="/nba_stats/graphs/teams/1949-50.json" data-season="1949-50">1949-50</option><option value="/nba_stats/graphs/teams/1948-49.json" data-season="1948-49">1948-49</option><option value="/nba_stats/graphs/teams/1947-48.json" data-season="1947-48">1947-48</option><option value="/nba_stats/graphs/teams/1946-47.json" data-season="1946-47">1946-47</option>
+
+  </select>
+</label>
+
+  
+  
+<label data-views="rank"><span>Order</span>
+  <select name="order" autocomplete="off">
+    <option value="best">Best first</option>
+    <option value="worst">Worst first</option>
+  </select>
+</label>
+
+</form>
+
+<div class="graph-picks">
+  <div class="graph-search">
+    <input type="search" id="graph-search" placeholder="Point out a team…" aria-label="Search for a team to point out" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div id="graph-found" hidden></div>
+  </div>
+  <div id="graph-picked"></div>
+</div>
+</div>
+
+<section class="graph" id="graph" aria-live="polite">
+  <h2></h2>
+  <p class="section-note"></p>
+  <div class="graph-canvas"></div>
+  <div class="graph-meanings"></div>
+  <details class="graph-table"><summary>See the numbers</summary><div class="seasons"></div></details>
+  <details class="graph-table" hidden><summary></summary><div class="graph-matches"></div></details>
+</section>
+
+<h2 class="graph-ideas">Ready-made graphs</h2>
+<div class="graph-groups">
+  
+  <section class="graph-group">
+    <h3>Winning</h3>
+    <p>Who is good, and when do they win?</p>
+    <a href="?graph=offense-defense">Offense vs. defense</a><a href="?graph=net-rating">Net rating</a><a href="?graph=wins">Wins vs. net rating</a><a href="?graph=close-games">Close games</a><a href="?graph=home-road">Home vs. road</a><a href="?graph=against-winners">Against good teams</a><a href="?graph=money-wins">Payroll vs. wins</a>
+  </section>
+  
+  <section class="graph-group">
+    <h3>Over time</h3>
+    <p>Who is getting better or worse, this season and through history?</p>
+    <a href="?graph=season-so-far">The season so far</a><a href="?graph=history">Through the years</a><a href="?graph=threes-history">How 3s took over</a><a href="?graph=heating-up">Heating up, cooling off</a><a href="?graph=season-lately">Season vs. last 10</a><a href="?graph=lately">Last 10: offense vs. defense</a><a href="?graph=what-changed">What changed</a>
+  </section>
+  
+  <section class="graph-group">
+    <h3>Offense</h3>
+    <p>Who scores best, and how?</p>
+    <a href="?graph=best-offenses">Best offenses</a><a href="?graph=shots-turnovers">Shooting vs. turnovers</a><a href="?graph=ball-control">Assists vs. turnovers</a><a href="?graph=easy-points">Easy points</a>
+  </section>
+  
+  <section class="graph-group">
+    <h3>Defense</h3>
+    <p>Who stops opponents, and how?</p>
+    <a href="?graph=best-defenses">Best defenses</a><a href="?graph=stops">Bad shots vs. turnovers</a><a href="?graph=steals-blocks">Steals vs. blocks</a><a href="?graph=threes-allowed">3s allowed</a><a href="?graph=easy-points-allowed">Easy points allowed</a><a href="?graph=free-throws-allowed">Free throws allowed</a>
+  </section>
+  
+  <section class="graph-group">
+    <h3>Shooting</h3>
+    <p>Who makes their shots?</p>
+    <a href="?graph=true-shooting">True shooting</a><a href="?graph=threes">3-point shooting</a><a href="?graph=free-throws">Free throws</a><a href="?graph=shooting-battle">Own vs. opponent shooting</a>
+  </section>
+  
+  <section class="graph-group">
+    <h3>Rebounds and turnovers</h3>
+    <p>Who gets extra chances to score?</p>
+    <a href="?graph=rebounding">Rebounding</a><a href="?graph=best-rebounders">Best rebounding teams</a><a href="?graph=second-chances">Second chances</a><a href="?graph=turnover-battle">Turnover battle</a><a href="?graph=turnover-points">Points from turnovers</a>
+  </section>
+  
+  <section class="graph-group">
+    <h3>Pace and style</h3>
+    <p>How does each team like to play?</p>
+    <a href="?graph=pace">Pace vs. offense</a><a href="?graph=paint-threes">Paint vs. 3s</a><a href="?graph=mid-range">Mid-range</a><a href="?graph=passing">Passing</a>
+  </section>
+  
+</div>
+
+<script type="application/json" id="graph-facts" data-page="/nba_stats/team/0" data-online>{"duel": ["offense", "defense", "true_shooting", "threes_made", "assists", "turnovers", "rebounds", "steals", "blocks", "pace", "wins"], "first": "offense-defense", "graphs": {"against-winners": {"note": "Games won against teams with a winning record.", "stat": "wins_against_winners", "title": "Against good teams", "view": "rank"}, "ball-control": {"corners": ["Careful, few assists", "Careful, many assists", "Careless, few assists", "Careless, many assists"], "note": "Who shares the ball without losing it?", "title": "Assists vs. turnovers", "view": "map", "x": "assists", "y": "turnovers"}, "best-defenses": {"note": "Points allowed per 100 possessions, fewest first. Bars start at the average.", "stat": "defense", "title": "Best defenses", "view": "rank"}, "best-offenses": {"note": "Points scored per 100 possessions. Bars start at the average.", "stat": "offense", "title": "Best offenses", "view": "rank"}, "best-rebounders": {"note": "How many of all the rebounds in its games a team gets. Bars start at the average.", "stat": "all_rebounds", "title": "Best rebounding teams", "view": "rank"}, "close-games": {"corners": ["Better when it\u0027s close", "Winning, close or not", "Losing, close or not", "Worse when it\u0027s close"], "note": "Who wins the games decided by 3 points or fewer?", "title": "Close games", "view": "map", "x": "wins", "y": "close_wins"}, "easy-points": {"corners": ["Fast breaks only", "Plenty of both", "Few of either", "Paint only"], "note": "Who scores close to the basket, and who scores before the defense is ready?", "title": "Easy points", "view": "map", "x": "paint_points", "y": "fast_break_points"}, "easy-points-allowed": {"corners": ["Gets back in time", "Good at both", "Struggling at both", "Guards the paint"], "note": "Who guards the basket, and who gets back in time?", "title": "Easy points allowed", "view": "map", "x": "paint_points_allowed", "y": "fast_break_points_allowed"}, "free-throws": {"corners": ["Few, but accurate", "Many, and accurate", "Few, and inaccurate", "Many, but inaccurate"], "note": "Who gets to the line, and who makes them?", "title": "Free throws", "view": "map", "x": "free_throws", "y": "free_throw_percent"}, "free-throws-allowed": {"note": "Opponent free throws for every 100 shots they take, fewest first.", "stat": "free_throws_allowed", "title": "Free throws allowed", "view": "rank"}, "heating-up": {"note": "Net rating in the last 10 games, against the whole season.", "stat": "net_change", "title": "Heating up, cooling off", "view": "rank"}, "history": {"note": "Games won in every season. Search for any team to see its history.", "smooth": "10", "span": "seasons", "stat": "wins", "title": "Through the years", "view": "time"}, "home-road": {"corners": ["Better on the road", "Good anywhere", "Struggling anywhere", "Better at home"], "note": "Who needs their own fans, and who wins anywhere?", "title": "Home vs. road", "view": "map", "x": "home_wins", "y": "road_wins"}, "lately": {"corners": ["Good defense only", "Good at both", "Struggling at both", "Good offense only"], "note": "The best teams right now are at the top right.", "title": "Last 10: offense vs. defense", "view": "map", "x": "recent_offense", "y": "recent_defense"}, "mid-range": {"note": "Points from 2s outside the paint, as a share of all points. Bars start at the average.", "stat": "mid_range_share", "title": "Mid-range", "view": "rank"}, "money-wins": {"corners": ["Winning on a budget", "Paying to win", "Cheap, and losing", "Expensive, and losing"], "note": "Who gets the most out of their money? The top left wins without spending much.", "title": "Payroll vs. wins", "view": "map", "x": "payroll", "y": "wins"}, "net-rating": {"note": "How much each team outscores its opponents by, per 100 possessions.", "stat": "net", "title": "Net rating", "view": "rank"}, "offense-defense": {"corners": ["Good defense only", "Good at both", "Struggling at both", "Good offense only"], "note": "The best teams are at the top right.", "title": "Offense vs. defense", "view": "map", "x": "offense", "y": "defense"}, "pace": {"corners": ["Slow, scores well", "Fast, scores well", "Slow, struggles to score", "Fast, struggles to score"], "note": "Does playing fast help a team score?", "title": "Pace vs. offense", "view": "map", "x": "pace", "y": "offense"}, "paint-threes": {"corners": ["Lives in the paint", "Both", "Other ways to score", "Lives by the 3"], "note": "Where do a team\u0027s points come from?", "title": "Paint vs. 3s", "view": "map", "x": "three_share", "y": "paint_share"}, "passing": {"note": "Made shots that came from an assist. Bars start at the average.", "stat": "assisted_share", "title": "Passing", "view": "rank"}, "rebounding": {"corners": ["Good on defense only", "Good at both", "Struggling at both", "Good on offense only"], "note": "Who gets the ball back after a miss, at each end of the court?", "title": "Rebounding", "view": "map", "x": "offensive_rebounds", "y": "defensive_rebounds"}, "season-lately": {"corners": ["Turning it around", "Good all season", "Struggling all season", "In a slump"], "note": "Who is good now, whatever their season looks like?", "title": "Season vs. last 10", "view": "map", "x": "net", "y": "recent_net"}, "season-so-far": {"note": "Net rating over every 10 games. Search for any team to follow it.", "smooth": "10", "span": "games", "stat": "net", "title": "The season so far", "view": "time"}, "second-chances": {"corners": ["Gives up few", "Good at both", "Struggling at both", "Scores many"], "note": "Points right after an offensive rebound: who scores them, and who gives them up?", "title": "Second chances", "view": "map", "x": "second_chance_points", "y": "second_chance_points_allowed"}, "shooting-battle": {"corners": ["Opponents miss", "Wins the battle", "Loses the battle", "Shoots well"], "note": "Who shoots better than the teams they play?", "title": "Own vs. opponent shooting", "view": "map", "x": "shooting", "y": "shooting_allowed"}, "shots-turnovers": {"corners": ["Careful, shoots badly", "Careful, shoots well", "Careless, shoots badly", "Careless, shoots well"], "note": "The two biggest parts of a good offense: making shots, and not losing the ball first.", "title": "Shooting vs. turnovers", "view": "map", "x": "shooting", "y": "turnover_share"}, "steals-blocks": {"corners": ["Blocks only", "Plenty of both", "Few of either", "Steals only"], "note": "Who takes the ball, and who protects the basket?", "title": "Steals vs. blocks", "view": "map", "x": "steals", "y": "blocks"}, "stops": {"corners": ["Forces misses", "Does both", "Does neither", "Forces turnovers"], "note": "Does a defense force misses, take the ball away, or both?", "title": "Bad shots vs. turnovers", "view": "map", "x": "turnovers_forced", "y": "shooting_allowed"}, "threes": {"corners": ["Few, but accurate", "Many, and accurate", "Few, and inaccurate", "Many, but inaccurate"], "note": "Who shoots the most 3s, and who makes them?", "title": "3-point shooting", "view": "map", "x": "threes", "y": "three_percent"}, "threes-allowed": {"corners": ["Many, but they miss", "Few, and they miss", "Many, and they go in", "Few, but they go in"], "note": "Who lets opponents shoot 3s, and do those go in?", "title": "3s allowed", "view": "map", "x": "threes_allowed", "y": "three_percent_allowed"}, "threes-history": {"note": "3-pointers tried per game, season by season.", "smooth": "10", "span": "seasons", "stat": "threes", "title": "How 3s took over", "view": "time"}, "true-shooting": {"note": "Shooting accuracy that counts 2s, 3s and free throws. Bars start at the average.", "stat": "true_shooting", "title": "True shooting", "view": "rank"}, "turnover-battle": {"corners": ["Careful only", "Wins the battle", "Loses the battle", "Forces many only"], "note": "Who takes the ball away more than they lose it?", "title": "Turnover battle", "view": "map", "x": "turnovers_forced", "y": "turnover_share"}, "turnover-points": {"corners": ["Gives up few", "Good at both", "Struggling at both", "Scores many"], "note": "Who makes opponents pay for mistakes, and who pays for their own?", "title": "Points from turnovers", "view": "map", "x": "turnover_points", "y": "turnover_points_allowed"}, "what-changed": {"corners": ["Better defense", "Better at both", "Worse at both", "Better offense"], "note": "Is it the offense or the defense that got better or worse?", "title": "What changed", "view": "map", "x": "offense_change", "y": "defense_change"}, "wins": {"corners": ["Lucky wins", "Winning a lot", "Losing a lot", "Unlucky losses"], "note": "Which teams win more, or less, than their scoring says they should?", "title": "Wins vs. net rating", "view": "map", "x": "net", "y": "wins"}}, "kind": "teams", "stats": {"all_rebounds": {"from_average": true, "kinds": ["players", "teams"], "label": "Share of all rebounds", "unit": "%"}, "assisted_share": {"about": "Made shots that came from an assist", "from_average": true, "kinds": ["players", "teams"], "label": "Assisted baskets", "unit": "%"}, "assists": {"about": "Assists per game", "kinds": ["players", "teams"], "label": "Assists"}, "blocks": {"about": "Blocks per game", "kinds": ["players", "teams"], "label": "Blocks"}, "close_wins": {"about": "Games won that were decided by 3 points or fewer", "kinds": ["teams"], "label": "Close games won", "unit": "%"}, "defense": {"about": "Points the team allows per 100 possessions", "from_average": true, "kinds": ["players", "teams"], "label": "Defense", "less_is_better": true}, "defense_change": {"about": "Change in points allowed per 100 possessions", "kinds": ["teams"], "label": "Defense, last 10 vs. season", "less_is_better": true, "signed": true}, "defensive_boards": {"about": "Defensive rebounds per game", "kinds": ["players", "teams"], "label": "Defensive rebounds"}, "defensive_rebounds": {"from_average": true, "kinds": ["players", "teams"], "label": "Opponent misses rebounded", "unit": "%"}, "fast_break_points": {"about": "Fast-break points per game", "kinds": ["players", "teams"], "label": "Fast-break points"}, "fast_break_points_allowed": {"about": "Fast-break points allowed per game", "kinds": ["teams"], "label": "Fast-break points allowed", "less_is_better": true}, "free_throw_percent": {"about": "Free throws that go in", "from_average": true, "kinds": ["players", "teams"], "label": "Free throw accuracy", "unit": "%"}, "free_throw_tries": {"about": "Free throws tried per game", "kinds": ["players", "teams"], "label": "Free throws tried"}, "free_throws": {"about": "Free throws tried for every 100 shots", "from_average": true, "kinds": ["teams"], "label": "Free throws per 100 shots"}, "free_throws_allowed": {"about": "Opponent free throws for every 100 shots", "from_average": true, "kinds": ["teams"], "label": "Opponent free throws per 100 shots", "less_is_better": true}, "free_throws_made": {"about": "Free throws made per game", "kinds": ["players", "teams"], "label": "Free throws made"}, "home_wins": {"kinds": ["teams"], "label": "Home games won", "unit": "%"}, "mid_range_share": {"about": "Share of points from 2s outside the paint", "from_average": true, "kinds": ["players", "teams"], "label": "Points from mid-range", "unit": "%"}, "net": {"about": "Net rating: how far the team is ahead per 100 possessions", "kinds": ["players", "teams"], "label": "Net rating", "signed": true}, "net_change": {"about": "Net rating in the last 10 games, against the whole season", "kinds": ["teams"], "label": "Net rating, last 10 vs. season", "signed": true}, "offense": {"about": "Points the team scores per 100 possessions", "from_average": true, "kinds": ["players", "teams"], "label": "Offense"}, "offense_change": {"about": "Change in points scored per 100 possessions", "kinds": ["teams"], "label": "Offense, last 10 vs. season", "signed": true}, "offensive_boards": {"about": "Offensive rebounds per game", "kinds": ["players", "teams"], "label": "Offensive rebounds"}, "offensive_rebounds": {"from_average": true, "kinds": ["players", "teams"], "label": "Own misses rebounded", "unit": "%"}, "pace": {"about": "Possessions per game", "from_average": true, "kinds": ["teams"], "label": "Pace"}, "paint_points": {"about": "Points in the paint per game", "kinds": ["players", "teams"], "label": "Points in the paint"}, "paint_points_allowed": {"about": "Points the team allows in the paint", "from_average": true, "kinds": ["players", "teams"], "label": "Paint points allowed", "less_is_better": true}, "paint_share": {"about": "Share of points from the paint", "from_average": true, "kinds": ["players", "teams"], "label": "Points from the paint", "unit": "%"}, "payroll": {"about": "Payroll this season, in millions", "from_average": true, "kinds": ["teams"], "label": "Payroll", "unit": "$"}, "plus_minus": {"about": "Plus-minus: how far the team is ahead per game", "kinds": ["players", "teams"], "label": "Plus-minus", "signed": true}, "points": {"about": "Points per game", "kinds": ["players", "teams"], "label": "Points"}, "rebounds": {"about": "Rebounds per game", "kinds": ["players", "teams"], "label": "Rebounds"}, "recent_defense": {"about": "Points allowed per 100 possessions, last 10 games", "from_average": true, "kinds": ["teams"], "label": "Defense, last 10", "less_is_better": true}, "recent_net": {"about": "Net rating in the last 10 games", "kinds": ["teams"], "label": "Net rating, last 10", "signed": true}, "recent_offense": {"about": "Points scored per 100 possessions, last 10 games", "from_average": true, "kinds": ["teams"], "label": "Offense, last 10"}, "road_wins": {"kinds": ["teams"], "label": "Road games won", "unit": "%"}, "second_chance_points": {"about": "Second-chance points per game", "kinds": ["players", "teams"], "label": "Second-chance points"}, "second_chance_points_allowed": {"about": "Second-chance points allowed per game", "kinds": ["teams"], "label": "Second-chance points allowed", "less_is_better": true}, "shooting": {"about": "Shooting accuracy, with 3s counting extra", "from_average": true, "kinds": ["players", "teams"], "label": "Shooting, 3s count extra", "unit": "%"}, "shooting_allowed": {"about": "Opponent shooting accuracy, with 3s counting extra", "from_average": true, "kinds": ["teams"], "label": "Opponent shooting", "less_is_better": true, "unit": "%"}, "shot_percent": {"about": "Shots that go in", "from_average": true, "kinds": ["players", "teams"], "label": "Field goal accuracy", "unit": "%"}, "shots": {"about": "Shots tried per game", "kinds": ["players", "teams"], "label": "Shots tried"}, "shots_made": {"about": "Shots made per game", "kinds": ["players", "teams"], "label": "Shots made"}, "steals": {"about": "Steals per game", "kinds": ["players", "teams"], "label": "Steals"}, "three_percent": {"about": "3-pointers that go in", "from_average": true, "kinds": ["players", "teams"], "label": "3-point accuracy", "unit": "%"}, "three_percent_allowed": {"about": "Opponent 3-pointers that go in", "from_average": true, "kinds": ["teams"], "label": "Opponent 3-point accuracy", "less_is_better": true, "unit": "%"}, "three_share": {"about": "Share of points from 3s", "from_average": true, "kinds": ["players", "teams"], "label": "Points from 3s", "unit": "%"}, "threes": {"about": "3-pointers tried per game", "kinds": ["players", "teams"], "label": "3-pointers tried"}, "threes_allowed": {"about": "Opponent 3-pointers tried per game", "from_average": true, "kinds": ["teams"], "label": "Opponent 3s tried", "less_is_better": true}, "threes_made": {"about": "3-pointers made per game", "kinds": ["players", "teams"], "label": "3-pointers made"}, "true_shooting": {"about": "True shooting: accuracy that counts 2s, 3s and free throws", "from_average": true, "kinds": ["players", "teams"], "label": "True shooting", "unit": "%"}, "turnover_points": {"about": "Points after opponent turnovers per game", "kinds": ["players", "teams"], "label": "Points off turnovers"}, "turnover_points_allowed": {"about": "Points allowed after own turnovers per game", "kinds": ["teams"], "label": "Points allowed off turnovers", "less_is_better": true}, "turnover_share": {"about": "Own possessions ended by a turnover", "from_average": true, "kinds": ["teams"], "label": "Turnover rate", "less_is_better": true, "unit": "%"}, "turnovers": {"about": "Turnovers per game", "kinds": ["players", "teams"], "label": "Turnovers", "less_is_better": true}, "turnovers_forced": {"about": "Opponent possessions ended by a turnover", "from_average": true, "kinds": ["teams"], "label": "Turnovers forced", "unit": "%"}, "wins": {"kinds": ["teams"], "label": "Games won", "unit": "%"}, "wins_against_winners": {"about": "Games won against teams with a winning record", "kinds": ["teams"], "label": "Games won against good teams", "unit": "%"}}}</script>
+
+<script type="importmap">{"imports": {"shared": "/nba_stats/static/shared.js?v=61418309"}}</script>
+<link rel="modulepreload" href="/nba_stats/static/shared.js?v=61418309">
+
+<script src="/nba_stats/static/graphs.js?v=5755da22" type="module"></script>
+
+</main>
+  <footer>Stats from NBA.com. Salaries from <a class="facts-link" href="https://jjnba.com/" target="_blank" rel="noreferrer">JJNBA</a>
+(<a class="facts-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>)</footer>
+  
+</body>
+</html>

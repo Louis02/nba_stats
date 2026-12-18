@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% from "salary.html" import salary_credit %}
+{% from "choices.html" import scripts, season_options, stat_options %}
+{% set main_tab = "search" %}
+{% block title %}Search{% endblock %}
+{% block source %}{{ super() }}. {{ salary_credit() }}{% endblock %}
+{% block content %}
+<div class="search" id="search" data-names="{{ url_for('search_names') }}" data-player="{{ url_for('player', player_id=0) }}" data-team="{{ url_for('team', team_id=0) }}"{% if online %} data-online{% endif %}>
+  <input type="search" id="search-text" placeholder="A name, or “guards over 20 points”" aria-label="Search for players or teams, by name or by stats" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" autofocus>
+  <details id="search-filters">
+    <summary>Filters</summary>
+    {# Each choice is written in the box above, so there is no other place to look for what is chosen. #}
+    <form class="choices">
+      <label><span>Position</span>
+        <select name="position" autocomplete="off"><option value="">All</option>{% for position in ("Guard", "Forward", "Center") %}<option>{{ position }}</option>{% endfor %}</select>
+      </label>
+      <label><span>Team</span>
+        <select name="team" autocomplete="off"><option value="">All</option>{% for team in teams %}<option>{{ team }}</option>{% endfor %}</select>
+      </label>
+      <label><span>When</span>
+        <select name="when" autocomplete="off">
+          <option value="">This season</option>
+          <option>Any season</option>
+          {% for start in range(seasons[0][:4]|int // 10 * 10, seasons[-1][:4]|int - 10, -10) %}<option>{{ start }}s</option>{% endfor %}
+          {{ season_options("players", seasons) }}
+        </select>
+      </label>
+      <label><span>Stat, age, height or draft</span>
+        <select name="stat" autocomplete="off">{{ stat_options("players", stats, history) }}</select>
+      </label>
+      <label><span>How much</span>
+        <select name="sign" autocomplete="off"><option value="&gt;=">At least</option><option value="&lt;=">At most</option></select>
+      </label>
+      <label><span>Number</span><input name="amount" placeholder="20" autocomplete="off" autocorrect="off"></label>
+      <button class="search-add">Add</button>
+    </form>
+  </details>
+  <div class="search-chips" id="search-chips"></div>
+  <div id="search-results" aria-live="polite"></div>
+</div>
+<script type="application/json" id="search-facts">{{ for_script|tojson }}</script>
+{{ scripts("search", ["shared", "search_words"]) }}
+{% endblock %}

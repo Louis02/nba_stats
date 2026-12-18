@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% from "tabs.html" import tabs %}
+{% block title %}{{ team.name }}{% endblock %}
+{% block back %}<a class="back" href="{{ url_for('teams') }}">‹ All teams</a>{% endblock %}
+
+{% block content %}
+{{ tabs([("team", "Players"), ("team_stats", "Stats"), ("team_salaries", "Salary cap")], request.endpoint, team_id=team.id) }}
+{% block tab %}{% endblock %}
+{% endblock %}

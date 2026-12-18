@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% from "logo.html" import team_logo %}
+{% from "tabs.html" import tabs %}
+{% block title %}Teams{% endblock %}
+{% block content %}
+{{ tabs([("teams_by_division", "Division"), ("teams", "Conference"), ("teams_in_league", "League")], request.endpoint) }}
+<div class="conferences conferences-{{ by }}">
+  {% for conference, divisions in conferences.items() %}
+  <section class="conference conference-{{ conference|lower or "both" }}">
+    {% if conference %}<h2>{{ conference }}ern Conference</h2>{% endif %}
+    {% for division, teams in divisions.items() %}
+    {% if division %}<h3>{{ division }}</h3>{% endif %}
+    <ul class="teams">
+      {% for team in teams %}
+      <li>
+        <a class="team" href="{{ url_for('team', team_id=team.id) }}">
+          <span class="team-place">{{ team.place }}</span>
+          {{ team_logo(team.id) }}
+          <span class="team-name"><span class="team-city">{{ team.city }}</span> {{ team.name }}</span>
+          <span class="team-record">{{ team.wins }}-{{ team.losses }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}
