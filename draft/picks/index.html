@@ -1,0 +1,579 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What a pick is worth · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=7644ab6b">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>What a pick is worth</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+  <a href="/nba_stats/draft/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 5 4 5M16 6h3.5c0 3-1.5 5-4 5M12 13v4M8 20h8M12 17v3"/></svg>
+    Draft</a>
+  
+</nav>
+
+  <main>
+
+
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/draft/">Classes</a>
+  
+  <a href="/nba_stats/draft/lottery/">Lottery</a>
+  
+  <a href="/nba_stats/draft/teams/">By team</a>
+  
+  <a href="/nba_stats/draft/picks/" aria-current="page">Pick value</a>
+  
+</nav>
+
+
+<section class="player-section">
+  <p class="section-note draft-note">What came of each pick in the 1989 to 2018 drafts. A long career is 400 games or more.
+    Scorers averaged 15 points or more over their career. The best ever is from any draft, by how good and how long their career was.</p>
+  <div class="seasons draft">
+    <table>
+      <thead><tr><th>Pick</th><th class="draft-from">Best ever</th><th>Long career</th><th>Scorers</th><th>Games</th></tr></thead>
+      <tbody>
+        
+        <tr>
+          <td>1</td>
+          <td class="draft-from"><a href="/nba_stats/player/2544/">LeBron James</a> <span class="draft-pick">2003</span></td>
+          <td class="draft-share" style="--share: 87%">87%</td>
+          <td class="draft-share" style="--share: 63%">63%</td>
+          <td>745</td>
+        </tr>
+        
+        <tr>
+          <td>2</td>
+          <td class="draft-from"><a>Jerry West</a> <span class="draft-pick">1960</span></td>
+          <td class="draft-share" style="--share: 83%">83%</td>
+          <td class="draft-share" style="--share: 30%">30%</td>
+          <td>724</td>
+        </tr>
+        
+        <tr>
+          <td>3</td>
+          <td class="draft-from"><a href="/nba_stats/player/893/">Michael Jordan</a> <span class="draft-pick">1984</span></td>
+          <td class="draft-share" style="--share: 93%">93%</td>
+          <td class="draft-share" style="--share: 50%">50%</td>
+          <td>765</td>
+        </tr>
+        
+        <tr>
+          <td>4</td>
+          <td class="draft-from"><a>Chris Paul</a> <span class="draft-pick">2005</span></td>
+          <td class="draft-share" style="--share: 90%">90%</td>
+          <td class="draft-share" style="--share: 33%">33%</td>
+          <td>768</td>
+        </tr>
+        
+        <tr>
+          <td>5</td>
+          <td class="draft-from"><a>Charles Barkley</a> <span class="draft-pick">1984</span></td>
+          <td class="draft-share" style="--share: 80%">80%</td>
+          <td class="draft-share" style="--share: 33%">33%</td>
+          <td>792</td>
+        </tr>
+        
+        <tr>
+          <td>6</td>
+          <td class="draft-from"><a>Larry Bird</a> <span class="draft-pick">1978</span></td>
+          <td class="draft-share" style="--share: 57%">57%</td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td>508</td>
+        </tr>
+        
+        <tr>
+          <td>7</td>
+          <td class="draft-from"><a href="/nba_stats/player/201939/">Stephen Curry</a> <span class="draft-pick">2009</span></td>
+          <td class="draft-share" style="--share: 90%">90%</td>
+          <td class="draft-share" style="--share: 20%">20%</td>
+          <td>713</td>
+        </tr>
+        
+        <tr>
+          <td>8</td>
+          <td class="draft-from"><a>Robert Parish</a> <span class="draft-pick">1976</span></td>
+          <td class="draft-share" style="--share: 70%">70%</td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td>565</td>
+        </tr>
+        
+        <tr>
+          <td>9</td>
+          <td class="draft-from"><a>Dirk Nowitzki</a> <span class="draft-pick">1998</span></td>
+          <td class="draft-share" style="--share: 70%">70%</td>
+          <td class="draft-share" style="--share: 23%">23%</td>
+          <td>666</td>
+        </tr>
+        
+        <tr>
+          <td>10</td>
+          <td class="draft-from"><a>Paul Pierce</a> <span class="draft-pick">1998</span></td>
+          <td class="draft-share" style="--share: 80%">80%</td>
+          <td class="draft-share" style="--share: 17%">17%</td>
+          <td>683</td>
+        </tr>
+        
+        <tr>
+          <td>11</td>
+          <td class="draft-from"><a>Reggie Miller</a> <span class="draft-pick">1987</span></td>
+          <td class="draft-share" style="--share: 63%">63%</td>
+          <td class="draft-share" style="--share: 13%">13%</td>
+          <td>520</td>
+        </tr>
+        
+        <tr>
+          <td>12</td>
+          <td class="draft-from"><a>Julius Erving</a> <span class="draft-pick">1972</span></td>
+          <td class="draft-share" style="--share: 70%">70%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>528</td>
+        </tr>
+        
+        <tr>
+          <td>13</td>
+          <td class="draft-from"><a>Karl Malone</a> <span class="draft-pick">1985</span></td>
+          <td class="draft-share" style="--share: 67%">67%</td>
+          <td class="draft-share" style="--share: 17%">17%</td>
+          <td>570</td>
+        </tr>
+        
+        <tr>
+          <td>14</td>
+          <td class="draft-from"><a>Clyde Drexler</a> <span class="draft-pick">1983</span></td>
+          <td class="draft-share" style="--share: 53%">53%</td>
+          <td class="draft-share" style="--share: 17%">17%</td>
+          <td>436</td>
+        </tr>
+        
+        <tr>
+          <td>15</td>
+          <td class="draft-from"><a href="/nba_stats/player/203507/">Giannis Antetokounmpo</a> <span class="draft-pick">2013</span></td>
+          <td class="draft-share" style="--share: 47%">47%</td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td>476</td>
+        </tr>
+        
+        <tr>
+          <td>16</td>
+          <td class="draft-from"><a>John Stockton</a> <span class="draft-pick">1984</span></td>
+          <td class="draft-share" style="--share: 47%">47%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>452</td>
+        </tr>
+        
+        <tr>
+          <td>17</td>
+          <td class="draft-from"><a href="/nba_stats/player/201950/">Jrue Holiday</a> <span class="draft-pick">2009</span></td>
+          <td class="draft-share" style="--share: 57%">57%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>477</td>
+        </tr>
+        
+        <tr>
+          <td>18</td>
+          <td class="draft-from"><a>Calvin Murphy</a> <span class="draft-pick">1970</span></td>
+          <td class="draft-share" style="--share: 47%">47%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>449</td>
+        </tr>
+        
+        <tr>
+          <td>19</td>
+          <td class="draft-from"><a>Nate Archibald</a> <span class="draft-pick">1970</span></td>
+          <td class="draft-share" style="--share: 57%">57%</td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td>446</td>
+        </tr>
+        
+        <tr>
+          <td>20</td>
+          <td class="draft-from"><a>Larry Nance</a> <span class="draft-pick">1981</span></td>
+          <td class="draft-share" style="--share: 40%">40%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>377</td>
+        </tr>
+        
+        <tr>
+          <td>21</td>
+          <td class="draft-from"><a>Michael Finley</a> <span class="draft-pick">1995</span></td>
+          <td class="draft-share" style="--share: 53%">53%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>461</td>
+        </tr>
+        
+        <tr>
+          <td>22</td>
+          <td class="draft-from"><a>Norm Nixon</a> <span class="draft-pick">1977</span></td>
+          <td class="draft-share" style="--share: 37%">37%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>332</td>
+        </tr>
+        
+        <tr>
+          <td>23</td>
+          <td class="draft-from"><a>Alex English</a> <span class="draft-pick">1976</span></td>
+          <td class="draft-share" style="--share: 63%">63%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>473</td>
+        </tr>
+        
+        <tr>
+          <td>24</td>
+          <td class="draft-from"><a>Kyle Lowry</a> <span class="draft-pick">2006</span></td>
+          <td class="draft-share" style="--share: 50%">50%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>480</td>
+        </tr>
+        
+        <tr>
+          <td>25</td>
+          <td class="draft-from"><a>John Drew</a> <span class="draft-pick">1974</span></td>
+          <td class="draft-share" style="--share: 37%">37%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>338</td>
+        </tr>
+        
+        <tr>
+          <td>26</td>
+          <td class="draft-from"><a>Vlade Divac</a> <span class="draft-pick">1989</span></td>
+          <td class="draft-share" style="--share: 40%">40%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>385</td>
+        </tr>
+        
+        <tr>
+          <td>27</td>
+          <td class="draft-from"><a href="/nba_stats/player/203497/">Rudy Gobert</a> <span class="draft-pick">2013</span></td>
+          <td class="draft-share" style="--share: 53%">53%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>431</td>
+        </tr>
+        
+        <tr>
+          <td>28</td>
+          <td class="draft-from"><a>Tony Parker</a> <span class="draft-pick">2001</span></td>
+          <td class="draft-share" style="--share: 33%">33%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>337</td>
+        </tr>
+        
+        <tr>
+          <td>29</td>
+          <td class="draft-from"><a>Dennis Johnson</a> <span class="draft-pick">1976</span></td>
+          <td class="draft-share" style="--share: 30%">30%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>297</td>
+        </tr>
+        
+        <tr>
+          <td>30</td>
+          <td class="draft-from"><a href="/nba_stats/player/202710/">Jimmy Butler III</a> <span class="draft-pick">2011</span></td>
+          <td class="draft-share" style="--share: 43%">43%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>340</td>
+        </tr>
+        
+        <tr>
+          <td>31</td>
+          <td class="draft-from"><a>Doc Rivers</a> <span class="draft-pick">1983</span></td>
+          <td class="draft-share" style="--share: 20%">20%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>198</td>
+        </tr>
+        
+        <tr>
+          <td>32</td>
+          <td class="draft-from"><a>Rashard Lewis</a> <span class="draft-pick">1998</span></td>
+          <td class="draft-share" style="--share: 30%">30%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>220</td>
+        </tr>
+        
+        <tr>
+          <td>33</td>
+          <td class="draft-from"><a>Happy Hairston</a> <span class="draft-pick">1964</span></td>
+          <td class="draft-share" style="--share: 27%">27%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>238</td>
+        </tr>
+        
+        <tr>
+          <td>34</td>
+          <td class="draft-from"><a>Carlos Boozer</a> <span class="draft-pick">2002</span></td>
+          <td class="draft-share" style="--share: 23%">23%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>227</td>
+        </tr>
+        
+        <tr>
+          <td>35</td>
+          <td class="draft-from"><a href="/nba_stats/player/201599/">DeAndre Jordan</a> <span class="draft-pick">2008</span></td>
+          <td class="draft-share" style="--share: 23%">23%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>221</td>
+        </tr>
+        
+        <tr>
+          <td>36</td>
+          <td class="draft-from"><a>Maurice Cheeks</a> <span class="draft-pick">1978</span></td>
+          <td class="draft-share" style="--share: 20%">20%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>200</td>
+        </tr>
+        
+        <tr>
+          <td>37</td>
+          <td class="draft-from"><a>Archie Clark</a> <span class="draft-pick">1966</span></td>
+          <td class="draft-share" style="--share: 40%">40%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>289</td>
+        </tr>
+        
+        <tr>
+          <td>38</td>
+          <td class="draft-from"><a>Spencer Dinwiddie</a> <span class="draft-pick">2014</span></td>
+          <td class="draft-share" style="--share: 23%">23%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>204</td>
+        </tr>
+        
+        <tr>
+          <td>39</td>
+          <td class="draft-from"><a href="/nba_stats/player/203114/">Khris Middleton</a> <span class="draft-pick">2012</span></td>
+          <td class="draft-share" style="--share: 20%">20%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>225</td>
+        </tr>
+        
+        <tr>
+          <td>40</td>
+          <td class="draft-from"><a>George Gervin</a> <span class="draft-pick">1974</span></td>
+          <td class="draft-share" style="--share: 20%">20%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>217</td>
+        </tr>
+        
+        <tr>
+          <td>41</td>
+          <td class="draft-from"><a href="/nba_stats/player/203999/">Nikola Jokić</a> <span class="draft-pick">2014</span></td>
+          <td class="draft-share" style="--share: 30%">30%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>222</td>
+        </tr>
+        
+        <tr>
+          <td>42</td>
+          <td class="draft-from"><a>Stephen Jackson</a> <span class="draft-pick">1997</span></td>
+          <td class="draft-share" style="--share: 23%">23%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>196</td>
+        </tr>
+        
+        <tr>
+          <td>43</td>
+          <td class="draft-from"><a>Michael Redd</a> <span class="draft-pick">2000</span></td>
+          <td class="draft-share" style="--share: 30%">30%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>252</td>
+        </tr>
+        
+        <tr>
+          <td>44</td>
+          <td class="draft-from"><a>Dave Robisch</a> <span class="draft-pick">1971</span></td>
+          <td class="draft-share" style="--share: 13%">13%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>123</td>
+        </tr>
+        
+        <tr>
+          <td>45</td>
+          <td class="draft-from"><a>Bob Dandridge</a> <span class="draft-pick">1969</span></td>
+          <td class="draft-share" style="--share: 30%">30%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>293</td>
+        </tr>
+        
+        <tr>
+          <td>46</td>
+          <td class="draft-from"><a>Jeff Hornacek</a> <span class="draft-pick">1986</span></td>
+          <td class="draft-share" style="--share: 17%">17%</td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td>161</td>
+        </tr>
+        
+        <tr>
+          <td>47</td>
+          <td class="draft-from"><a>Paul Millsap</a> <span class="draft-pick">2006</span></td>
+          <td class="draft-share" style="--share: 23%">23%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>193</td>
+        </tr>
+        
+        <tr>
+          <td>48</td>
+          <td class="draft-from"><a>Marc Gasol</a> <span class="draft-pick">2007</span></td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>128</td>
+        </tr>
+        
+        <tr>
+          <td>49</td>
+          <td class="draft-from"><a>Eddie Johnson</a> <span class="draft-pick">1977</span></td>
+          <td class="draft-share" style="--share: 13%">13%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>151</td>
+        </tr>
+        
+        <tr>
+          <td>50</td>
+          <td class="draft-from"><a>Larry Kenon</a> <span class="draft-pick">1973</span></td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>103</td>
+        </tr>
+        
+        <tr>
+          <td>51</td>
+          <td class="draft-from"><a>Kyle Korver</a> <span class="draft-pick">2003</span></td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>107</td>
+        </tr>
+        
+        <tr>
+          <td>52</td>
+          <td class="draft-from"><a href="/nba_stats/player/1641739/">Toumani Camara</a> <span class="draft-pick">2023</span></td>
+          <td class="draft-share" style="--share: 10%">10%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>123</td>
+        </tr>
+        
+        <tr>
+          <td>53</td>
+          <td class="draft-from"><a>Anthony Mason</a> <span class="draft-pick">1988</span></td>
+          <td class="draft-share" style="--share: 3%">3%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>52</td>
+        </tr>
+        
+        <tr>
+          <td>54</td>
+          <td class="draft-from"><a>Sam Mitchell</a> <span class="draft-pick">1985</span></td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>82</td>
+        </tr>
+        
+        <tr>
+          <td>55</td>
+          <td class="draft-from"><a>Luis Scola</a> <span class="draft-pick">2002</span></td>
+          <td class="draft-share" style="--share: 17%">17%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>147</td>
+        </tr>
+        
+        <tr>
+          <td>56</td>
+          <td class="draft-from"><a>Mickey Johnson</a> <span class="draft-pick">1974</span></td>
+          <td class="draft-share" style="--share: 8%">8%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>96</td>
+        </tr>
+        
+        <tr>
+          <td>57</td>
+          <td class="draft-from"><a>Manu Ginobili</a> <span class="draft-pick">1999</span></td>
+          <td class="draft-share" style="--share: 8%">8%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>84</td>
+        </tr>
+        
+        <tr>
+          <td>58</td>
+          <td class="draft-from"><a>Tom Owens</a> <span class="draft-pick">1971</span></td>
+          <td class="draft-share" style="--share: 5%">5%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>51</td>
+        </tr>
+        
+        <tr>
+          <td>59</td>
+          <td class="draft-from"><a>Pat Cummings</a> <span class="draft-pick">1978</span></td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td class="draft-share" style="--share: 0%">0%</td>
+          <td>6</td>
+        </tr>
+        
+        <tr>
+          <td>60</td>
+          <td class="draft-from"><a>Isaiah Thomas</a> <span class="draft-pick">2011</span></td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td class="draft-share" style="--share: 7%">7%</td>
+          <td>75</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

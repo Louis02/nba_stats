@@ -1,0 +1,816 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Toronto Raptors draft picks · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=7644ab6b">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>Toronto Raptors draft picks</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+  <a href="/nba_stats/draft/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 5 4 5M16 6h3.5c0 3-1.5 5-4 5M12 13v4M8 20h8M12 17v3"/></svg>
+    Draft</a>
+  
+</nav>
+
+  <main>
+
+
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/draft/">Classes</a>
+  
+  <a href="/nba_stats/draft/lottery/">Lottery</a>
+  
+  <a href="/nba_stats/draft/teams/" aria-current="page">By team</a>
+  
+  <a href="/nba_stats/draft/picks/">Pick value</a>
+  
+</nav>
+
+
+
+
+
+<form class="day-picker">
+  <select id="span" aria-label="Team" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/draft/teams/1610612737/">Atlanta Hawks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612738/">Boston Celtics</option>
+    
+    <option value="/nba_stats/draft/teams/1610612751/">Brooklyn Nets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612766/">Charlotte Hornets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612741/">Chicago Bulls</option>
+    
+    <option value="/nba_stats/draft/teams/1610612739/">Cleveland Cavaliers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612742/">Dallas Mavericks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612743/">Denver Nuggets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612765/">Detroit Pistons</option>
+    
+    <option value="/nba_stats/draft/teams/1610612744/">Golden State Warriors</option>
+    
+    <option value="/nba_stats/draft/teams/1610612745/">Houston Rockets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612754/">Indiana Pacers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612746/">LA Clippers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612747/">Los Angeles Lakers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612763/">Memphis Grizzlies</option>
+    
+    <option value="/nba_stats/draft/teams/1610612748/">Miami Heat</option>
+    
+    <option value="/nba_stats/draft/teams/1610612749/">Milwaukee Bucks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612750/">Minnesota Timberwolves</option>
+    
+    <option value="/nba_stats/draft/teams/1610612740/">New Orleans Pelicans</option>
+    
+    <option value="/nba_stats/draft/teams/1610612752/">New York Knicks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612760/">Oklahoma City Thunder</option>
+    
+    <option value="/nba_stats/draft/teams/1610612753/">Orlando Magic</option>
+    
+    <option value="/nba_stats/draft/teams/1610612755/">Philadelphia 76ers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612756/">Phoenix Suns</option>
+    
+    <option value="/nba_stats/draft/teams/1610612757/">Portland Trail Blazers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612758/">Sacramento Kings</option>
+    
+    <option value="/nba_stats/draft/teams/1610612759/">San Antonio Spurs</option>
+    
+    <option value="/nba_stats/draft/teams/1610612761/" selected>Toronto Raptors</option>
+    
+    <option value="/nba_stats/draft/teams/1610612762/">Utah Jazz</option>
+    
+    <option value="/nba_stats/draft/teams/1610612764/">Washington Wizards</option>
+    
+  </select>
+</form>
+
+
+<section class="player-section">
+  <h2>Best careers</h2>
+  
+
+
+
+<ul class="players">
+  
+  <li>
+    <a class="player" href="/nba_stats/player/201942/">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/201942.png" alt="">
+      <span class="player-name">
+        DeMar DeRozan
+        
+        <span class="player-note">2009, pick 9</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/2547.png" alt="">
+      <span class="player-name">
+        Chris Bosh
+        
+        <span class="player-note">2003, pick 4</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/1503.png" alt="">
+      <span class="player-name">
+        Tracy McGrady
+        
+        <span class="player-note">1997, pick 9</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/1712.png" alt="">
+      <span class="player-name">
+        Antawn Jamison
+        
+        <span class="player-note">1998, pick 4</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player" href="/nba_stats/player/1627783/">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/1627783.png" alt="">
+      <span class="player-name">
+        Pascal Siakam
+        
+        <span class="player-note">2016, pick 27</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/202685.png" alt="">
+      <span class="player-name">
+        Jonas Valanciunas
+        
+        <span class="player-note">2011, pick 5</span>
+      </span>
+    </a>
+  </li>
+  
+</ul>
+
+
+</section>
+
+
+<section class="player-section">
+  <h2>Every pick</h2>
+  <p class="section-note">Who this team picked, also if they were traded that same night. Redraft is the order that year's players would go in now,
+    and +12 means 12 places better than picked. The rest is per game, over their career.</p>
+  
+<div class="seasons draft">
+  <table>
+    <thead>
+      <tr><th>Pick</th><th>Year</th><th title="Where they would go now, by their whole career">Redraft</th><th title="How many places better than picked">vs. pick</th><th>Games</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th><th>Last team</th><th class="draft-from">Before the NBA</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">19</span> <a href="/nba_stats/player/1643512/">Allen Graves</a></span></td>
+        <td><a href="/nba_stats/draft/2026/">2026</a></td>
+        <td>15</td>
+        <td class="draft-better">+4</td>
+        <td>34</td><td>21.1</td><td>6.1</td><td>4.6</td><td>0.8</td><td>0.8</td><td>0.3</td><td>38.4</td><td>28.1</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Santa Clara</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">50</span> <a href="/nba_stats/player/1643558/">Jaden Bradley</a></span></td>
+        <td><a href="/nba_stats/draft/2026/">2026</a></td>
+        <td>37</td>
+        <td class="draft-better">+13</td>
+        <td>14</td><td>5.4</td><td>1.7</td><td>0.6</td><td>0.8</td><td>0.4</td><td>0.0</td><td>46.2</td><td>–</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Arizona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a href="/nba_stats/player/1642867/">Collin Murray-Boyles</a></span></td>
+        <td><a href="/nba_stats/draft/2025/">2025</a></td>
+        <td>10</td>
+        <td class="draft-worse">-1</td>
+        <td>85</td><td>23.0</td><td>9.7</td><td>5.3</td><td>2.0</td><td>1.3</td><td>1.0</td><td>54.9</td><td>35.8</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">South Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">39</span> <a href="/nba_stats/player/1642918/">Alijah Martin</a></span></td>
+        <td><a href="/nba_stats/draft/2025/">2025</a></td>
+        <td>42</td>
+        <td class="draft-worse">-3</td>
+        <td>55</td><td>10.7</td><td>3.9</td><td>1.7</td><td>0.7</td><td>0.4</td><td>0.1</td><td>45.7</td><td>38.4</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Florida</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">19</span> <a href="/nba_stats/player/1642266/">Ja&#39;Kobe Walter</a></span></td>
+        <td><a href="/nba_stats/draft/2024/">2024</a></td>
+        <td>20</td>
+        <td class="draft-worse">-1</td>
+        <td>158</td><td>22.9</td><td>8.7</td><td>3.0</td><td>1.5</td><td>1.0</td><td>0.2</td><td>41.2</td><td>37.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Baylor</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">31</span> <a href="/nba_stats/player/1642367/">Jonathan Mogbo</a></span></td>
+        <td><a href="/nba_stats/draft/2024/">2024</a></td>
+        <td>33</td>
+        <td class="draft-worse">-2</td>
+        <td>109</td><td>14.8</td><td>4.3</td><td>3.6</td><td>1.6</td><td>0.6</td><td>0.4</td><td>45.1</td><td>23.4</td>
+        
+        <td>SAC</td>
+        <td class="draft-from">San Francisco</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">13</span> <a href="/nba_stats/player/1641711/">Gradey Dick</a></span></td>
+        <td><a href="/nba_stats/draft/2023/">2023</a></td>
+        <td>18</td>
+        <td class="draft-worse">-5</td>
+        <td>217</td><td>20.1</td><td>8.8</td><td>2.6</td><td>1.1</td><td>0.7</td><td>0.1</td><td>42.0</td><td>35.0</td>
+        
+        <td>LAC</td>
+        <td class="draft-from">Kansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">33</span> <a>Christian Koloko</a></span></td>
+        <td><a href="/nba_stats/draft/2022/">2022</a></td>
+        <td>40</td>
+        <td class="draft-worse">-7</td>
+        <td>122</td><td>12.3</td><td>2.8</td><td>2.8</td><td>0.5</td><td>0.4</td><td>0.8</td><td>49.4</td><td>8.0</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Arizona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">4</span> <a href="/nba_stats/player/1630567/">Scottie Barnes</a></span></td>
+        <td><a href="/nba_stats/draft/2021/">2021</a></td>
+        <td>2</td>
+        <td class="draft-better">+2</td>
+        <td>376</td><td>34.3</td><td>18.0</td><td>7.4</td><td>5.2</td><td>1.3</td><td>1.1</td><td>47.8</td><td>30.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Florida State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">46</span> <a>Dalano Banton</a></span></td>
+        <td><a href="/nba_stats/draft/2021/">2021</a></td>
+        <td>32</td>
+        <td class="draft-better">+14</td>
+        <td>222</td><td>14.4</td><td>6.6</td><td>2.2</td><td>2.0</td><td>0.5</td><td>0.4</td><td>40.1</td><td>30.3</td>
+        
+        <td>BOS</td>
+        <td class="draft-from">Nebraska</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">47</span> <a>David Johnson</a></span></td>
+        <td><a href="/nba_stats/draft/2021/">2021</a></td>
+        <td>56</td>
+        <td class="draft-worse">-9</td>
+        <td>2</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">29</span> <a>Malachi Flynn</a></span></td>
+        <td><a href="/nba_stats/draft/2020/">2020</a></td>
+        <td>37</td>
+        <td class="draft-worse">-8</td>
+        <td>217</td><td>14.2</td><td>5.4</td><td>1.7</td><td>1.9</td><td>0.6</td><td>0.1</td><td>38.7</td><td>33.3</td>
+        
+        <td>SAS</td>
+        <td class="draft-from">San Diego State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">59</span> <a>Jalen Harris</a></span></td>
+        <td><a href="/nba_stats/draft/2020/">2020</a></td>
+        <td>44</td>
+        <td class="draft-better">+15</td>
+        <td>13</td><td>13.2</td><td>7.4</td><td>1.4</td><td>1.3</td><td>0.6</td><td>0.0</td><td>50.0</td><td>47.2</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Nevada-Reno</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">59</span> <a>Dewan Hernandez</a></span></td>
+        <td><a href="/nba_stats/draft/2019/">2019</a></td>
+        <td>57</td>
+        <td class="draft-better">+2</td>
+        <td>6</td><td>4.7</td><td>2.3</td><td>2.3</td><td>0.5</td><td>0.2</td><td>0.0</td><td>35.7</td><td>50.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Miami (FL)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">23</span> <a href="/nba_stats/player/1628384/">OG Anunoby</a></span></td>
+        <td><a href="/nba_stats/draft/2017/">2017</a></td>
+        <td>10</td>
+        <td class="draft-better">+13</td>
+        <td>586</td><td>30.7</td><td>13.4</td><td>4.5</td><td>1.8</td><td>1.3</td><td>0.6</td><td>47.2</td><td>37.4</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">Indiana</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a href="/nba_stats/player/1627751/">Jakob Poeltl</a></span></td>
+        <td><a href="/nba_stats/draft/2016/">2016</a></td>
+        <td>11</td>
+        <td class="draft-worse">-2</td>
+        <td>669</td><td>22.7</td><td>9.1</td><td>7.0</td><td>1.8</td><td>0.7</td><td>1.2</td><td>63.4</td><td>42.9</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Utah</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">27</span> <a href="/nba_stats/player/1627783/">Pascal Siakam</a></span></td>
+        <td><a href="/nba_stats/draft/2016/">2016</a></td>
+        <td>2</td>
+        <td class="draft-better">+25</td>
+        <td>723</td><td>31.4</td><td>18.7</td><td>6.6</td><td>3.6</td><td>0.9</td><td>0.6</td><td>49.7</td><td>34.3</td>
+        
+        <td>IND</td>
+        <td class="draft-from">New Mexico State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">20</span> <a>Delon Wright</a></span></td>
+        <td><a href="/nba_stats/draft/2015/">2015</a></td>
+        <td>16</td>
+        <td class="draft-better">+4</td>
+        <td>548</td><td>20.4</td><td>6.7</td><td>3.0</td><td>3.0</td><td>1.2</td><td>0.3</td><td>44.7</td><td>34.9</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">Utah</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">20</span> <a>Bruno Caboclo</a></span></td>
+        <td><a href="/nba_stats/draft/2014/">2014</a></td>
+        <td>35</td>
+        <td class="draft-worse">-15</td>
+        <td>105</td><td>12.3</td><td>4.2</td><td>2.5</td><td>0.7</td><td>0.3</td><td>0.6</td><td>40.3</td><td>30.9</td>
+        
+        <td>HOU</td>
+        <td class="draft-from">Esporte Clube Pinheiros (Brazil)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">37</span> <span class="draft-never">DeAndre Daniels</span></span></td>
+        <td><a href="/nba_stats/draft/2014/">2014</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Connecticut</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">59</span> <span class="draft-never">Xavier Thames</span></span></td>
+        <td><a href="/nba_stats/draft/2014/">2014</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">San Diego State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">8</span> <a>Terrence Ross</a></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>11</td>
+        <td class="draft-worse">-3</td>
+        <td>733</td><td>24.5</td><td>11.0</td><td>2.8</td><td>1.3</td><td>0.8</td><td>0.3</td><td>41.8</td><td>36.2</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">Washington</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">37</span> <a>Quincy Acy</a></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>27</td>
+        <td class="draft-better">+10</td>
+        <td>337</td><td>16.0</td><td>4.9</td><td>3.5</td><td>0.6</td><td>0.4</td><td>0.4</td><td>44.4</td><td>35.0</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">Baylor</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">56</span> <span class="draft-never">Tomislav Zubcic</span></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">KK Cibona (Croatia)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Jonas Valanciunas</a></span></td>
+        <td><a href="/nba_stats/draft/2011/">2011</a></td>
+        <td>7</td>
+        <td class="draft-worse">-2</td>
+        <td>1002</td><td>24.4</td><td>12.8</td><td>9.0</td><td>1.4</td><td>0.4</td><td>0.9</td><td>56.1</td><td>34.0</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">BC Lietuvos rytas (Lithuania)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">13</span> <a>Ed Davis</a></span></td>
+        <td><a href="/nba_stats/draft/2010/">2010</a></td>
+        <td>10</td>
+        <td class="draft-better">+3</td>
+        <td>722</td><td>19.1</td><td>5.9</td><td>6.4</td><td>0.8</td><td>0.5</td><td>0.8</td><td>56.6</td><td>–</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a href="/nba_stats/player/201942/">DeMar DeRozan</a></span></td>
+        <td><a href="/nba_stats/draft/2009/">2009</a></td>
+        <td>3</td>
+        <td class="draft-better">+6</td>
+        <td>1290</td><td>34.2</td><td>20.9</td><td>4.3</td><td>4.1</td><td>1.0</td><td>0.3</td><td>47.0</td><td>30.0</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Southern California</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">17</span> <a>Roy Hibbert</a></span></td>
+        <td><a href="/nba_stats/draft/2008/">2008</a></td>
+        <td>15</td>
+        <td class="draft-better">+2</td>
+        <td>662</td><td>24.7</td><td>10.0</td><td>6.3</td><td>1.3</td><td>0.4</td><td>1.7</td><td>46.5</td><td>38.4</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Georgetown</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">1</span> <a>Andrea Bargnani</a></span></td>
+        <td><a href="/nba_stats/draft/2006/">2006</a></td>
+        <td>8</td>
+        <td class="draft-worse">-7</td>
+        <td>550</td><td>28.8</td><td>14.3</td><td>4.6</td><td>1.2</td><td>0.4</td><td>0.9</td><td>43.9</td><td>35.4</td>
+        
+        <td>BKN</td>
+        <td class="draft-from">Universo Treviso Basket (Italy)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">35</span> <a>P.J. Tucker</a></span></td>
+        <td><a href="/nba_stats/draft/2006/">2006</a></td>
+        <td>9</td>
+        <td class="draft-better">+26</td>
+        <td>886</td><td>28.2</td><td>6.6</td><td>5.4</td><td>1.4</td><td>1.1</td><td>0.3</td><td>42.5</td><td>36.6</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">Texas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">56</span> <span class="draft-never">Edin Bavcic</span></span></td>
+        <td><a href="/nba_stats/draft/2006/">2006</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">KK Bosna Royal (Bosnia and Herzegovina)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Charlie Villanueva</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>19</td>
+        <td class="draft-worse">-12</td>
+        <td>656</td><td>20.7</td><td>10.4</td><td>4.6</td><td>0.8</td><td>0.5</td><td>0.5</td><td>43.5</td><td>34.1</td>
+        
+        <td>DAL</td>
+        <td class="draft-from">Connecticut</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">16</span> <a>Joey Graham</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>32</td>
+        <td class="draft-worse">-16</td>
+        <td>377</td><td>16.2</td><td>6.0</td><td>2.8</td><td>0.6</td><td>0.4</td><td>0.1</td><td>48.2</td><td>30.2</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">Oklahoma State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">41</span> <a>Roko Ukic</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>43</td>
+        <td class="draft-worse">-2</td>
+        <td>85</td><td>11.7</td><td>4.0</td><td>0.9</td><td>1.9</td><td>0.4</td><td>0.0</td><td>38.7</td><td>18.8</td>
+        
+        <td>MIL</td>
+        <td class="draft-from">KK Split (Croatia)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">58</span> <a>Uros Slokar</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>51</td>
+        <td class="draft-better">+7</td>
+        <td>20</td><td>3.6</td><td>1.9</td><td>0.7</td><td>0.1</td><td>0.1</td><td>0.1</td><td>53.8</td><td>50.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Pallalcesto Amatori Udine (Italy)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">8</span> <a>Rafael Araujo</a></span></td>
+        <td><a href="/nba_stats/draft/2004/">2004</a></td>
+        <td>33</td>
+        <td class="draft-worse">-25</td>
+        <td>139</td><td>11.4</td><td>2.8</td><td>2.8</td><td>0.3</td><td>0.4</td><td>0.1</td><td>40.5</td><td>33.3</td>
+        
+        <td>UTA</td>
+        <td class="draft-from">Brigham Young</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">39</span> <span class="draft-never">Albert Miralles</span></span></td>
+        <td><a href="/nba_stats/draft/2004/">2004</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Roseto Sharks (Italy)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">4</span> <a>Chris Bosh</a></span></td>
+        <td><a href="/nba_stats/draft/2003/">2003</a></td>
+        <td>4</td>
+        <td>0</td>
+        <td>893</td><td>35.8</td><td>19.3</td><td>8.5</td><td>2.0</td><td>0.8</td><td>1.0</td><td>49.4</td><td>33.5</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">Georgia Tech</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">52</span> <span class="draft-never">Remon Van de Hare</span></span></td>
+        <td><a href="/nba_stats/draft/2003/">2003</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">FC Barcelona Basquet (Spain)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">20</span> <a>Kareem Rush</a></span></td>
+        <td><a href="/nba_stats/draft/2002/">2002</a></td>
+        <td>26</td>
+        <td class="draft-worse">-6</td>
+        <td>346</td><td>17.2</td><td>6.4</td><td>1.7</td><td>1.0</td><td>0.4</td><td>0.2</td><td>40.0</td><td>35.8</td>
+        
+        <td>LAC</td>
+        <td class="draft-from">Missouri</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">17</span> <a>Michael Bradley</a></span></td>
+        <td><a href="/nba_stats/draft/2001/">2001</a></td>
+        <td>33</td>
+        <td class="draft-worse">-16</td>
+        <td>173</td><td>11.6</td><td>2.8</td><td>3.4</td><td>0.5</td><td>0.1</td><td>0.3</td><td>47.7</td><td>13.0</td>
+        
+        <td>PHI</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">21</span> <a>Morris Peterson</a></span></td>
+        <td><a href="/nba_stats/draft/2000/">2000</a></td>
+        <td>8</td>
+        <td class="draft-better">+13</td>
+        <td>711</td><td>27.2</td><td>10.7</td><td>3.5</td><td>1.5</td><td>0.9</td><td>0.2</td><td>41.8</td><td>37.3</td>
+        
+        <td>OKC</td>
+        <td class="draft-from">Michigan State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">46</span> <span class="draft-never">DeeAndre Hulett</span></span></td>
+        <td><a href="/nba_stats/draft/2000/">2000</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Las Vegas Silver Bandits (IBL)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Jonathan Bender</a></span></td>
+        <td><a href="/nba_stats/draft/1999/">1999</a></td>
+        <td>29</td>
+        <td class="draft-worse">-24</td>
+        <td>262</td><td>14.7</td><td>5.5</td><td>2.2</td><td>0.6</td><td>0.1</td><td>0.6</td><td>41.7</td><td>34.0</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">Picayune Memorial</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">12</span> <a>Aleksandar Radojevic</a></span></td>
+        <td><a href="/nba_stats/draft/1999/">1999</a></td>
+        <td>44</td>
+        <td class="draft-worse">-32</td>
+        <td>15</td><td>10.2</td><td>1.7</td><td>2.4</td><td>0.5</td><td>0.1</td><td>0.2</td><td>30.8</td><td>–</td>
+        
+        <td>UTA</td>
+        <td class="draft-from">Barton Community College</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">4</span> <a>Antawn Jamison</a></span></td>
+        <td><a href="/nba_stats/draft/1998/">1998</a></td>
+        <td>4</td>
+        <td>0</td>
+        <td>1083</td><td>34.8</td><td>18.5</td><td>7.5</td><td>1.6</td><td>1.0</td><td>0.4</td><td>45.1</td><td>34.6</td>
+        
+        <td>LAC</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">47</span> <a>Tyson Wheeler</a></span></td>
+        <td><a href="/nba_stats/draft/1998/">1998</a></td>
+        <td>53</td>
+        <td class="draft-worse">-6</td>
+        <td>1</td><td>3.1</td><td>4.0</td><td>0.0</td><td>2.0</td><td>0.0</td><td>0.0</td><td>100.0</td><td>100.0</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Rhode Island</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Tracy McGrady</a></span></td>
+        <td><a href="/nba_stats/draft/1997/">1997</a></td>
+        <td>2</td>
+        <td class="draft-better">+7</td>
+        <td>938</td><td>32.7</td><td>19.6</td><td>5.6</td><td>4.4</td><td>1.2</td><td>0.9</td><td>43.5</td><td>33.8</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Mount Zion Christian Academy</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">2</span> <a>Marcus Camby</a></span></td>
+        <td><a href="/nba_stats/draft/1996/">1996</a></td>
+        <td>8</td>
+        <td class="draft-worse">-6</td>
+        <td>973</td><td>29.5</td><td>9.5</td><td>9.8</td><td>1.9</td><td>1.0</td><td>2.4</td><td>46.6</td><td>22.2</td>
+        
+        <td>HOU</td>
+        <td class="draft-from">Massachusetts</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Damon Stoudamire</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>6</td>
+        <td class="draft-better">+1</td>
+        <td>878</td><td>33.2</td><td>13.4</td><td>3.5</td><td>6.1</td><td>1.1</td><td>0.1</td><td>40.6</td><td>35.7</td>
+        
+        <td>SAS</td>
+        <td class="draft-from">Arizona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">35</span> <a>Jimmy King</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>36</td>
+        <td class="draft-worse">-1</td>
+        <td>64</td><td>13.9</td><td>4.5</td><td>1.8</td><td>1.4</td><td>0.3</td><td>0.2</td><td>42.9</td><td>14.7</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Michigan</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

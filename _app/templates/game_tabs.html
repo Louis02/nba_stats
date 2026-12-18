@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% from "logo.html" import team_logo %}
+{% from "tabs.html" import tabs %}
+{% from "game_card.html" import channels %}
+{% from "compare.html" import color_style %}
+{% set main_tab = "schedule" %}
+{% set away, home = game.teams %}
+{% set box = game.box_score %}
+{% block title %}{{ away.nickname }} at {{ home.nickname }}{% endblock %}
+{% block back %}<a class="back" href="{{ url_for('schedule', day=game.day) }}">‹ {{ game.day.strftime("%A, %B %-d") }}</a>{% endblock %}
+{% block source %}{{ super() }}{% if game.predictions %}. Predictions and odds from ESPN{% endif %}{% endblock %}
+
+{% block content %}
+{# The two teams across from each other, with the score or tip-off time between them. #}
+<div class="matchup">
+  {% for team in game.teams %}
+  {% if loop.index == 2 %}
+  <div class="matchup-middle">
+    {% if box or game.finished %}
+    <p class="matchup-score">
+      {% for side in game.teams %}
+      <span{% if side.won %} class="game-won"{% endif %}>{{ box.teams[loop.index0].totals.PTS if box else side.score }}</span>
+      {% endfor %}
+    </p>
+    <p{% if box and not box.finished %} class="game-live"{% endif %}>{{ box.status if box else game.result }}</p>
+    {% else %}
+    <p class="matchup-time">{{ game.starts.strftime("%-I:%M %p") if game.starts else "Time not set" }}</p>
+    <p>{{ "Playing now" if game.started else game.day.strftime("%a, %b %-d") }}</p>
+    {% endif %}
+    {% if game.label %}<p>{{ game.label }}</p>{% endif %}
+  </div>
+  {% endif %}
+  {% set tag = "a" if team.has_page else "div" %}
+  <{{ tag }} class="matchup-team"{% if team.has_page %} href="{{ url_for('team', team_id=team.id) }}"{% endif %}>
+    {{ team_logo(team.id) }}
+    <strong>{{ team.nickname }}</strong>
+  </{{ tag }}>
+  {% endfor %}
+  <div class="matchup-details">
+    {% if game.arena %}<p>{{ game.arena }}</p>{% endif %}
+    {% for team in game.teams if team.local %}<p class="game-local">{{ team.nickname }}: {{ team.local|join(" · ") }}</p>{% endfor %}
+    {{ channels(game) }}
+  </div>
+</div>
+
+{% set pages = [("game", "Box score" if box else "Preview"), ("game_stats", "Team stats")] %}
+{{ tabs(pages + ([("game_odds", "Odds")] if game.predictions or game.odds else []), request.endpoint, game_id=game.id) }}
+<div class="team-colors" style="{{ color_style(game.colors) }}">
+{% block tab %}{% endblock %}
+</div>
+
+{% if box and not box.finished %}
+{# Gets the latest score every minute while the game is on. Clicking a table stops it, so a sort isn't undone. #}
+<script>window.reloadTimer = setTimeout(() => location.reload(), 60000)</script>
+{% endif %}
+{% endblock %}

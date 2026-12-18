@@ -1,0 +1,24 @@
+{% extends "draft_tabs.html" %}
+{% from "draft_picks.html" import pick_cards, picks_table %}
+{% from "spans.html" import picker %}
+{% block title %}{{ draft.team }} draft picks{% endblock %}
+
+{% block tab %}
+{% set teams = [] %}
+{% for name, id in draft.teams %}{% set _ = teams.append((url_for("draft_team", team_id=id), name)) %}{% endfor %}
+{{ picker(teams, draft.team, "Team") }}
+{% if draft.best %}
+<section class="player-section">
+  <h2>Best careers</h2>
+  {{ pick_cards(draft.best, years=True) }}
+</section>
+{% endif %}
+{% if draft.picks %}
+<section class="player-section">
+  <h2>Every pick</h2>
+  <p class="section-note">Who this team picked, also if they were traded that same night. Redraft is the order that year's players would go in now,
+    and +12 means 12 places better than picked. The rest is per game, over their career.</p>
+  {{ picks_table(draft.picks, years=True) }}
+</section>
+{% endif %}
+{% endblock %}

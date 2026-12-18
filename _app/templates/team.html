@@ -1,0 +1,38 @@
+{% extends "team_tabs.html" %}
+{% from "logo.html" import team_logo %}
+{% from "players.html" import player_list %}
+
+{% macro describe(game) -%}
+<a href="{{ url_for('game', game_id=game.id) }}">{{ game.starts.strftime("%a, %b %-d, %-I:%M %p") }} vs. {{ game.opponent }}</a>
+{%- endmacro %}
+
+{% block tab %}
+<div class="team-summary">
+  {{ team_logo(team.id) }}
+  <div>
+    {% if team.next_game %}<p><strong>Next game:</strong> {{ describe(team.next_game) }}</p>{% endif %}
+    {% if not team.showing_next_game %}
+    {% if team.last_game %}<p><strong>{{ "Last game" if team.last_game.finished else "Playing now" }}:</strong> {{ describe(team.last_game) }}</p>{% endif %}
+    {% if team.next_game %}
+    <p class="team-summary-why">The next game's injury report isn't out yet
+      {%- if team.last_game %}, so this shows
+      {{ "the last game" if team.last_game.finished else "the game being played now" }}{% endif %}.</p>
+    {% endif %}
+    {% endif %}
+  </div>
+</div>
+
+{% if team.showing_next_game or team.last_game %}
+{% set game = "next game" if team.showing_next_game else "last game" if team.last_game.finished else "this game" %}
+<section class="player-section">
+  <h2>Available for {{ game }} ({{ team.available|length }})</h2>
+  <p class="section-note">Most points, shots made and steals per game first</p>
+  {{ player_list(team.available) }}
+</section>
+
+<section class="player-section">
+  <h2>Out for {{ game }} ({{ team.out|length }})</h2>
+  {% if team.out %}{{ player_list(team.out) }}{% else %}<p>Nobody is out.</p>{% endif %}
+</section>
+{% endif %}
+{% endblock %}

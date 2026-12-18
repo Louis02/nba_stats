@@ -1,0 +1,1110 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1971 draft · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=7644ab6b">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>1971 draft</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+  <a href="/nba_stats/draft/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 5 4 5M16 6h3.5c0 3-1.5 5-4 5M12 13v4M8 20h8M12 17v3"/></svg>
+    Draft</a>
+  
+</nav>
+
+  <main>
+
+
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/draft/" aria-current="page">Classes</a>
+  
+  <a href="/nba_stats/draft/lottery/">Lottery</a>
+  
+  <a href="/nba_stats/draft/teams/">By team</a>
+  
+  <a href="/nba_stats/draft/picks/">Pick value</a>
+  
+</nav>
+
+
+
+
+
+<form class="day-picker">
+  <select id="span" aria-label="Year of the draft" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/draft/2026/">2026</option>
+    
+    <option value="/nba_stats/draft/2025/">2025</option>
+    
+    <option value="/nba_stats/draft/2024/">2024</option>
+    
+    <option value="/nba_stats/draft/2023/">2023</option>
+    
+    <option value="/nba_stats/draft/2022/">2022</option>
+    
+    <option value="/nba_stats/draft/2021/">2021</option>
+    
+    <option value="/nba_stats/draft/2020/">2020</option>
+    
+    <option value="/nba_stats/draft/2019/">2019</option>
+    
+    <option value="/nba_stats/draft/2018/">2018</option>
+    
+    <option value="/nba_stats/draft/2017/">2017</option>
+    
+    <option value="/nba_stats/draft/2016/">2016</option>
+    
+    <option value="/nba_stats/draft/2015/">2015</option>
+    
+    <option value="/nba_stats/draft/2014/">2014</option>
+    
+    <option value="/nba_stats/draft/2013/">2013</option>
+    
+    <option value="/nba_stats/draft/2012/">2012</option>
+    
+    <option value="/nba_stats/draft/2011/">2011</option>
+    
+    <option value="/nba_stats/draft/2010/">2010</option>
+    
+    <option value="/nba_stats/draft/2009/">2009</option>
+    
+    <option value="/nba_stats/draft/2008/">2008</option>
+    
+    <option value="/nba_stats/draft/2007/">2007</option>
+    
+    <option value="/nba_stats/draft/2006/">2006</option>
+    
+    <option value="/nba_stats/draft/2005/">2005</option>
+    
+    <option value="/nba_stats/draft/2004/">2004</option>
+    
+    <option value="/nba_stats/draft/2003/">2003</option>
+    
+    <option value="/nba_stats/draft/2002/">2002</option>
+    
+    <option value="/nba_stats/draft/2001/">2001</option>
+    
+    <option value="/nba_stats/draft/2000/">2000</option>
+    
+    <option value="/nba_stats/draft/1999/">1999</option>
+    
+    <option value="/nba_stats/draft/1998/">1998</option>
+    
+    <option value="/nba_stats/draft/1997/">1997</option>
+    
+    <option value="/nba_stats/draft/1996/">1996</option>
+    
+    <option value="/nba_stats/draft/1995/">1995</option>
+    
+    <option value="/nba_stats/draft/1994/">1994</option>
+    
+    <option value="/nba_stats/draft/1993/">1993</option>
+    
+    <option value="/nba_stats/draft/1992/">1992</option>
+    
+    <option value="/nba_stats/draft/1991/">1991</option>
+    
+    <option value="/nba_stats/draft/1990/">1990</option>
+    
+    <option value="/nba_stats/draft/1989/">1989</option>
+    
+    <option value="/nba_stats/draft/1988/">1988</option>
+    
+    <option value="/nba_stats/draft/1987/">1987</option>
+    
+    <option value="/nba_stats/draft/1986/">1986</option>
+    
+    <option value="/nba_stats/draft/1985/">1985</option>
+    
+    <option value="/nba_stats/draft/1984/">1984</option>
+    
+    <option value="/nba_stats/draft/1983/">1983</option>
+    
+    <option value="/nba_stats/draft/1982/">1982</option>
+    
+    <option value="/nba_stats/draft/1981/">1981</option>
+    
+    <option value="/nba_stats/draft/1980/">1980</option>
+    
+    <option value="/nba_stats/draft/1979/">1979</option>
+    
+    <option value="/nba_stats/draft/1978/">1978</option>
+    
+    <option value="/nba_stats/draft/1977/">1977</option>
+    
+    <option value="/nba_stats/draft/1976/">1976</option>
+    
+    <option value="/nba_stats/draft/1975/">1975</option>
+    
+    <option value="/nba_stats/draft/1974/">1974</option>
+    
+    <option value="/nba_stats/draft/1973/">1973</option>
+    
+    <option value="/nba_stats/draft/1972/">1972</option>
+    
+    <option value="/nba_stats/draft/1971/" selected>1971</option>
+    
+    <option value="/nba_stats/draft/1970/">1970</option>
+    
+    <option value="/nba_stats/draft/1969/">1969</option>
+    
+    <option value="/nba_stats/draft/1968/">1968</option>
+    
+    <option value="/nba_stats/draft/1967/">1967</option>
+    
+    <option value="/nba_stats/draft/1966/">1966</option>
+    
+    <option value="/nba_stats/draft/1965/">1965</option>
+    
+    <option value="/nba_stats/draft/1964/">1964</option>
+    
+    <option value="/nba_stats/draft/1963/">1963</option>
+    
+    <option value="/nba_stats/draft/1962/">1962</option>
+    
+    <option value="/nba_stats/draft/1961/">1961</option>
+    
+    <option value="/nba_stats/draft/1960/">1960</option>
+    
+    <option value="/nba_stats/draft/1959/">1959</option>
+    
+    <option value="/nba_stats/draft/1958/">1958</option>
+    
+    <option value="/nba_stats/draft/1957/">1957</option>
+    
+    <option value="/nba_stats/draft/1956/">1956</option>
+    
+    <option value="/nba_stats/draft/1955/">1955</option>
+    
+    <option value="/nba_stats/draft/1954/">1954</option>
+    
+    <option value="/nba_stats/draft/1953/">1953</option>
+    
+    <option value="/nba_stats/draft/1952/">1952</option>
+    
+    <option value="/nba_stats/draft/1951/">1951</option>
+    
+  </select>
+</form>
+
+<div class="draft-highlights">
+  
+  <section class="player-section">
+    <h2>Best so far</h2>
+    
+
+
+
+<ul class="players">
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/600014.png" alt="">
+      <span class="player-name">
+        Artis Gilmore
+        
+        <span class="player-note">Pick 117, now No. 1</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/78200.png" alt="">
+      <span class="player-name">
+        Randy Smith
+        
+        <span class="player-note">Pick 104, now No. 2</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/76981.png" alt="">
+      <span class="player-name">
+        Spencer Haywood
+        
+        <span class="player-note">Pick 30, now No. 3</span>
+      </span>
+    </a>
+  </li>
+  
+</ul>
+
+
+  </section>
+  
+  <section class="player-section">
+    <h2>Biggest steals</h2>
+    
+
+
+
+<ul class="players">
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/600014.png" alt="">
+      <span class="player-name">
+        Artis Gilmore
+        
+        <span class="player-note">Pick 117, now No. 1</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/78200.png" alt="">
+      <span class="player-name">
+        Randy Smith
+        
+        <span class="player-note">Pick 104, now No. 2</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/77786.png" alt="">
+      <span class="player-name">
+        Tom Owens
+        
+        <span class="player-note">Pick 58, now No. 11</span>
+      </span>
+    </a>
+  </li>
+  
+</ul>
+
+
+  </section>
+  
+  <section class="player-section">
+    <h2>Picked too early</h2>
+    
+
+
+
+<ul class="players">
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/81307.png" alt="">
+      <span class="player-name">
+        Dana Lewis
+        
+        <span class="player-note">Pick 12, never played</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/76825.png" alt="">
+      <span class="player-name">
+        Clarence Glover
+        
+        <span class="player-note">Pick 10, now No. 45</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/76622.png" alt="">
+      <span class="player-name">
+        Ken Durrett
+        
+        <span class="player-note">Pick 4, now No. 36</span>
+      </span>
+    </a>
+  </li>
+  
+</ul>
+
+
+  </section>
+  
+</div>
+<section class="player-section">
+  <h2>Every pick</h2>
+  <p class="section-note">54 of 237 have played in the NBA. After round 2, only they are listed.
+    Redraft is the order they would go in now, by how good and how long their careers are so far. +12 means 12 places better than picked. The rest is per game, over their career.</p>
+  
+<div class="seasons draft">
+  <table>
+    <thead>
+      <tr><th>Pick</th><th title="Where they would go now, by their whole career">Redraft</th><th title="How many places better than picked">vs. pick</th><th>Games</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th><th>Drafted by</th><th>Last team</th><th class="draft-from">Before the NBA</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">1</span> <a>Austin Carr</a></span></td>
+        
+        <td>8</td>
+        <td class="draft-worse">-7</td>
+        <td>682</td><td>28.8</td><td>15.3</td><td>2.9</td><td>2.7</td><td>0.8</td><td>0.1</td><td>44.9</td><td>20.7</td>
+        <td>CLE</td>
+        <td>WAS</td>
+        <td class="draft-from">Notre Dame</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">2</span> <a>Sidney Wicks</a></span></td>
+        
+        <td>4</td>
+        <td class="draft-worse">-2</td>
+        <td>760</td><td>33.9</td><td>16.9</td><td>8.7</td><td>3.2</td><td>1.0</td><td>0.7</td><td>45.9</td><td>–</td>
+        <td>POR</td>
+        <td>SDC</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Elmore Smith</a></span></td>
+        
+        <td>7</td>
+        <td class="draft-worse">-4</td>
+        <td>562</td><td>31.8</td><td>13.4</td><td>10.6</td><td>1.4</td><td>0.8</td><td>2.9</td><td>48.2</td><td>–</td>
+        <td>BUF</td>
+        <td>CLE</td>
+        <td class="draft-from">Kentucky State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">4</span> <a>Ken Durrett</a></span></td>
+        
+        <td>36</td>
+        <td class="draft-worse">-32</td>
+        <td>120</td><td>10.1</td><td>4.0</td><td>1.9</td><td>0.4</td><td>0.2</td><td>0.2</td><td>43.4</td><td>–</td>
+        <td>CIN</td>
+        <td>PHL</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>George Trapp</a></span></td>
+        
+        <td>20</td>
+        <td class="draft-worse">-15</td>
+        <td>379</td><td>18.1</td><td>8.9</td><td>3.9</td><td>1.0</td><td>0.5</td><td>0.3</td><td>44.5</td><td>–</td>
+        <td>ATL</td>
+        <td>DET</td>
+        <td class="draft-from">Long Beach State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">6</span> <a>Fred Brown</a></span></td>
+        
+        <td>5</td>
+        <td class="draft-better">+1</td>
+        <td>963</td><td>25.4</td><td>14.6</td><td>2.7</td><td>3.3</td><td>1.3</td><td>0.2</td><td>47.8</td><td>37.3</td>
+        <td>SEA</td>
+        <td>SEA</td>
+        <td class="draft-from">Iowa</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Cliff Meely</a></span></td>
+        
+        <td>22</td>
+        <td class="draft-worse">-15</td>
+        <td>318</td><td>19.9</td><td>8.4</td><td>5.3</td><td>1.2</td><td>0.5</td><td>0.6</td><td>41.7</td><td>–</td>
+        <td>HOU</td>
+        <td>LAL</td>
+        <td class="draft-from">Colorado</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">8</span> <a>Darnell Hillman</a></span></td>
+        
+        <td>21</td>
+        <td class="draft-worse">-13</td>
+        <td>287</td><td>23.0</td><td>8.6</td><td>6.6</td><td>1.4</td><td>0.8</td><td>0.9</td><td>46.6</td><td>–</td>
+        <td>GOS</td>
+        <td>GOS</td>
+        <td class="draft-from">San Jose State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Stan Love</a></span></td>
+        
+        <td>25</td>
+        <td class="draft-worse">-16</td>
+        <td>227</td><td>15.2</td><td>6.8</td><td>4.0</td><td>0.7</td><td>0.5</td><td>0.4</td><td>44.0</td><td>–</td>
+        <td>BLT</td>
+        <td>LAL</td>
+        <td class="draft-from">Oregon</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">10</span> <a>Clarence Glover</a></span></td>
+        
+        <td>45</td>
+        <td class="draft-worse">-35</td>
+        <td>25</td><td>4.8</td><td>2.6</td><td>1.8</td><td>0.2</td><td>–</td><td>–</td><td>45.5</td><td>–</td>
+        <td>BOS</td>
+        <td>BOS</td>
+        <td class="draft-from">Western Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Curtis Rowe</a></span></td>
+        
+        <td>10</td>
+        <td class="draft-better">+1</td>
+        <td>590</td><td>31.0</td><td>11.6</td><td>7.2</td><td>1.6</td><td>0.5</td><td>0.4</td><td>48.2</td><td>–</td>
+        <td>DET</td>
+        <td>BOS</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">12</span> <span class="draft-never">Dana Lewis</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>PHL</td>
+        <td>–</td>
+        <td class="draft-from">Tulsa</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">13</span> <a>Jim Cleamons</a></span></td>
+        
+        <td>12</td>
+        <td class="draft-better">+1</td>
+        <td>652</td><td>26.1</td><td>8.3</td><td>3.0</td><td>3.9</td><td>1.0</td><td>0.2</td><td>46.1</td><td>22.6</td>
+        <td>LAL</td>
+        <td>WAS</td>
+        <td class="draft-from">Ohio State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>John Roche</a></span></td>
+        
+        <td>26</td>
+        <td class="draft-worse">-12</td>
+        <td>162</td><td>21.3</td><td>8.4</td><td>1.1</td><td>3.9</td><td>0.7</td><td>0.1</td><td>46.8</td><td>38.9</td>
+        <td>PHX</td>
+        <td>DEN</td>
+        <td class="draft-from">South Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">15</span> <a>Kenny McIntosh</a></span></td>
+        
+        <td>31</td>
+        <td class="draft-worse">-16</td>
+        <td>177</td><td>20.9</td><td>5.3</td><td>3.9</td><td>1.0</td><td>0.8</td><td>0.4</td><td>36.1</td><td>–</td>
+        <td>CHI</td>
+        <td>SEA</td>
+        <td class="draft-from">Eastern Michigan</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">16</span> <a>Dean Meminger</a></span></td>
+        
+        <td>18</td>
+        <td class="draft-worse">-2</td>
+        <td>416</td><td>20.6</td><td>6.1</td><td>2.6</td><td>2.5</td><td>1.0</td><td>0.1</td><td>47.5</td><td>–</td>
+        <td>NYK</td>
+        <td>ATL</td>
+        <td class="draft-from">Marquette</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">17</span> <span class="draft-never">Collis Jones</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>MIL</td>
+        <td>–</td>
+        <td class="draft-from">Notre Dame</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">18</span> <a>Steve Patterson</a></span></td>
+        
+        <td>23</td>
+        <td class="draft-worse">-5</td>
+        <td>350</td><td>16.0</td><td>4.4</td><td>4.7</td><td>1.2</td><td>0.4</td><td>0.4</td><td>40.3</td><td>–</td>
+        <td>CLE</td>
+        <td>CHI</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">19</span> <a>Fred Hilton</a></span></td>
+        
+        <td>32</td>
+        <td class="draft-worse">-13</td>
+        <td>120</td><td>17.3</td><td>9.4</td><td>2.2</td><td>1.6</td><td>–</td><td>–</td><td>38.8</td><td>–</td>
+        <td>BUF</td>
+        <td>BUF</td>
+        <td class="draft-from">Grambling</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">20</span> <span class="draft-never">Willard Sojourner</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>CHI</td>
+        <td>–</td>
+        <td class="draft-from">Weber State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">21</span> <a>John Mengelt</a></span></td>
+        
+        <td>15</td>
+        <td class="draft-better">+6</td>
+        <td>636</td><td>20.1</td><td>9.8</td><td>1.9</td><td>2.1</td><td>0.7</td><td>0.1</td><td>47.9</td><td>0.0</td>
+        <td>CIN</td>
+        <td>GOS</td>
+        <td class="draft-from">Auburn</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">22</span> <a>Ted, Hound Dog McClain</a></span></td>
+        
+        <td>29</td>
+        <td class="draft-worse">-7</td>
+        <td>178</td><td>19.6</td><td>5.9</td><td>2.3</td><td>3.0</td><td>1.0</td><td>0.1</td><td>44.7</td><td>–</td>
+        <td>ATL</td>
+        <td>PHX</td>
+        <td class="draft-from">Tennessee State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">23</span> <a>Jim McDaniels</a></span></td>
+        
+        <td>33</td>
+        <td class="draft-worse">-10</td>
+        <td>184</td><td>14.7</td><td>5.3</td><td>4.4</td><td>0.9</td><td>0.2</td><td>0.6</td><td>40.2</td><td>–</td>
+        <td>SEA</td>
+        <td>BUF</td>
+        <td class="draft-from">Western Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">24</span> <a>Mike Newlin</a></span></td>
+        
+        <td>6</td>
+        <td class="draft-better">+18</td>
+        <td>837</td><td>29.4</td><td>14.9</td><td>3.0</td><td>4.0</td><td>1.0</td><td>0.1</td><td>46.6</td><td>30.3</td>
+        <td>HOU</td>
+        <td>NYK</td>
+        <td class="draft-from">Utah</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">25</span> <a>Charlie Yelverton</a></span></td>
+        
+        <td>34</td>
+        <td class="draft-worse">-9</td>
+        <td>69</td><td>17.8</td><td>7.9</td><td>2.9</td><td>1.2</td><td>–</td><td>–</td><td>38.9</td><td>–</td>
+        <td>POR</td>
+        <td>POR</td>
+        <td class="draft-from">Fordham</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">26</span> <span class="draft-never">Amos Thomas</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>BUF</td>
+        <td>–</td>
+        <td class="draft-from">Southwestern Oklahoma</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">27</span> <span class="draft-never">Richard Fisher</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>POR</td>
+        <td>–</td>
+        <td class="draft-from">Colorado State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">28</span> <span class="draft-never">Jim Rose</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>BOS</td>
+        <td>–</td>
+        <td class="draft-from">Western Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">29</span> <a>Isaiah Wilson</a></span></td>
+        
+        <td>42</td>
+        <td class="draft-worse">-13</td>
+        <td>48</td><td>6.7</td><td>3.5</td><td>1.0</td><td>0.9</td><td>–</td><td>–</td><td>35.6</td><td>–</td>
+        <td>DET</td>
+        <td>DET</td>
+        <td class="draft-from">Baltimore</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Spencer Haywood</a></span></td>
+        
+        <td>3</td>
+        <td class="draft-better">+27</td>
+        <td>760</td><td>33.7</td><td>19.2</td><td>9.3</td><td>1.8</td><td>0.6</td><td>1.1</td><td>46.5</td><td>25.0</td>
+        <td>BUF</td>
+        <td>WAS</td>
+        <td class="draft-from">Detroit Mercy</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">31</span> <span class="draft-never">Joe Bergman</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>CIN</td>
+        <td>–</td>
+        <td class="draft-from">Creighton</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">32</span> <a>Howard Porter</a></span></td>
+        
+        <td>17</td>
+        <td class="draft-better">+15</td>
+        <td>457</td><td>18.7</td><td>9.2</td><td>4.1</td><td>0.5</td><td>0.4</td><td>0.6</td><td>46.9</td><td>–</td>
+        <td>CHI</td>
+        <td>NJN</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">33</span> <span class="draft-never">Marvin Stewart</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>PHL</td>
+        <td>–</td>
+        <td class="draft-from">Nebraska</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">34</span> <span class="draft-never">Gregg Northington</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>NYK</td>
+        <td>–</td>
+        <td class="draft-from">Alabama State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">35</span> <span class="draft-never">Willie Long</span></span></td>
+        
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        <td>CLE</td>
+        <td>–</td>
+        <td class="draft-from">New Mexico</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">37</span> <a>Larry Steele</a></span></td>
+        
+        <td>13</td>
+        <td class="draft-better">+24</td>
+        <td>610</td><td>24.2</td><td>8.2</td><td>2.9</td><td>2.8</td><td>1.8</td><td>0.2</td><td>48.3</td><td>0.0</td>
+        <td>POR</td>
+        <td>POR</td>
+        <td class="draft-from">Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">39</span> <a>Jeff Halliburton</a></span></td>
+        
+        <td>35</td>
+        <td class="draft-better">+4</td>
+        <td>92</td><td>11.7</td><td>6.1</td><td>1.6</td><td>1.2</td><td>–</td><td>–</td><td>44.0</td><td>–</td>
+        <td>ATL</td>
+        <td>PHL</td>
+        <td class="draft-from">Drake</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">40</span> <a>Clifford Ray</a></span></td>
+        
+        <td>9</td>
+        <td class="draft-better">+31</td>
+        <td>784</td><td>25.4</td><td>7.4</td><td>8.9</td><td>2.2</td><td>0.8</td><td>1.0</td><td>52.4</td><td>–</td>
+        <td>CHI</td>
+        <td>GOS</td>
+        <td class="draft-from">Oklahoma</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">41</span> <a>Jackie Ridgle</a></span></td>
+        
+        <td>49</td>
+        <td class="draft-worse">-8</td>
+        <td>32</td><td>3.3</td><td>1.8</td><td>0.5</td><td>0.2</td><td>–</td><td>–</td><td>43.2</td><td>–</td>
+        <td>CLE</td>
+        <td>CLE</td>
+        <td class="draft-from">California</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">42</span> <a>Bill Smith</a></span></td>
+        
+        <td>39</td>
+        <td class="draft-better">+3</td>
+        <td>30</td><td>16.4</td><td>6.9</td><td>4.7</td><td>0.7</td><td>–</td><td>–</td><td>43.1</td><td>–</td>
+        <td>POR</td>
+        <td>POR</td>
+        <td class="draft-from">Syracuse</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">43</span> <a>Rich Rinaldi</a></span></td>
+        
+        <td>38</td>
+        <td class="draft-better">+5</td>
+        <td>79</td><td>10.8</td><td>5.0</td><td>1.2</td><td>0.9</td><td>0.4</td><td>0.1</td><td>39.3</td><td>–</td>
+        <td>BLT</td>
+        <td>CAP</td>
+        <td class="draft-from">St. Peter&#39;s</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">44</span> <a>Dave Robisch</a></span></td>
+        
+        <td>16</td>
+        <td class="draft-better">+28</td>
+        <td>508</td><td>20.8</td><td>8.7</td><td>5.2</td><td>1.6</td><td>0.4</td><td>0.4</td><td>45.7</td><td>–</td>
+        <td>BOS</td>
+        <td>KCK</td>
+        <td class="draft-from">Kansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">45</span> <a>Marv Roberts</a></span></td>
+        
+        <td>47</td>
+        <td class="draft-worse">-2</td>
+        <td>28</td><td>7.5</td><td>2.1</td><td>0.9</td><td>0.7</td><td>0.1</td><td>0.1</td><td>35.5</td><td>–</td>
+        <td>DET</td>
+        <td>LAL</td>
+        <td class="draft-from">Utah State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">46</span> <a>Dave Wohl</a></span></td>
+        
+        <td>24</td>
+        <td class="draft-better">+22</td>
+        <td>410</td><td>19.9</td><td>6.2</td><td>1.4</td><td>3.4</td><td>0.9</td><td>0.0</td><td>43.0</td><td>–</td>
+        <td>PHL</td>
+        <td>NJN</td>
+        <td class="draft-from">Pennsylvania</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">47</span> <a>Mike Gale</a></span></td>
+        
+        <td>14</td>
+        <td class="draft-better">+33</td>
+        <td>453</td><td>24.7</td><td>7.4</td><td>2.5</td><td>4.4</td><td>1.9</td><td>0.4</td><td>47.4</td><td>14.9</td>
+        <td>CHI</td>
+        <td>GOS</td>
+        <td class="draft-from">Elizabeth City State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">48</span> <a>Dennis Layton</a></span></td>
+        
+        <td>30</td>
+        <td class="draft-better">+18</td>
+        <td>264</td><td>16.8</td><td>6.9</td><td>1.4</td><td>2.6</td><td>0.4</td><td>0.1</td><td>44.8</td><td>–</td>
+        <td>PHX</td>
+        <td>SAN</td>
+        <td class="draft-from">Southern California</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">49</span> <a>Dick Gibbs</a></span></td>
+        
+        <td>27</td>
+        <td class="draft-better">+22</td>
+        <td>333</td><td>12.9</td><td>5.2</td><td>1.9</td><td>0.8</td><td>0.3</td><td>0.2</td><td>40.2</td><td>–</td>
+        <td>CHI</td>
+        <td>BUF</td>
+        <td class="draft-from">Texas-El Paso</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">50</span> <a>Ken Mayfield</a></span></td>
+        
+        <td>53</td>
+        <td class="draft-worse">-3</td>
+        <td>13</td><td>4.9</td><td>2.8</td><td>0.6</td><td>0.3</td><td>0.0</td><td>0.0</td><td>37.0</td><td>–</td>
+        <td>NYK</td>
+        <td>NYK</td>
+        <td class="draft-from">Tuskegee</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">55</span> <a>Sid Catlett</a></span></td>
+        
+        <td>54</td>
+        <td class="draft-better">+1</td>
+        <td>9</td><td>4.4</td><td>0.7</td><td>0.4</td><td>0.1</td><td>–</td><td>–</td><td>22.2</td><td>–</td>
+        <td>CIN</td>
+        <td>CIN</td>
+        <td class="draft-from">Notre Dame</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">58</span> <a>Tom Owens</a></span></td>
+        
+        <td>11</td>
+        <td class="draft-better">+47</td>
+        <td>488</td><td>23.5</td><td>11.5</td><td>6.2</td><td>2.0</td><td>0.5</td><td>0.5</td><td>50.8</td><td>0.0</td>
+        <td>HOU</td>
+        <td>DET</td>
+        <td class="draft-from">South Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">61</span> <a>Randy Denton</a></span></td>
+        
+        <td>37</td>
+        <td class="draft-better">+24</td>
+        <td>45</td><td>15.6</td><td>5.3</td><td>4.8</td><td>0.7</td><td>0.3</td><td>0.4</td><td>40.2</td><td>–</td>
+        <td>BOS</td>
+        <td>ATL</td>
+        <td class="draft-from">Duke</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">64</span> <a>Roger Brown</a></span></td>
+        
+        <td>40</td>
+        <td class="draft-better">+24</td>
+        <td>77</td><td>10.6</td><td>1.8</td><td>3.0</td><td>0.3</td><td>0.2</td><td>0.6</td><td>38.9</td><td>–</td>
+        <td>LAL</td>
+        <td>CHI</td>
+        <td class="draft-from">Kansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">76</span> <a>Odis Allison</a></span></td>
+        
+        <td>51</td>
+        <td class="draft-better">+25</td>
+        <td>36</td><td>4.6</td><td>1.9</td><td>1.3</td><td>0.3</td><td>–</td><td>–</td><td>21.8</td><td>–</td>
+        <td>GOS</td>
+        <td>GOS</td>
+        <td class="draft-from">Nevada-Las Vegas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">85</span> <a>Barry Nelson</a></span></td>
+        
+        <td>52</td>
+        <td class="draft-better">+33</td>
+        <td>28</td><td>3.6</td><td>1.3</td><td>0.7</td><td>0.3</td><td>–</td><td>–</td><td>41.7</td><td>–</td>
+        <td>MIL</td>
+        <td>MIL</td>
+        <td class="draft-from">Duquesne</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">89</span> <a>Gil McGregor</a></span></td>
+        
+        <td>41</td>
+        <td class="draft-better">+48</td>
+        <td>42</td><td>12.7</td><td>4.1</td><td>3.5</td><td>0.4</td><td>–</td><td>–</td><td>36.3</td><td>–</td>
+        <td>CIN</td>
+        <td>CIN</td>
+        <td class="draft-from">Wake Forest</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">93</span> <a>Charlie Johnson</a></span></td>
+        
+        <td>19</td>
+        <td class="draft-better">+74</td>
+        <td>521</td><td>19.1</td><td>8.2</td><td>2.5</td><td>1.9</td><td>1.2</td><td>0.1</td><td>42.9</td><td>–</td>
+        <td>GOS</td>
+        <td>WAS</td>
+        <td class="draft-from">California</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">97</span> <a>Jake Jones</a></span></td>
+        
+        <td>44</td>
+        <td class="draft-better">+53</td>
+        <td>17</td><td>11.9</td><td>4.5</td><td>1.5</td><td>0.7</td><td>–</td><td>–</td><td>38.9</td><td>–</td>
+        <td>PHL</td>
+        <td>CIN</td>
+        <td class="draft-from">Assumption</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">104</span> <a>Randy Smith</a></span></td>
+        
+        <td>2</td>
+        <td class="draft-better">+102</td>
+        <td>976</td><td>32.2</td><td>16.7</td><td>3.7</td><td>4.6</td><td>1.7</td><td>0.1</td><td>47.0</td><td>15.4</td>
+        <td>BUF</td>
+        <td>ATL</td>
+        <td class="draft-from">Buffalo State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">117</span> <a>Artis Gilmore</a></span></td>
+        
+        <td>1</td>
+        <td class="draft-better">+116</td>
+        <td>909</td><td>32.6</td><td>17.1</td><td>10.1</td><td>1.9</td><td>0.5</td><td>1.9</td><td>59.9</td><td>0.0</td>
+        <td>CHI</td>
+        <td>BOS</td>
+        <td class="draft-from">Jacksonville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">120</span> <a>Charlie Davis</a></span></td>
+        
+        <td>28</td>
+        <td class="draft-better">+92</td>
+        <td>144</td><td>18.4</td><td>8.9</td><td>1.5</td><td>2.2</td><td>0.3</td><td>0.0</td><td>40.8</td><td>–</td>
+        <td>CLE</td>
+        <td>POR</td>
+        <td class="draft-from">Wake Forest</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">125</span> <a>Chuck Lowery</a></span></td>
+        
+        <td>46</td>
+        <td class="draft-better">+79</td>
+        <td>20</td><td>6.7</td><td>2.3</td><td>1.0</td><td>0.7</td><td>–</td><td>–</td><td>44.7</td><td>–</td>
+        <td>SEA</td>
+        <td>MIL</td>
+        <td class="draft-from">Puget Sound</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">131</span> <a>Barry Yates</a></span></td>
+        
+        <td>48</td>
+        <td class="draft-better">+83</td>
+        <td>24</td><td>6.0</td><td>2.9</td><td>1.7</td><td>0.3</td><td>–</td><td>–</td><td>37.3</td><td>–</td>
+        <td>PHL</td>
+        <td>PHL</td>
+        <td class="draft-from">Maryland</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">139</span> <a>Eugene Kennedy</a></span></td>
+        
+        <td>43</td>
+        <td class="draft-better">+96</td>
+        <td>32</td><td>8.7</td><td>2.0</td><td>1.6</td><td>0.2</td><td>0.2</td><td>0.2</td><td>53.4</td><td>–</td>
+        <td>POR</td>
+        <td>HOU</td>
+        <td class="draft-from">Texas Christian</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">150</span> <a>Jackie Dinkins</a></span></td>
+        
+        <td>50</td>
+        <td class="draft-better">+100</td>
+        <td>18</td><td>4.9</td><td>2.5</td><td>1.1</td><td>0.4</td><td>–</td><td>–</td><td>41.5</td><td>–</td>
+        <td>CHI</td>
+        <td>CHI</td>
+        <td class="draft-from">Voorhees</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

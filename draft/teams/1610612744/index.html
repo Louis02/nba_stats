@@ -1,0 +1,2664 @@
+
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Golden State Warriors draft picks · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=7644ab6b">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+  <header class="page-header">
+    <h1>Golden State Warriors draft picks</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+  <a href="/nba_stats/draft/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4.5c0 3 1.5 5 4 5M16 6h3.5c0 3-1.5 5-4 5M12 13v4M8 20h8M12 17v3"/></svg>
+    Draft</a>
+  
+</nav>
+
+  <main>
+
+
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/draft/">Classes</a>
+  
+  <a href="/nba_stats/draft/lottery/">Lottery</a>
+  
+  <a href="/nba_stats/draft/teams/" aria-current="page">By team</a>
+  
+  <a href="/nba_stats/draft/picks/">Pick value</a>
+  
+</nav>
+
+
+
+
+
+<form class="day-picker">
+  <select id="span" aria-label="Team" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/draft/teams/1610612737/">Atlanta Hawks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612738/">Boston Celtics</option>
+    
+    <option value="/nba_stats/draft/teams/1610612751/">Brooklyn Nets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612766/">Charlotte Hornets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612741/">Chicago Bulls</option>
+    
+    <option value="/nba_stats/draft/teams/1610612739/">Cleveland Cavaliers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612742/">Dallas Mavericks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612743/">Denver Nuggets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612765/">Detroit Pistons</option>
+    
+    <option value="/nba_stats/draft/teams/1610612744/" selected>Golden State Warriors</option>
+    
+    <option value="/nba_stats/draft/teams/1610612745/">Houston Rockets</option>
+    
+    <option value="/nba_stats/draft/teams/1610612754/">Indiana Pacers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612746/">LA Clippers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612747/">Los Angeles Lakers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612763/">Memphis Grizzlies</option>
+    
+    <option value="/nba_stats/draft/teams/1610612748/">Miami Heat</option>
+    
+    <option value="/nba_stats/draft/teams/1610612749/">Milwaukee Bucks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612750/">Minnesota Timberwolves</option>
+    
+    <option value="/nba_stats/draft/teams/1610612740/">New Orleans Pelicans</option>
+    
+    <option value="/nba_stats/draft/teams/1610612752/">New York Knicks</option>
+    
+    <option value="/nba_stats/draft/teams/1610612760/">Oklahoma City Thunder</option>
+    
+    <option value="/nba_stats/draft/teams/1610612753/">Orlando Magic</option>
+    
+    <option value="/nba_stats/draft/teams/1610612755/">Philadelphia 76ers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612756/">Phoenix Suns</option>
+    
+    <option value="/nba_stats/draft/teams/1610612757/">Portland Trail Blazers</option>
+    
+    <option value="/nba_stats/draft/teams/1610612758/">Sacramento Kings</option>
+    
+    <option value="/nba_stats/draft/teams/1610612759/">San Antonio Spurs</option>
+    
+    <option value="/nba_stats/draft/teams/1610612761/">Toronto Raptors</option>
+    
+    <option value="/nba_stats/draft/teams/1610612762/">Utah Jazz</option>
+    
+    <option value="/nba_stats/draft/teams/1610612764/">Washington Wizards</option>
+    
+  </select>
+</form>
+
+
+<section class="player-section">
+  <h2>Best careers</h2>
+  
+
+
+
+<ul class="players">
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/76375.png" alt="">
+      <span class="player-name">
+        Wilt Chamberlain
+        
+        <span class="player-note">1959, pick –</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player" href="/nba_stats/player/201939/">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/201939.png" alt="">
+      <span class="player-name">
+        Stephen Curry
+        
+        <span class="player-note">2009, pick 7</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/305.png" alt="">
+      <span class="player-name">
+        Robert Parish
+        
+        <span class="player-note">1976, pick 8</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/600013.png" alt="">
+      <span class="player-name">
+        Rick Barry
+        
+        <span class="player-note">1965, pick 2</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/1713.png" alt="">
+      <span class="player-name">
+        Vince Carter
+        
+        <span class="player-note">1998, pick 5</span>
+      </span>
+    </a>
+  </li>
+  
+  <li>
+    <a class="player">
+      <img src="https://cdn.nba.com/headshots/nba/latest/260x190/904.png" alt="">
+      <span class="player-name">
+        Chris Mullin
+        
+        <span class="player-note">1985, pick 7</span>
+      </span>
+    </a>
+  </li>
+  
+</ul>
+
+
+</section>
+
+
+<section class="player-section">
+  <h2>Every pick</h2>
+  <p class="section-note">Who this team picked, also if they were traded that same night. Redraft is the order that year's players would go in now,
+    and +12 means 12 places better than picked. The rest is per game, over their career.</p>
+  
+<div class="seasons draft">
+  <table>
+    <thead>
+      <tr><th>Pick</th><th>Year</th><th title="Where they would go now, by their whole career">Redraft</th><th title="How many places better than picked">vs. pick</th><th>Games</th><th>MIN</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>FG%</th><th>3P%</th><th>Last team</th><th class="draft-from">Before the NBA</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a href="/nba_stats/player/1642865/">Yaxel Lendeborg</a></span></td>
+        <td><a href="/nba_stats/draft/2026/">2026</a></td>
+        <td>2</td>
+        <td class="draft-better">+9</td>
+        <td>34</td><td>32.3</td><td>18.4</td><td>7.2</td><td>4.3</td><td>1.0</td><td>0.8</td><td>45.7</td><td>33.0</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Michigan</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">54</span> <span class="draft-never">Lajae Jones</span></span></td>
+        <td><a href="/nba_stats/draft/2026/">2026</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Florida State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">41</span> <a>Koby Brea</a></span></td>
+        <td><a href="/nba_stats/draft/2025/">2025</a></td>
+        <td>50</td>
+        <td class="draft-worse">-9</td>
+        <td>12</td><td>7.0</td><td>3.8</td><td>0.7</td><td>0.8</td><td>0.1</td><td>0.0</td><td>41.7</td><td>43.3</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">52</span> <a href="/nba_stats/player/1642366/">Quinten Post</a></span></td>
+        <td><a href="/nba_stats/draft/2024/">2024</a></td>
+        <td>27</td>
+        <td class="draft-better">+25</td>
+        <td>126</td><td>16.0</td><td>7.2</td><td>3.6</td><td>1.2</td><td>0.4</td><td>0.4</td><td>44.1</td><td>35.5</td>
+        
+        <td>MEM</td>
+        <td class="draft-from">Boston College</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">19</span> <a href="/nba_stats/player/1641764/">Brandin Podziemski</a></span></td>
+        <td><a href="/nba_stats/draft/2023/">2023</a></td>
+        <td>5</td>
+        <td class="draft-better">+14</td>
+        <td>252</td><td>28.1</td><td>12.4</td><td>5.2</td><td>3.6</td><td>1.0</td><td>0.2</td><td>45.6</td><td>38.2</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Santa Clara</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">28</span> <a>Patrick Baldwin Jr.</a></span></td>
+        <td><a href="/nba_stats/draft/2022/">2022</a></td>
+        <td>43</td>
+        <td class="draft-worse">-15</td>
+        <td>102</td><td>9.1</td><td>3.7</td><td>2.1</td><td>0.5</td><td>0.3</td><td>0.3</td><td>40.5</td><td>37.7</td>
+        
+        <td>SAC</td>
+        <td class="draft-from">Wisconsin-Milwaukee</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">51</span> <a>Tyrese Martin</a></span></td>
+        <td><a href="/nba_stats/draft/2022/">2022</a></td>
+        <td>34</td>
+        <td class="draft-better">+17</td>
+        <td>122</td><td>17.7</td><td>6.8</td><td>2.9</td><td>1.6</td><td>0.5</td><td>0.1</td><td>40.1</td><td>33.7</td>
+        
+        <td>PHI</td>
+        <td class="draft-from">Connecticut</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">55</span> <a href="/nba_stats/player/1630611/">Gui Santos</a></span></td>
+        <td><a href="/nba_stats/draft/2022/">2022</a></td>
+        <td>26</td>
+        <td class="draft-better">+29</td>
+        <td>178</td><td>17.0</td><td>6.8</td><td>3.4</td><td>1.8</td><td>0.6</td><td>0.3</td><td>48.3</td><td>34.8</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Associacao Atletica Ponte Preta (Brazil)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a href="/nba_stats/player/1630228/">Jonathan Kuminga</a></span></td>
+        <td><a href="/nba_stats/draft/2021/">2021</a></td>
+        <td>11</td>
+        <td class="draft-worse">-4</td>
+        <td>325</td><td>23.0</td><td>12.6</td><td>4.3</td><td>1.9</td><td>0.7</td><td>0.4</td><td>49.6</td><td>34.0</td>
+        
+        <td>MIN</td>
+        <td class="draft-from">Ignite (G League)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a href="/nba_stats/player/1630541/">Moses Moody</a></span></td>
+        <td><a href="/nba_stats/draft/2021/">2021</a></td>
+        <td>25</td>
+        <td class="draft-worse">-11</td>
+        <td>315</td><td>18.3</td><td>8.0</td><td>2.4</td><td>1.0</td><td>0.6</td><td>0.3</td><td>44.7</td><td>37.8</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">Arkansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">2</span> <a href="/nba_stats/player/1630164/">James Wiseman</a></span></td>
+        <td><a href="/nba_stats/draft/2020/">2020</a></td>
+        <td>29</td>
+        <td class="draft-worse">-27</td>
+        <td>175</td><td>17.8</td><td>8.3</td><td>5.3</td><td>0.7</td><td>0.2</td><td>0.7</td><td>56.4</td><td>26.2</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">Memphis</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">48</span> <a>Nico Mannion</a></span></td>
+        <td><a href="/nba_stats/draft/2020/">2020</a></td>
+        <td>45</td>
+        <td class="draft-better">+3</td>
+        <td>30</td><td>12.1</td><td>4.1</td><td>1.5</td><td>2.3</td><td>0.5</td><td>0.0</td><td>34.2</td><td>36.7</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Arizona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">51</span> <span class="draft-never">Justinian Jessup</span></span></td>
+        <td><a href="/nba_stats/draft/2020/">2020</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Boise State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">28</span> <a href="/nba_stats/player/1629673/">Jordan Poole</a></span></td>
+        <td><a href="/nba_stats/draft/2019/">2019</a></td>
+        <td>8</td>
+        <td class="draft-better">+20</td>
+        <td>481</td><td>26.7</td><td>16.2</td><td>2.6</td><td>3.6</td><td>0.8</td><td>0.3</td><td>41.7</td><td>34.5</td>
+        
+        <td>BKN</td>
+        <td class="draft-from">Michigan</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">41</span> <a>Eric Paschall</a></span></td>
+        <td><a href="/nba_stats/draft/2019/">2019</a></td>
+        <td>29</td>
+        <td class="draft-better">+12</td>
+        <td>158</td><td>19.5</td><td>9.9</td><td>3.2</td><td>1.3</td><td>0.3</td><td>0.2</td><td>49.5</td><td>32.6</td>
+        
+        <td>UTA</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">58</span> <a>Miye Oni</a></span></td>
+        <td><a href="/nba_stats/draft/2019/">2019</a></td>
+        <td>50</td>
+        <td class="draft-better">+8</td>
+        <td>80</td><td>8.4</td><td>1.8</td><td>1.4</td><td>0.4</td><td>0.2</td><td>0.1</td><td>35.0</td><td>33.0</td>
+        
+        <td>UTA</td>
+        <td class="draft-from">Yale</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">28</span> <a>Jacob Evans</a></span></td>
+        <td><a href="/nba_stats/draft/2018/">2018</a></td>
+        <td>48</td>
+        <td class="draft-worse">-20</td>
+        <td>59</td><td>10.5</td><td>2.8</td><td>1.1</td><td>0.9</td><td>0.3</td><td>0.2</td><td>33.7</td><td>31.4</td>
+        
+        <td>MIN</td>
+        <td class="draft-from">Cincinnati</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Damian Jones</a></span></td>
+        <td><a href="/nba_stats/draft/2016/">2016</a></td>
+        <td>20</td>
+        <td class="draft-better">+10</td>
+        <td>279</td><td>13.5</td><td>4.9</td><td>3.1</td><td>0.7</td><td>0.4</td><td>0.6</td><td>65.6</td><td>34.5</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">Vanderbilt</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">38</span> <a>Patrick McCaw</a></span></td>
+        <td><a href="/nba_stats/draft/2016/">2016</a></td>
+        <td>32</td>
+        <td class="draft-better">+6</td>
+        <td>199</td><td>16.9</td><td>3.8</td><td>1.6</td><td>1.3</td><td>0.7</td><td>0.2</td><td>42.0</td><td>30.4</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Nevada-Las Vegas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a href="/nba_stats/player/1626172/">Kevon Looney</a></span></td>
+        <td><a href="/nba_stats/draft/2015/">2015</a></td>
+        <td>18</td>
+        <td class="draft-better">+12</td>
+        <td>629</td><td>17.0</td><td>4.8</td><td>5.6</td><td>1.6</td><td>0.5</td><td>0.5</td><td>57.0</td><td>17.9</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a href="/nba_stats/player/203084/">Harrison Barnes</a></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>6</td>
+        <td class="draft-better">+1</td>
+        <td>1100</td><td>30.4</td><td>13.4</td><td>4.5</td><td>1.7</td><td>0.7</td><td>0.2</td><td>45.9</td><td>38.4</td>
+        
+        <td>SAS</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Festus Ezeli</a></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>33</td>
+        <td class="draft-worse">-3</td>
+        <td>170</td><td>14.1</td><td>4.2</td><td>4.3</td><td>0.4</td><td>0.3</td><td>1.0</td><td>51.3</td><td>–</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Vanderbilt</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">35</span> <a href="/nba_stats/player/203110/">Draymond Green</a></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>7</td>
+        <td class="draft-better">+28</td>
+        <td>973</td><td>28.5</td><td>8.6</td><td>6.8</td><td>5.6</td><td>1.3</td><td>1.0</td><td>44.6</td><td>32.0</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">Michigan State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">52</span> <a>Ognjen Kuzmic</a></span></td>
+        <td><a href="/nba_stats/draft/2012/">2012</a></td>
+        <td>50</td>
+        <td class="draft-better">+2</td>
+        <td>37</td><td>4.4</td><td>1.0</td><td>1.0</td><td>0.2</td><td>0.1</td><td>0.2</td><td>52.7</td><td>–</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">CB Axarquia (Spain)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a href="/nba_stats/player/202691/">Klay Thompson</a></span></td>
+        <td><a href="/nba_stats/draft/2011/">2011</a></td>
+        <td>8</td>
+        <td class="draft-better">+3</td>
+        <td>967</td><td>31.1</td><td>18.4</td><td>3.4</td><td>2.2</td><td>0.8</td><td>0.5</td><td>44.7</td><td>40.9</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">Washington State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">44</span> <a>Charles Jenkins</a></span></td>
+        <td><a href="/nba_stats/draft/2011/">2011</a></td>
+        <td>40</td>
+        <td class="draft-better">+4</td>
+        <td>110</td><td>12.1</td><td>3.7</td><td>0.9</td><td>1.9</td><td>0.4</td><td>0.0</td><td>43.4</td><td>15.0</td>
+        
+        <td>PHI</td>
+        <td class="draft-from">Hofstra</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">6</span> <a>Ekpe Udoh</a></span></td>
+        <td><a href="/nba_stats/draft/2010/">2010</a></td>
+        <td>23</td>
+        <td class="draft-worse">-17</td>
+        <td>384</td><td>14.8</td><td>3.5</td><td>2.9</td><td>0.7</td><td>0.5</td><td>1.1</td><td>45.3</td><td>–</td>
+        
+        <td>UTA</td>
+        <td class="draft-from">Baylor</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a href="/nba_stats/player/201939/">Stephen Curry</a></span></td>
+        <td><a href="/nba_stats/draft/2009/">2009</a></td>
+        <td>2</td>
+        <td class="draft-better">+5</td>
+        <td>1088</td><td>33.9</td><td>24.9</td><td>4.6</td><td>6.3</td><td>1.5</td><td>0.3</td><td>47.1</td><td>42.2</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Davidson</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Anthony Randolph</a></span></td>
+        <td><a href="/nba_stats/draft/2008/">2008</a></td>
+        <td>31</td>
+        <td class="draft-worse">-17</td>
+        <td>252</td><td>15.2</td><td>7.1</td><td>4.3</td><td>0.7</td><td>0.6</td><td>0.9</td><td>45.3</td><td>23.7</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Louisiana State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">49</span> <span class="draft-never">Richard Hendrix</span></span></td>
+        <td><a href="/nba_stats/draft/2008/">2008</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Alabama</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">18</span> <a>Marco Belinelli</a></span></td>
+        <td><a href="/nba_stats/draft/2007/">2007</a></td>
+        <td>15</td>
+        <td class="draft-better">+3</td>
+        <td>860</td><td>22.7</td><td>9.7</td><td>2.0</td><td>1.7</td><td>0.6</td><td>0.1</td><td>42.4</td><td>37.6</td>
+        
+        <td>PHI</td>
+        <td class="draft-from">Fortitudo Pallacanestro Bologna (Italy)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">36</span> <a>Jermareo Davidson</a></span></td>
+        <td><a href="/nba_stats/draft/2007/">2007</a></td>
+        <td>40</td>
+        <td class="draft-worse">-4</td>
+        <td>52</td><td>8.3</td><td>3.1</td><td>1.8</td><td>0.2</td><td>0.2</td><td>0.3</td><td>42.5</td><td>–</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Alabama</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">46</span> <a>Stephane Lasme</a></span></td>
+        <td><a href="/nba_stats/draft/2007/">2007</a></td>
+        <td>37</td>
+        <td class="draft-better">+9</td>
+        <td>16</td><td>19.0</td><td>5.2</td><td>3.3</td><td>0.2</td><td>0.8</td><td>1.4</td><td>45.1</td><td>–</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">Massachusetts</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Patrick O&#39;Bryant</a></span></td>
+        <td><a href="/nba_stats/draft/2006/">2006</a></td>
+        <td>40</td>
+        <td class="draft-worse">-31</td>
+        <td>90</td><td>5.8</td><td>2.1</td><td>1.4</td><td>0.3</td><td>0.2</td><td>0.5</td><td>49.5</td><td>0.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Bradley</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">38</span> <a>Kosta Perovic</a></span></td>
+        <td><a href="/nba_stats/draft/2006/">2006</a></td>
+        <td>51</td>
+        <td class="draft-worse">-13</td>
+        <td>7</td><td>5.4</td><td>1.4</td><td>1.9</td><td>0.1</td><td>0.0</td><td>0.3</td><td>30.0</td><td>–</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">KK Partizan (Serbia)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Ike Diogu</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>34</td>
+        <td class="draft-worse">-25</td>
+        <td>225</td><td>12.4</td><td>6.0</td><td>3.0</td><td>0.3</td><td>0.1</td><td>0.3</td><td>50.9</td><td>50.0</td>
+        
+        <td>SAS</td>
+        <td class="draft-from">Arizona State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">40</span> <a>Monta Ellis</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>3</td>
+        <td class="draft-better">+37</td>
+        <td>833</td><td>34.8</td><td>17.8</td><td>3.5</td><td>4.6</td><td>1.7</td><td>0.3</td><td>45.1</td><td>31.4</td>
+        
+        <td>IND</td>
+        <td class="draft-from">Lanier</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">42</span> <a>Chris Taft</a></span></td>
+        <td><a href="/nba_stats/draft/2005/">2005</a></td>
+        <td>47</td>
+        <td class="draft-worse">-5</td>
+        <td>17</td><td>8.5</td><td>2.8</td><td>2.1</td><td>0.1</td><td>0.1</td><td>0.4</td><td>60.5</td><td>–</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Pittsburgh</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Andris Biedrins</a></span></td>
+        <td><a href="/nba_stats/draft/2004/">2004</a></td>
+        <td>17</td>
+        <td class="draft-worse">-6</td>
+        <td>516</td><td>21.6</td><td>6.3</td><td>7.0</td><td>0.9</td><td>0.6</td><td>1.1</td><td>59.4</td><td>–</td>
+        
+        <td>UTA</td>
+        <td class="draft-from">BK Skonto (Latvia)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Mickael Pietrus</a></span></td>
+        <td><a href="/nba_stats/draft/2003/">2003</a></td>
+        <td>22</td>
+        <td class="draft-worse">-11</td>
+        <td>557</td><td>21.4</td><td>8.3</td><td>3.1</td><td>0.8</td><td>0.7</td><td>0.4</td><td>42.5</td><td>35.6</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Elan Bearnais Pau-Orthez (France)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">40</span> <a>Derrick Zimmerman</a></span></td>
+        <td><a href="/nba_stats/draft/2003/">2003</a></td>
+        <td>43</td>
+        <td class="draft-worse">-3</td>
+        <td>2</td><td>15.9</td><td>2.0</td><td>2.0</td><td>3.5</td><td>0.0</td><td>0.0</td><td>66.7</td><td>–</td>
+        
+        <td>NJN</td>
+        <td class="draft-from">Mississippi State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Mike Dunleavy</a></span></td>
+        <td><a href="/nba_stats/draft/2002/">2002</a></td>
+        <td>7</td>
+        <td class="draft-worse">-4</td>
+        <td>986</td><td>27.7</td><td>11.2</td><td>4.3</td><td>2.2</td><td>0.7</td><td>0.3</td><td>44.1</td><td>37.7</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Duke</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">29</span> <span class="draft-never">Steve Logan</span></span></td>
+        <td><a href="/nba_stats/draft/2002/">2002</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Cincinnati</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Jason Richardson</a></span></td>
+        <td><a href="/nba_stats/draft/2001/">2001</a></td>
+        <td>5</td>
+        <td>0</td>
+        <td>857</td><td>34.1</td><td>17.1</td><td>4.9</td><td>2.7</td><td>1.2</td><td>0.4</td><td>43.8</td><td>37.0</td>
+        
+        <td>PHI</td>
+        <td class="draft-from">Michigan State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Troy Murphy</a></span></td>
+        <td><a href="/nba_stats/draft/2001/">2001</a></td>
+        <td>11</td>
+        <td class="draft-better">+3</td>
+        <td>729</td><td>27.3</td><td>10.8</td><td>7.8</td><td>1.5</td><td>0.7</td><td>0.4</td><td>44.5</td><td>38.9</td>
+        
+        <td>DAL</td>
+        <td class="draft-from">Notre Dame</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Gilbert Arenas</a></span></td>
+        <td><a href="/nba_stats/draft/2001/">2001</a></td>
+        <td>6</td>
+        <td class="draft-better">+24</td>
+        <td>552</td><td>35.1</td><td>20.7</td><td>3.9</td><td>5.3</td><td>1.6</td><td>0.2</td><td>42.1</td><td>35.1</td>
+        
+        <td>MEM</td>
+        <td class="draft-from">Arizona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">55</span> <a>Chris Porter</a></span></td>
+        <td><a href="/nba_stats/draft/2000/">2000</a></td>
+        <td>32</td>
+        <td class="draft-better">+23</td>
+        <td>51</td><td>22.5</td><td>8.6</td><td>3.7</td><td>1.2</td><td>0.9</td><td>0.1</td><td>38.9</td><td>0.0</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Auburn</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">21</span> <a>Jeff Foster</a></span></td>
+        <td><a href="/nba_stats/draft/1999/">1999</a></td>
+        <td>16</td>
+        <td class="draft-better">+5</td>
+        <td>764</td><td>20.6</td><td>4.9</td><td>6.9</td><td>0.9</td><td>0.7</td><td>0.4</td><td>49.7</td><td>13.9</td>
+        
+        <td>IND</td>
+        <td class="draft-from">Texas State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">56</span> <a>Tim Young</a></span></td>
+        <td><a href="/nba_stats/draft/1999/">1999</a></td>
+        <td>40</td>
+        <td class="draft-better">+16</td>
+        <td>25</td><td>5.5</td><td>2.2</td><td>1.4</td><td>0.2</td><td>0.1</td><td>0.0</td><td>33.3</td><td>–</td>
+        
+        <td>GSW</td>
+        <td class="draft-from">Stanford</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Vince Carter</a></span></td>
+        <td><a href="/nba_stats/draft/1998/">1998</a></td>
+        <td>3</td>
+        <td class="draft-better">+2</td>
+        <td>1541</td><td>30.1</td><td>16.7</td><td>4.3</td><td>3.1</td><td>1.0</td><td>0.6</td><td>43.5</td><td>37.1</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">8</span> <a>Adonal Foyle</a></span></td>
+        <td><a href="/nba_stats/draft/1997/">1997</a></td>
+        <td>21</td>
+        <td class="draft-worse">-13</td>
+        <td>733</td><td>17.8</td><td>4.1</td><td>4.7</td><td>0.5</td><td>0.3</td><td>1.6</td><td>47.6</td><td>–</td>
+        
+        <td>ORL</td>
+        <td class="draft-from">Colgate</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">37</span> <a>Marc Jackson</a></span></td>
+        <td><a href="/nba_stats/draft/1997/">1997</a></td>
+        <td>22</td>
+        <td class="draft-better">+15</td>
+        <td>387</td><td>19.5</td><td>8.4</td><td>4.3</td><td>0.8</td><td>0.4</td><td>0.3</td><td>44.6</td><td>21.7</td>
+        
+        <td>NOK</td>
+        <td class="draft-from">Temple</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Todd Fuller</a></span></td>
+        <td><a href="/nba_stats/draft/1996/">1996</a></td>
+        <td>31</td>
+        <td class="draft-worse">-20</td>
+        <td>225</td><td>11.1</td><td>3.7</td><td>3.0</td><td>0.2</td><td>0.1</td><td>0.3</td><td>42.0</td><td>0.0</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">North Carolina State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">40</span> <span class="draft-never">Marcus Mann</span></span></td>
+        <td><a href="/nba_stats/draft/1996/">1996</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Mississippi Valley State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">1</span> <a>Joe Smith</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>7</td>
+        <td class="draft-worse">-6</td>
+        <td>1030</td><td>26.2</td><td>10.9</td><td>6.4</td><td>1.0</td><td>0.6</td><td>0.8</td><td>45.5</td><td>22.2</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">Maryland</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">34</span> <a>Andrew DeClercq</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>21</td>
+        <td class="draft-better">+13</td>
+        <td>587</td><td>16.7</td><td>4.8</td><td>4.2</td><td>0.6</td><td>0.7</td><td>0.5</td><td>50.7</td><td>–</td>
+        
+        <td>ORL</td>
+        <td class="draft-from">Florida</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">40</span> <a>Dwayne Whitfield</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>45</td>
+        <td class="draft-worse">-5</td>
+        <td>8</td><td>15.3</td><td>5.0</td><td>3.1</td><td>0.3</td><td>0.4</td><td>0.3</td><td>43.3</td><td>–</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Jackson State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">50</span> <a>Martin Lewis</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>41</td>
+        <td class="draft-better">+9</td>
+        <td>25</td><td>9.6</td><td>3.6</td><td>1.4</td><td>0.3</td><td>0.4</td><td>0.2</td><td>47.3</td><td>30.0</td>
+        
+        <td>TOR</td>
+        <td class="draft-from">Seward County Community College</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">55</span> <a>Michael McDonald</a></span></td>
+        <td><a href="/nba_stats/draft/1995/">1995</a></td>
+        <td>50</td>
+        <td class="draft-better">+5</td>
+        <td>1</td><td>4.3</td><td>0.0</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>–</td><td>–</td>
+        
+        <td>CHH</td>
+        <td class="draft-from">New Orleans</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">16</span> <a>Clifford Rozier</a></span></td>
+        <td><a href="/nba_stats/draft/1994/">1994</a></td>
+        <td>28</td>
+        <td class="draft-worse">-12</td>
+        <td>173</td><td>17.2</td><td>4.8</td><td>5.2</td><td>0.6</td><td>0.4</td><td>0.6</td><td>49.7</td><td>28.6</td>
+        
+        <td>MIN</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">39</span> <a>Anthony Miller</a></span></td>
+        <td><a href="/nba_stats/draft/1994/">1994</a></td>
+        <td>33</td>
+        <td class="draft-better">+6</td>
+        <td>181</td><td>9.1</td><td>2.8</td><td>2.7</td><td>0.4</td><td>0.3</td><td>0.2</td><td>51.0</td><td>25.2</td>
+        
+        <td>PHI</td>
+        <td class="draft-from">Michigan State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">45</span> <a>Dwayne Morton</a></span></td>
+        <td><a href="/nba_stats/draft/1994/">1994</a></td>
+        <td>41</td>
+        <td class="draft-better">+4</td>
+        <td>41</td><td>9.6</td><td>4.1</td><td>1.4</td><td>0.4</td><td>0.3</td><td>0.4</td><td>38.8</td><td>36.0</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Anfernee Hardaway</a></span></td>
+        <td><a href="/nba_stats/draft/1993/">1993</a></td>
+        <td>3</td>
+        <td>0</td>
+        <td>704</td><td>33.7</td><td>15.2</td><td>4.5</td><td>5.0</td><td>1.6</td><td>0.4</td><td>45.8</td><td>31.6</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">Memphis</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">34</span> <a>Darnell Mee</a></span></td>
+        <td><a href="/nba_stats/draft/1993/">1993</a></td>
+        <td>35</td>
+        <td class="draft-worse">-1</td>
+        <td>40</td><td>7.3</td><td>1.9</td><td>0.9</td><td>0.4</td><td>0.4</td><td>0.3</td><td>31.2</td><td>22.3</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Western Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">24</span> <a>Latrell Sprewell</a></span></td>
+        <td><a href="/nba_stats/draft/1992/">1992</a></td>
+        <td>3</td>
+        <td class="draft-better">+21</td>
+        <td>913</td><td>38.6</td><td>18.3</td><td>4.1</td><td>4.0</td><td>1.4</td><td>0.5</td><td>42.5</td><td>33.8</td>
+        
+        <td>MIN</td>
+        <td class="draft-from">Alabama</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">43</span> <a>Sasha Danilovic</a></span></td>
+        <td><a href="/nba_stats/draft/1992/">1992</a></td>
+        <td>29</td>
+        <td class="draft-better">+14</td>
+        <td>75</td><td>31.0</td><td>12.7</td><td>2.4</td><td>2.0</td><td>0.9</td><td>0.2</td><td>43.9</td><td>37.9</td>
+        
+        <td>DAL</td>
+        <td class="draft-from">KK Partizan (Serbia)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">50</span> <a>Matt Fish</a></span></td>
+        <td><a href="/nba_stats/draft/1992/">1992</a></td>
+        <td>38</td>
+        <td class="draft-better">+12</td>
+        <td>50</td><td>10.2</td><td>3.5</td><td>2.2</td><td>0.5</td><td>0.4</td><td>0.3</td><td>50.0</td><td>–</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">North Carolina-Wilmington</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">16</span> <a>Chris Gatling</a></span></td>
+        <td><a href="/nba_stats/draft/1991/">1991</a></td>
+        <td>9</td>
+        <td class="draft-better">+7</td>
+        <td>700</td><td>19.7</td><td>10.3</td><td>5.3</td><td>0.7</td><td>0.7</td><td>0.6</td><td>51.3</td><td>25.0</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">Old Dominion</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">17</span> <a>Victor Alexander</a></span></td>
+        <td><a href="/nba_stats/draft/1991/">1991</a></td>
+        <td>18</td>
+        <td class="draft-worse">-1</td>
+        <td>285</td><td>20.2</td><td>8.9</td><td>4.9</td><td>0.9</td><td>0.5</td><td>0.6</td><td>51.8</td><td>29.1</td>
+        
+        <td>DET</td>
+        <td class="draft-from">Iowa State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">25</span> <span class="draft-never">Shaun Vandiver</span></span></td>
+        <td><a href="/nba_stats/draft/1991/">1991</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Colorado</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">43</span> <a>Lamont Strothers</a></span></td>
+        <td><a href="/nba_stats/draft/1991/">1991</a></td>
+        <td>42</td>
+        <td class="draft-better">+1</td>
+        <td>13</td><td>11.9</td><td>4.6</td><td>1.2</td><td>1.1</td><td>0.7</td><td>0.1</td><td>32.9</td><td>13.3</td>
+        
+        <td>DAL</td>
+        <td class="draft-from">Christopher Newport</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Tyrone Hill</a></span></td>
+        <td><a href="/nba_stats/draft/1990/">1990</a></td>
+        <td>8</td>
+        <td class="draft-better">+3</td>
+        <td>801</td><td>28.0</td><td>9.4</td><td>8.6</td><td>0.8</td><td>0.8</td><td>0.5</td><td>50.2</td><td>0.0</td>
+        
+        <td>MIA</td>
+        <td class="draft-from">Xavier</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">28</span> <a>Les Jepsen</a></span></td>
+        <td><a href="/nba_stats/draft/1990/">1990</a></td>
+        <td>49</td>
+        <td class="draft-worse">-21</td>
+        <td>52</td><td>3.7</td><td>1.0</td><td>1.3</td><td>0.0</td><td>0.0</td><td>0.2</td><td>33.4</td><td>–</td>
+        
+        <td>SAC</td>
+        <td class="draft-from">Iowa</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">34</span> <a>Kevin Pritchard</a></span></td>
+        <td><a href="/nba_stats/draft/1990/">1990</a></td>
+        <td>42</td>
+        <td class="draft-worse">-8</td>
+        <td>94</td><td>12.0</td><td>3.6</td><td>0.9</td><td>1.6</td><td>0.4</td><td>0.1</td><td>39.9</td><td>18.4</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">Kansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Tim Hardaway</a></span></td>
+        <td><a href="/nba_stats/draft/1989/">1989</a></td>
+        <td>1</td>
+        <td class="draft-better">+13</td>
+        <td>867</td><td>35.3</td><td>17.7</td><td>3.3</td><td>8.2</td><td>1.7</td><td>0.2</td><td>43.1</td><td>35.5</td>
+        
+        <td>IND</td>
+        <td class="draft-from">Texas-El Paso</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Mitch Richmond</a></span></td>
+        <td><a href="/nba_stats/draft/1988/">1988</a></td>
+        <td>1</td>
+        <td class="draft-better">+4</td>
+        <td>976</td><td>35.2</td><td>21.0</td><td>3.9</td><td>3.5</td><td>1.2</td><td>0.3</td><td>45.5</td><td>38.8</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">Kansas State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">41</span> <a>Keith Smart</a></span></td>
+        <td><a href="/nba_stats/draft/1988/">1988</a></td>
+        <td>56</td>
+        <td class="draft-worse">-15</td>
+        <td>2</td><td>6.0</td><td>1.0</td><td>0.5</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td>
+        
+        <td>SAN</td>
+        <td class="draft-from">Indiana</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Tellis Frank</a></span></td>
+        <td><a href="/nba_stats/draft/1987/">1987</a></td>
+        <td>24</td>
+        <td class="draft-worse">-10</td>
+        <td>264</td><td>17.8</td><td>6.4</td><td>3.9</td><td>1.1</td><td>0.6</td><td>0.4</td><td>43.9</td><td>–</td>
+        
+        <td>MIN</td>
+        <td class="draft-from">Western Kentucky</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">58</span> <a>Darryl Johnson</a></span></td>
+        <td><a href="/nba_stats/draft/1987/">1987</a></td>
+        <td>52</td>
+        <td class="draft-better">+6</td>
+        <td>11</td><td>2.5</td><td>1.1</td><td>0.2</td><td>0.1</td><td>0.0</td><td>0.0</td><td>41.7</td><td>0.0</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">Michigan State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">127</span> <a>Sarunas Marciulionis</a></span></td>
+        <td><a href="/nba_stats/draft/1987/">1987</a></td>
+        <td>17</td>
+        <td class="draft-better">+110</td>
+        <td>363</td><td>22.4</td><td>12.8</td><td>2.3</td><td>2.2</td><td>1.3</td><td>0.1</td><td>50.5</td><td>37.1</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">BC Statyba (Lithuania)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Chris Washburn</a></span></td>
+        <td><a href="/nba_stats/draft/1986/">1986</a></td>
+        <td>52</td>
+        <td class="draft-worse">-49</td>
+        <td>72</td><td>8.9</td><td>3.1</td><td>2.4</td><td>0.3</td><td>0.1</td><td>0.2</td><td>41.1</td><td>–</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">North Carolina State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">51</span> <a>Mike Williams</a></span></td>
+        <td><a href="/nba_stats/draft/1986/">1986</a></td>
+        <td>63</td>
+        <td class="draft-worse">-12</td>
+        <td>21</td><td>4.9</td><td>0.7</td><td>1.1</td><td>0.1</td><td>0.1</td><td>0.3</td><td>33.3</td><td>–</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Bradley</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">97</span> <a>Clinton Smith</a></span></td>
+        <td><a href="/nba_stats/draft/1986/">1986</a></td>
+        <td>51</td>
+        <td class="draft-better">+46</td>
+        <td>46</td><td>8.4</td><td>2.9</td><td>1.3</td><td>1.1</td><td>0.3</td><td>0.0</td><td>42.9</td><td>–</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">Cleveland State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Chris Mullin</a></span></td>
+        <td><a href="/nba_stats/draft/1985/">1985</a></td>
+        <td>3</td>
+        <td class="draft-better">+4</td>
+        <td>986</td><td>32.6</td><td>18.2</td><td>4.1</td><td>3.5</td><td>1.5</td><td>0.6</td><td>50.9</td><td>38.5</td>
+        
+        <td>IND</td>
+        <td class="draft-from">St. John&#39;s (NY)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">42</span> <span class="draft-never">Bobby Lee Hurt</span></span></td>
+        <td><a href="/nba_stats/draft/1985/">1985</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Alabama</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">49</span> <a>Brad Wright</a></span></td>
+        <td><a href="/nba_stats/draft/1985/">1985</a></td>
+        <td>56</td>
+        <td class="draft-worse">-7</td>
+        <td>16</td><td>9.1</td><td>3.4</td><td>3.4</td><td>0.1</td><td>0.2</td><td>0.4</td><td>41.2</td><td>0.0</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Steve Burtt</a></span></td>
+        <td><a href="/nba_stats/draft/1984/">1984</a></td>
+        <td>35</td>
+        <td class="draft-worse">-5</td>
+        <td>101</td><td>11.1</td><td>5.8</td><td>0.9</td><td>1.2</td><td>0.5</td><td>0.1</td><td>42.6</td><td>15.9</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">Iona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">31</span> <a>Jay Murphy</a></span></td>
+        <td><a href="/nba_stats/draft/1984/">1984</a></td>
+        <td>46</td>
+        <td class="draft-worse">-15</td>
+        <td>67</td><td>6.5</td><td>2.4</td><td>1.7</td><td>0.2</td><td>0.1</td><td>0.1</td><td>33.1</td><td>0.0</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">Boston College</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">35</span> <a>Othell Wilson</a></span></td>
+        <td><a href="/nba_stats/draft/1984/">1984</a></td>
+        <td>31</td>
+        <td class="draft-better">+4</td>
+        <td>127</td><td>16.1</td><td>4.2</td><td>1.7</td><td>3.3</td><td>0.9</td><td>0.2</td><td>45.3</td><td>17.7</td>
+        
+        <td>SAC</td>
+        <td class="draft-from">Virginia</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">45</span> <a>Gary Plummer</a></span></td>
+        <td><a href="/nba_stats/draft/1984/">1984</a></td>
+        <td>37</td>
+        <td class="draft-better">+8</td>
+        <td>126</td><td>11.4</td><td>4.2</td><td>2.4</td><td>0.5</td><td>0.2</td><td>0.2</td><td>43.1</td><td>13.1</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">Boston University</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">6</span> <a>Russell Cross</a></span></td>
+        <td><a href="/nba_stats/draft/1983/">1983</a></td>
+        <td>45</td>
+        <td class="draft-worse">-39</td>
+        <td>45</td><td>7.9</td><td>3.7</td><td>1.8</td><td>0.5</td><td>0.3</td><td>0.2</td><td>57.1</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Purdue</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">43</span> <a>Pace Mannion</a></span></td>
+        <td><a href="/nba_stats/draft/1983/">1983</a></td>
+        <td>36</td>
+        <td class="draft-better">+7</td>
+        <td>216</td><td>9.8</td><td>3.1</td><td>1.2</td><td>1.1</td><td>0.5</td><td>0.1</td><td>41.3</td><td>20.6</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Utah</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">53</span> <a>Michael Holton</a></span></td>
+        <td><a href="/nba_stats/draft/1983/">1983</a></td>
+        <td>27</td>
+        <td class="draft-better">+26</td>
+        <td>325</td><td>18.0</td><td>6.2</td><td>1.4</td><td>3.0</td><td>0.7</td><td>0.1</td><td>44.1</td><td>25.7</td>
+        
+        <td>CHH</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">77</span> <a>Peter Thibeaux</a></span></td>
+        <td><a href="/nba_stats/draft/1983/">1983</a></td>
+        <td>39</td>
+        <td class="draft-better">+38</td>
+        <td>93</td><td>10.6</td><td>5.0</td><td>1.6</td><td>0.5</td><td>0.3</td><td>0.3</td><td>45.3</td><td>40.0</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">St. Mary&#39;s (CA)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Lester Conner</a></span></td>
+        <td><a href="/nba_stats/draft/1982/">1982</a></td>
+        <td>16</td>
+        <td class="draft-worse">-2</td>
+        <td>687</td><td>21.8</td><td>6.3</td><td>2.7</td><td>3.9</td><td>1.6</td><td>0.1</td><td>45.3</td><td>19.6</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">Oregon State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">35</span> <a>Derek Smith</a></span></td>
+        <td><a href="/nba_stats/draft/1982/">1982</a></td>
+        <td>17</td>
+        <td class="draft-better">+18</td>
+        <td>408</td><td>24.1</td><td>12.8</td><td>3.2</td><td>2.1</td><td>0.7</td><td>0.5</td><td>49.9</td><td>29.7</td>
+        
+        <td>BOS</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">38</span> <a>Wayne Sappleton</a></span></td>
+        <td><a href="/nba_stats/draft/1982/">1982</a></td>
+        <td>56</td>
+        <td class="draft-worse">-18</td>
+        <td>33</td><td>9.0</td><td>2.9</td><td>2.3</td><td>0.2</td><td>0.2</td><td>0.1</td><td>47.1</td><td>–</td>
+        
+        <td>NJN</td>
+        <td class="draft-from">Loyola-Chicago</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">60</span> <a>Chris Engler</a></span></td>
+        <td><a href="/nba_stats/draft/1982/">1982</a></td>
+        <td>47</td>
+        <td class="draft-better">+13</td>
+        <td>195</td><td>7.2</td><td>1.7</td><td>2.0</td><td>0.2</td><td>0.2</td><td>0.2</td><td>41.1</td><td>–</td>
+        
+        <td>NJN</td>
+        <td class="draft-from">Wyoming</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">33</span> <a>Samuel Williams</a></span></td>
+        <td><a href="/nba_stats/draft/1981/">1981</a></td>
+        <td>26</td>
+        <td class="draft-better">+7</td>
+        <td>257</td><td>17.6</td><td>6.4</td><td>4.4</td><td>0.6</td><td>0.8</td><td>1.2</td><td>50.0</td><td>–</td>
+        
+        <td>PHL</td>
+        <td class="draft-from">Arizona State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">76</span> <a>Lewis Lloyd</a></span></td>
+        <td><a href="/nba_stats/draft/1981/">1981</a></td>
+        <td>19</td>
+        <td class="draft-better">+57</td>
+        <td>388</td><td>24.2</td><td>13.2</td><td>3.1</td><td>2.9</td><td>0.9</td><td>0.3</td><td>52.4</td><td>22.1</td>
+        
+        <td>HOU</td>
+        <td class="draft-from">Drake</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">102</span> <a>Hank McDowell</a></span></td>
+        <td><a href="/nba_stats/draft/1981/">1981</a></td>
+        <td>39</td>
+        <td class="draft-better">+63</td>
+        <td>206</td><td>9.0</td><td>2.9</td><td>2.2</td><td>0.5</td><td>0.1</td><td>0.1</td><td>45.0</td><td>0.0</td>
+        
+        <td>MIL</td>
+        <td class="draft-from">Memphis</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">1</span> <a>Joe Barry Carroll</a></span></td>
+        <td><a href="/nba_stats/draft/1980/">1980</a></td>
+        <td>3</td>
+        <td class="draft-worse">-2</td>
+        <td>705</td><td>32.4</td><td>17.7</td><td>7.7</td><td>1.8</td><td>1.0</td><td>1.6</td><td>47.4</td><td>–</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">Purdue</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">13</span> <a>Rickey Brown</a></span></td>
+        <td><a href="/nba_stats/draft/1980/">1980</a></td>
+        <td>28</td>
+        <td class="draft-worse">-15</td>
+        <td>340</td><td>13.2</td><td>4.4</td><td>3.5</td><td>0.3</td><td>0.3</td><td>0.3</td><td>46.4</td><td>–</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Mississippi State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">24</span> <a>Larry Smith</a></span></td>
+        <td><a href="/nba_stats/draft/1980/">1980</a></td>
+        <td>8</td>
+        <td class="draft-better">+16</td>
+        <td>883</td><td>25.9</td><td>6.7</td><td>9.2</td><td>1.1</td><td>0.8</td><td>0.5</td><td>53.1</td><td>0.0</td>
+        
+        <td>SAN</td>
+        <td class="draft-from">Alcorn State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">25</span> <a>Jeff Ruland</a></span></td>
+        <td><a href="/nba_stats/draft/1980/">1980</a></td>
+        <td>7</td>
+        <td class="draft-better">+18</td>
+        <td>332</td><td>33.4</td><td>17.3</td><td>10.2</td><td>3.0</td><td>0.7</td><td>0.8</td><td>56.4</td><td>7.6</td>
+        
+        <td>DET</td>
+        <td class="draft-from">Iona</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">141</span> <a>Lorenzo Romar</a></span></td>
+        <td><a href="/nba_stats/draft/1980/">1980</a></td>
+        <td>26</td>
+        <td class="draft-better">+115</td>
+        <td>291</td><td>17.8</td><td>6.0</td><td>1.3</td><td>3.5</td><td>0.8</td><td>0.1</td><td>46.4</td><td>20.9</td>
+        
+        <td>DET</td>
+        <td class="draft-from">Washington</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">182</span> <a>Billy Reid</a></span></td>
+        <td><a href="/nba_stats/draft/1980/">1980</a></td>
+        <td>43</td>
+        <td class="draft-better">+139</td>
+        <td>59</td><td>10.1</td><td>3.2</td><td>1.0</td><td>1.2</td><td>0.6</td><td>0.1</td><td>45.4</td><td>0.0</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">San Francisco</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">28</span> <span class="draft-never">Danny Salisbury</span></span></td>
+        <td><a href="/nba_stats/draft/1979/">1979</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Texas-Pan American</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">54</span> <a>Lynbert Johnson</a></span></td>
+        <td><a href="/nba_stats/draft/1979/">1979</a></td>
+        <td>47</td>
+        <td class="draft-better">+7</td>
+        <td>9</td><td>5.9</td><td>3.0</td><td>1.6</td><td>0.2</td><td>0.1</td><td>0.0</td><td>40.0</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Wichita State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">82</span> <a>Jerry Sichting</a></span></td>
+        <td><a href="/nba_stats/draft/1979/">1979</a></td>
+        <td>19</td>
+        <td class="draft-better">+63</td>
+        <td>598</td><td>21.3</td><td>6.9</td><td>1.4</td><td>3.3</td><td>0.7</td><td>0.0</td><td>50.7</td><td>27.2</td>
+        
+        <td>MIL</td>
+        <td class="draft-from">Purdue</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Purvis Short</a></span></td>
+        <td><a href="/nba_stats/draft/1978/">1978</a></td>
+        <td>6</td>
+        <td class="draft-worse">-1</td>
+        <td>842</td><td>29.2</td><td>17.3</td><td>4.3</td><td>2.5</td><td>1.0</td><td>0.2</td><td>47.5</td><td>28.2</td>
+        
+        <td>NJN</td>
+        <td class="draft-from">Jackson State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">22</span> <a>Raymond Townsend</a></span></td>
+        <td><a href="/nba_stats/draft/1978/">1978</a></td>
+        <td>37</td>
+        <td class="draft-worse">-15</td>
+        <td>154</td><td>13.2</td><td>4.8</td><td>1.0</td><td>1.4</td><td>0.6</td><td>0.1</td><td>41.1</td><td>17.2</td>
+        
+        <td>IND</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">40</span> <a>Wayne Cooper</a></span></td>
+        <td><a href="/nba_stats/draft/1978/">1978</a></td>
+        <td>12</td>
+        <td class="draft-better">+28</td>
+        <td>984</td><td>20.6</td><td>7.9</td><td>6.2</td><td>0.9</td><td>0.3</td><td>1.6</td><td>45.7</td><td>17.4</td>
+        
+        <td>DEN</td>
+        <td class="draft-from">New Orleans</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">101</span> <a>Thomas Wilson</a></span></td>
+        <td><a href="/nba_stats/draft/1978/">1978</a></td>
+        <td>66</td>
+        <td class="draft-better">+35</td>
+        <td>16</td><td>8.9</td><td>1.1</td><td>1.0</td><td>0.8</td><td>0.1</td><td>0.0</td><td>28.0</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Western Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">16</span> <a>Rickey Green</a></span></td>
+        <td><a href="/nba_stats/draft/1977/">1977</a></td>
+        <td>12</td>
+        <td class="draft-better">+4</td>
+        <td>946</td><td>24.6</td><td>9.4</td><td>1.9</td><td>5.5</td><td>1.4</td><td>0.1</td><td>46.9</td><td>20.6</td>
+        
+        <td>BOS</td>
+        <td class="draft-from">Michigan</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">18</span> <a>Wesley Cox</a></span></td>
+        <td><a href="/nba_stats/draft/1977/">1977</a></td>
+        <td>45</td>
+        <td class="draft-worse">-27</td>
+        <td>74</td><td>11.0</td><td>4.6</td><td>2.8</td><td>0.3</td><td>0.5</td><td>0.2</td><td>41.2</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">38</span> <span class="draft-never">Ricky Love</span></span></td>
+        <td><a href="/nba_stats/draft/1977/">1977</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Alabama-Huntsville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">60</span> <a>Marlon Redmond</a></span></td>
+        <td><a href="/nba_stats/draft/1977/">1977</a></td>
+        <td>39</td>
+        <td class="draft-better">+21</td>
+        <td>77</td><td>13.7</td><td>6.5</td><td>2.1</td><td>1.0</td><td>0.4</td><td>0.3</td><td>42.3</td><td>0.0</td>
+        
+        <td>KCK</td>
+        <td class="draft-from">San Francisco</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">104</span> <a>Ray Epps</a></span></td>
+        <td><a href="/nba_stats/draft/1977/">1977</a></td>
+        <td>59</td>
+        <td class="draft-better">+45</td>
+        <td>13</td><td>5.5</td><td>2.0</td><td>0.4</td><td>0.2</td><td>0.1</td><td>0.0</td><td>43.5</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Norfolk State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">165</span> <a>Eric Marsh</a></span></td>
+        <td><a href="/nba_stats/draft/1977/">1977</a></td>
+        <td>42</td>
+        <td class="draft-better">+123</td>
+        <td>60</td><td>14.2</td><td>4.5</td><td>1.3</td><td>1.5</td><td>0.5</td><td>0.3</td><td>42.6</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Manhattan</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">8</span> <a>Robert Parish</a></span></td>
+        <td><a href="/nba_stats/draft/1976/">1976</a></td>
+        <td>3</td>
+        <td class="draft-better">+5</td>
+        <td>1611</td><td>28.4</td><td>14.5</td><td>9.1</td><td>1.4</td><td>0.8</td><td>1.5</td><td>53.7</td><td>–</td>
+        
+        <td>CHI</td>
+        <td class="draft-from">Centenary (LA)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">17</span> <a>Sonny Parker</a></span></td>
+        <td><a href="/nba_stats/draft/1976/">1976</a></td>
+        <td>9</td>
+        <td class="draft-better">+8</td>
+        <td>452</td><td>24.1</td><td>9.9</td><td>4.1</td><td>2.1</td><td>1.3</td><td>0.3</td><td>50.1</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Texas A&amp;M</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">34</span> <a>Marshall Rogers</a></span></td>
+        <td><a href="/nba_stats/draft/1976/">1976</a></td>
+        <td>43</td>
+        <td class="draft-worse">-9</td>
+        <td>26</td><td>6.8</td><td>3.8</td><td>0.4</td><td>0.4</td><td>0.3</td><td>0.1</td><td>37.1</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Texas-Pan American</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Joe Bryant</a></span></td>
+        <td><a href="/nba_stats/draft/1975/">1975</a></td>
+        <td>17</td>
+        <td class="draft-worse">-3</td>
+        <td>606</td><td>21.2</td><td>8.7</td><td>4.0</td><td>1.7</td><td>0.9</td><td>0.3</td><td>45.0</td><td>19.9</td>
+        
+        <td>HOU</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">20</span> <a>Gus Williams</a></span></td>
+        <td><a href="/nba_stats/draft/1975/">1975</a></td>
+        <td>3</td>
+        <td class="draft-better">+17</td>
+        <td>825</td><td>31.1</td><td>17.1</td><td>2.7</td><td>5.6</td><td>2.0</td><td>0.4</td><td>46.1</td><td>23.9</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Southern California</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">51</span> <a>Robert Hawkins</a></span></td>
+        <td><a href="/nba_stats/draft/1975/">1975</a></td>
+        <td>25</td>
+        <td class="draft-better">+26</td>
+        <td>103</td><td>19.5</td><td>12.7</td><td>2.3</td><td>1.5</td><td>1.1</td><td>0.5</td><td>45.3</td><td>–</td>
+        
+        <td>DET</td>
+        <td class="draft-from">Illinois State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Jamaal Wilkes</a></span></td>
+        <td><a href="/nba_stats/draft/1974/">1974</a></td>
+        <td>3</td>
+        <td class="draft-better">+8</td>
+        <td>828</td><td>32.9</td><td>17.7</td><td>6.2</td><td>2.5</td><td>1.3</td><td>0.3</td><td>49.9</td><td>13.6</td>
+        
+        <td>LAC</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">29</span> <a>Phil Smith</a></span></td>
+        <td><a href="/nba_stats/draft/1974/">1974</a></td>
+        <td>12</td>
+        <td class="draft-better">+17</td>
+        <td>659</td><td>29.1</td><td>15.1</td><td>3.0</td><td>3.9</td><td>1.1</td><td>0.3</td><td>47.6</td><td>25.0</td>
+        
+        <td>SEA</td>
+        <td class="draft-from">San Francisco</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">47</span> <a>Frank Kendrick</a></span></td>
+        <td><a href="/nba_stats/draft/1974/">1974</a></td>
+        <td>52</td>
+        <td class="draft-worse">-5</td>
+        <td>24</td><td>5.0</td><td>3.3</td><td>1.5</td><td>0.3</td><td>0.5</td><td>0.1</td><td>40.3</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Purdue</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <span class="draft-never">Kevin Joyce</span></span></td>
+        <td><a href="/nba_stats/draft/1973/">1973</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">South Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">29</span> <a>Derrek Dickey</a></span></td>
+        <td><a href="/nba_stats/draft/1973/">1973</a></td>
+        <td>26</td>
+        <td class="draft-better">+3</td>
+        <td>321</td><td>16.7</td><td>6.1</td><td>4.9</td><td>1.1</td><td>0.4</td><td>0.2</td><td>47.0</td><td>–</td>
+        
+        <td>CHI</td>
+        <td class="draft-from">Cincinnati</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">43</span> <a>Bill Chamberlain</a></span></td>
+        <td><a href="/nba_stats/draft/1972/">1972</a></td>
+        <td>31</td>
+        <td class="draft-better">+12</td>
+        <td>28</td><td>13.1</td><td>5.5</td><td>2.9</td><td>1.3</td><td>0.7</td><td>0.4</td><td>43.8</td><td>–</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">76</span> <a>Charles Dudley</a></span></td>
+        <td><a href="/nba_stats/draft/1972/">1972</a></td>
+        <td>18</td>
+        <td class="draft-better">+58</td>
+        <td>361</td><td>17.6</td><td>5.3</td><td>3.0</td><td>3.4</td><td>0.8</td><td>0.0</td><td>49.7</td><td>–</td>
+        
+        <td>CHI</td>
+        <td class="draft-from">Washington</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">8</span> <a>Darnell Hillman</a></span></td>
+        <td><a href="/nba_stats/draft/1971/">1971</a></td>
+        <td>21</td>
+        <td class="draft-worse">-13</td>
+        <td>287</td><td>23.0</td><td>8.6</td><td>6.6</td><td>1.4</td><td>0.8</td><td>0.9</td><td>46.6</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">San Jose State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">76</span> <a>Odis Allison</a></span></td>
+        <td><a href="/nba_stats/draft/1971/">1971</a></td>
+        <td>51</td>
+        <td class="draft-better">+25</td>
+        <td>36</td><td>4.6</td><td>1.9</td><td>1.3</td><td>0.3</td><td>–</td><td>–</td><td>21.8</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Nevada-Las Vegas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">93</span> <a>Charlie Johnson</a></span></td>
+        <td><a href="/nba_stats/draft/1971/">1971</a></td>
+        <td>19</td>
+        <td class="draft-better">+74</td>
+        <td>521</td><td>19.1</td><td>8.2</td><td>2.5</td><td>1.9</td><td>1.2</td><td>0.1</td><td>42.9</td><td>–</td>
+        
+        <td>WAS</td>
+        <td class="draft-from">California</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">53</span> <a>Ralph Ogden</a></span></td>
+        <td><a href="/nba_stats/draft/1970/">1970</a></td>
+        <td>54</td>
+        <td class="draft-worse">-1</td>
+        <td>32</td><td>5.1</td><td>1.3</td><td>1.0</td><td>0.3</td><td>–</td><td>–</td><td>23.9</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Santa Clara</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">70</span> <a>Levi Fontaine</a></span></td>
+        <td><a href="/nba_stats/draft/1970/">1970</a></td>
+        <td>46</td>
+        <td class="draft-better">+24</td>
+        <td>35</td><td>6.0</td><td>3.8</td><td>0.4</td><td>0.6</td><td>–</td><td>–</td><td>36.6</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Maryland</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">87</span> <a>Vic Bartolome</a></span></td>
+        <td><a href="/nba_stats/draft/1970/">1970</a></td>
+        <td>50</td>
+        <td class="draft-better">+37</td>
+        <td>38</td><td>4.3</td><td>0.9</td><td>1.6</td><td>0.1</td><td>–</td><td>–</td><td>25.4</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Oregon State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">155</span> <a>Coby Dietrick</a></span></td>
+        <td><a href="/nba_stats/draft/1970/">1970</a></td>
+        <td>21</td>
+        <td class="draft-better">+134</td>
+        <td>480</td><td>19.3</td><td>6.1</td><td>3.9</td><td>2.0</td><td>0.9</td><td>0.6</td><td>46.8</td><td>22.4</td>
+        
+        <td>CHI</td>
+        <td class="draft-from">San Jose State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Bob Portman</a></span></td>
+        <td><a href="/nba_stats/draft/1969/">1969</a></td>
+        <td>27</td>
+        <td class="draft-worse">-20</td>
+        <td>221</td><td>13.3</td><td>5.7</td><td>3.3</td><td>0.6</td><td>–</td><td>–</td><td>44.3</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">Creighton</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">22</span> <span class="draft-never">Ed Siudet</span></span></td>
+        <td><a href="/nba_stats/draft/1969/">1969</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Holy Cross</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">64</span> <a>Willie Wise</a></span></td>
+        <td><a href="/nba_stats/draft/1969/">1969</a></td>
+        <td>25</td>
+        <td class="draft-better">+39</td>
+        <td>77</td><td>18.3</td><td>8.0</td><td>3.4</td><td>1.9</td><td>0.8</td><td>0.2</td><td>45.9</td><td>–</td>
+        
+        <td>SEA</td>
+        <td class="draft-from">Drake</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Ron Williams</a></span></td>
+        <td><a href="/nba_stats/draft/1968/">1968</a></td>
+        <td>10</td>
+        <td class="draft-worse">-1</td>
+        <td>516</td><td>22.2</td><td>9.3</td><td>1.9</td><td>3.5</td><td>0.6</td><td>0.0</td><td>44.1</td><td>–</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">West Virginia</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">57</span> <a>Jim Eakins</a></span></td>
+        <td><a href="/nba_stats/draft/1968/">1968</a></td>
+        <td>22</td>
+        <td class="draft-better">+35</td>
+        <td>115</td><td>15.2</td><td>5.5</td><td>3.8</td><td>1.3</td><td>0.3</td><td>0.6</td><td>46.2</td><td>–</td>
+        
+        <td>MIL</td>
+        <td class="draft-from">Brigham Young</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">71</span> <a>Bob Allen</a></span></td>
+        <td><a href="/nba_stats/draft/1968/">1968</a></td>
+        <td>46</td>
+        <td class="draft-better">+25</td>
+        <td>27</td><td>8.6</td><td>1.8</td><td>2.1</td><td>0.4</td><td>–</td><td>–</td><td>32.6</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Marshall</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">10</span> <a>Dave Lattin</a></span></td>
+        <td><a href="/nba_stats/draft/1967/">1967</a></td>
+        <td>18</td>
+        <td class="draft-worse">-8</td>
+        <td>112</td><td>11.1</td><td>4.5</td><td>3.9</td><td>0.5</td><td>–</td><td>–</td><td>40.0</td><td>–</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">Texas-El Paso</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">27</span> <a>Bill Turner</a></span></td>
+        <td><a href="/nba_stats/draft/1967/">1967</a></td>
+        <td>16</td>
+        <td class="draft-better">+11</td>
+        <td>294</td><td>13.8</td><td>5.4</td><td>3.5</td><td>0.6</td><td>–</td><td>–</td><td>40.7</td><td>–</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">Akron</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">39</span> <a>Bobby Lewis</a></span></td>
+        <td><a href="/nba_stats/draft/1967/">1967</a></td>
+        <td>14</td>
+        <td class="draft-better">+25</td>
+        <td>255</td><td>16.8</td><td>5.8</td><td>2.1</td><td>2.2</td><td>–</td><td>–</td><td>38.1</td><td>–</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">51</span> <a>Mike Lynn</a></span></td>
+        <td><a href="/nba_stats/draft/1967/">1967</a></td>
+        <td>26</td>
+        <td class="draft-better">+25</td>
+        <td>49</td><td>8.8</td><td>2.6</td><td>1.4</td><td>0.6</td><td>–</td><td>–</td><td>32.9</td><td>–</td>
+        
+        <td>BUF</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">63</span> <a>Dale Schlueter</a></span></td>
+        <td><a href="/nba_stats/draft/1967/">1967</a></td>
+        <td>11</td>
+        <td class="draft-better">+52</td>
+        <td>586</td><td>16.4</td><td>5.4</td><td>5.2</td><td>1.6</td><td>0.2</td><td>0.4</td><td>49.7</td><td>–</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">Colorado State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Clyde Lee</a></span></td>
+        <td><a href="/nba_stats/draft/1966/">1966</a></td>
+        <td>9</td>
+        <td class="draft-worse">-6</td>
+        <td>742</td><td>26.8</td><td>7.7</td><td>10.3</td><td>1.1</td><td>0.4</td><td>0.3</td><td>43.2</td><td>–</td>
+        
+        <td>PHL</td>
+        <td class="draft-from">Vanderbilt</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">13</span> <a>Joe Ellis</a></span></td>
+        <td><a href="/nba_stats/draft/1966/">1966</a></td>
+        <td>11</td>
+        <td class="draft-better">+2</td>
+        <td>524</td><td>19.8</td><td>8.8</td><td>5.1</td><td>1.4</td><td>0.7</td><td>0.2</td><td>39.8</td><td>–</td>
+        
+        <td>GOS</td>
+        <td class="draft-from">San Francisco</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">1</span> <a>Fred Hetzel</a></span></td>
+        <td><a href="/nba_stats/draft/1965/">1965</a></td>
+        <td>17</td>
+        <td class="draft-worse">-16</td>
+        <td>416</td><td>21.4</td><td>11.2</td><td>5.9</td><td>1.1</td><td>–</td><td>–</td><td>42.1</td><td>–</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">Davidson</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">2</span> <a>Rick Barry</a></span></td>
+        <td><a href="/nba_stats/draft/1965/">1965</a></td>
+        <td>1</td>
+        <td class="draft-better">+1</td>
+        <td>794</td><td>36.3</td><td>23.1</td><td>6.5</td><td>5.1</td><td>2.0</td><td>0.5</td><td>44.9</td><td>33.0</td>
+        
+        <td>HOU</td>
+        <td class="draft-from">Miami (FL)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Will Frazier</a></span></td>
+        <td><a href="/nba_stats/draft/1965/">1965</a></td>
+        <td>29</td>
+        <td class="draft-worse">-20</td>
+        <td>2</td><td>4.5</td><td>0.5</td><td>2.5</td><td>0.5</td><td>–</td><td>–</td><td>0.0</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Grambling</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">18</span> <a>Keith Erickson</a></span></td>
+        <td><a href="/nba_stats/draft/1965/">1965</a></td>
+        <td>12</td>
+        <td class="draft-better">+6</td>
+        <td>766</td><td>24.6</td><td>9.5</td><td>4.5</td><td>2.6</td><td>0.9</td><td>0.2</td><td>43.5</td><td>–</td>
+        
+        <td>PHX</td>
+        <td class="draft-from">California-Los Angeles</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">6</span> <a>Barry Kramer</a></span></td>
+        <td><a href="/nba_stats/draft/1964/">1964</a></td>
+        <td>26</td>
+        <td class="draft-worse">-20</td>
+        <td>52</td><td>9.8</td><td>3.6</td><td>1.9</td><td>0.8</td><td>–</td><td>–</td><td>33.9</td><td>–</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">New York University</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Bud Koper</a></span></td>
+        <td><a href="/nba_stats/draft/1964/">1964</a></td>
+        <td>25</td>
+        <td class="draft-worse">-11</td>
+        <td>56</td><td>11.3</td><td>4.4</td><td>1.1</td><td>0.8</td><td>–</td><td>–</td><td>44.0</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Oklahoma City</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">23</span> <a>Mccoy McLemore</a></span></td>
+        <td><a href="/nba_stats/draft/1964/">1964</a></td>
+        <td>14</td>
+        <td class="draft-better">+9</td>
+        <td>580</td><td>21.1</td><td>8.8</td><td>5.5</td><td>1.3</td><td>–</td><td>–</td><td>39.4</td><td>–</td>
+        
+        <td>HOU</td>
+        <td class="draft-from">Drake</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Nate Thurmond</a></span></td>
+        <td><a href="/nba_stats/draft/1963/">1963</a></td>
+        <td>1</td>
+        <td class="draft-better">+2</td>
+        <td>964</td><td>37.2</td><td>15.0</td><td>15.0</td><td>2.7</td><td>0.5</td><td>2.1</td><td>42.1</td><td>–</td>
+        
+        <td>CLE</td>
+        <td class="draft-from">Bowling Green</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">11</span> <a>Gary Hill</a></span></td>
+        <td><a href="/nba_stats/draft/1963/">1963</a></td>
+        <td>13</td>
+        <td class="draft-worse">-2</td>
+        <td>79</td><td>14.1</td><td>4.7</td><td>1.6</td><td>1.4</td><td>–</td><td>–</td><td>37.1</td><td>–</td>
+        
+        <td>BLT</td>
+        <td class="draft-from">Oklahoma City</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">5</span> <a>Wayne Hightower</a></span></td>
+        <td><a href="/nba_stats/draft/1962/">1962</a></td>
+        <td>12</td>
+        <td class="draft-worse">-7</td>
+        <td>316</td><td>22.9</td><td>9.0</td><td>6.0</td><td>1.1</td><td>–</td><td>–</td><td>36.0</td><td>–</td>
+        
+        <td>DET</td>
+        <td class="draft-from">Kansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <a>Hubie White</a></span></td>
+        <td><a href="/nba_stats/draft/1962/">1962</a></td>
+        <td>24</td>
+        <td class="draft-worse">-10</td>
+        <td>52</td><td>8.9</td><td>3.3</td><td>1.5</td><td>0.8</td><td>–</td><td>–</td><td>32.8</td><td>–</td>
+        
+        <td>PHL</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">23</span> <a>Dave Fedor</a></span></td>
+        <td><a href="/nba_stats/draft/1962/">1962</a></td>
+        <td>31</td>
+        <td class="draft-worse">-8</td>
+        <td>7</td><td>3.9</td><td>0.9</td><td>0.9</td><td>0.1</td><td>–</td><td>–</td><td>30.0</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Florida State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">59</span> <a>Howie Montgomery</a></span></td>
+        <td><a href="/nba_stats/draft/1962/">1962</a></td>
+        <td>22</td>
+        <td class="draft-better">+37</td>
+        <td>20</td><td>18.2</td><td>7.2</td><td>3.5</td><td>1.1</td><td>–</td><td>–</td><td>42.5</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Texas-Pan American</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Tom Meschery</a></span></td>
+        <td><a href="/nba_stats/draft/1961/">1961</a></td>
+        <td>5</td>
+        <td class="draft-better">+2</td>
+        <td>778</td><td>30.2</td><td>12.7</td><td>8.6</td><td>1.7</td><td>–</td><td>–</td><td>44.1</td><td>–</td>
+        
+        <td>SEA</td>
+        <td class="draft-from">St. Mary&#39;s (CA)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">15</span> <a>Ted Luckenbill</a></span></td>
+        <td><a href="/nba_stats/draft/1961/">1961</a></td>
+        <td>20</td>
+        <td class="draft-worse">-5</td>
+        <td>87</td><td>6.9</td><td>2.3</td><td>1.9</td><td>0.4</td><td>–</td><td>–</td><td>36.7</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Houston</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <span class="draft-never">Al Bunge</span></span></td>
+        <td><a href="/nba_stats/draft/1960/">1960</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Maryland</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">15</span> <a>William Kennedy</a></span></td>
+        <td><a href="/nba_stats/draft/1960/">1960</a></td>
+        <td>25</td>
+        <td class="draft-worse">-10</td>
+        <td>7</td><td>7.4</td><td>1.7</td><td>1.1</td><td>1.3</td><td>–</td><td>–</td><td>19.0</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Temple</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">39</span> <a>Alvin Attles</a></span></td>
+        <td><a href="/nba_stats/draft/1960/">1960</a></td>
+        <td>5</td>
+        <td class="draft-better">+34</td>
+        <td>711</td><td>25.1</td><td>8.9</td><td>3.5</td><td>3.5</td><td>–</td><td>–</td><td>45.1</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">North Carolina A&amp;T</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Wilt Chamberlain</a></span></td>
+        <td><a href="/nba_stats/draft/1959/">1959</a></td>
+        <td>1</td>
+        <td>–</td>
+        <td>1045</td><td>45.8</td><td>30.1</td><td>22.9</td><td>4.4</td><td>–</td><td>–</td><td>54.0</td><td>–</td>
+        
+        <td>LAL</td>
+        <td class="draft-from">Kansas</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Joe Ruklick</a></span></td>
+        <td><a href="/nba_stats/draft/1959/">1959</a></td>
+        <td>17</td>
+        <td class="draft-worse">-8</td>
+        <td>114</td><td>8.0</td><td>3.5</td><td>2.5</td><td>0.4</td><td>–</td><td>–</td><td>36.6</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Northwestern</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">56</span> <a>Dave Gunther</a></span></td>
+        <td><a href="/nba_stats/draft/1959/">1959</a></td>
+        <td>23</td>
+        <td class="draft-better">+33</td>
+        <td>1</td><td>5.0</td><td>2.0</td><td>3.0</td><td>3.0</td><td>–</td><td>–</td><td>50.0</td><td>–</td>
+        
+        <td>SFW</td>
+        <td class="draft-from">Iowa</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Guy Rodgers</a></span></td>
+        <td><a href="/nba_stats/draft/1958/">1958</a></td>
+        <td>3</td>
+        <td>–</td>
+        <td>892</td><td>32.1</td><td>11.7</td><td>4.3</td><td>7.7</td><td>–</td><td>–</td><td>37.8</td><td>–</td>
+        
+        <td>MIL</td>
+        <td class="draft-from">Temple</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">12</span> <span class="draft-never">Lamar Sharrar</span></span></td>
+        <td><a href="/nba_stats/draft/1958/">1958</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">West Virginia</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">36</span> <a>Don Ohl</a></span></td>
+        <td><a href="/nba_stats/draft/1958/">1958</a></td>
+        <td>4</td>
+        <td class="draft-better">+32</td>
+        <td>727</td><td>30.8</td><td>15.9</td><td>3.0</td><td>3.1</td><td>–</td><td>–</td><td>43.4</td><td>–</td>
+        
+        <td>ATL</td>
+        <td class="draft-from">Illinois</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Jerry Gibson</span></span></td>
+        <td><a href="/nba_stats/draft/1957/">1957</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">–</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">6</span> <a>Lennie Rosenbluth</a></span></td>
+        <td><a href="/nba_stats/draft/1957/">1957</a></td>
+        <td>10</td>
+        <td class="draft-worse">-4</td>
+        <td>82</td><td>7.0</td><td>4.2</td><td>1.8</td><td>0.3</td><td>–</td><td>–</td><td>32.7</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">North Carolina</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">14</span> <span class="draft-never">Jack Sullivan</span></span></td>
+        <td><a href="/nba_stats/draft/1957/">1957</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Mount St. Mary&#39;s</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Ray Radziszewski</a></span></td>
+        <td><a href="/nba_stats/draft/1957/">1957</a></td>
+        <td>19</td>
+        <td class="draft-better">+11</td>
+        <td>1</td><td>6.0</td><td>0.0</td><td>2.0</td><td>1.0</td><td>–</td><td>–</td><td>0.0</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Saint Joseph&#39;s</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">60</span> <a>Woody Sauldsberry</a></span></td>
+        <td><a href="/nba_stats/draft/1957/">1957</a></td>
+        <td>4</td>
+        <td class="draft-better">+56</td>
+        <td>462</td><td>27.7</td><td>10.7</td><td>7.8</td><td>1.1</td><td>–</td><td>–</td><td>34.8</td><td>–</td>
+        
+        <td>BOS</td>
+        <td class="draft-from">Texas Southern</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">67</span> <a>Steve Hamilton</a></span></td>
+        <td><a href="/nba_stats/draft/1957/">1957</a></td>
+        <td>9</td>
+        <td class="draft-better">+58</td>
+        <td>82</td><td>13.3</td><td>4.5</td><td>3.4</td><td>0.5</td><td>–</td><td>–</td><td>37.2</td><td>–</td>
+        
+        <td>MNL</td>
+        <td class="draft-from">Morehead State</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Phil Rollins</a></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>15</td>
+        <td>–</td>
+        <td>176</td><td>15.6</td><td>5.1</td><td>2.2</td><td>2.6</td><td>–</td><td>–</td><td>38.4</td><td>–</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Max Anderson</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Oregon</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Joe Belmont</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Duke</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Ronald Clark</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Springfield</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">John Fannon</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Notre Dame</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Bevo Francis</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Rio Grande</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Phil Wheeler</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Cincinnati</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Mickey Winograd</span></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Duquesne</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">7</span> <a>Hal Lear</a></span></td>
+        <td><a href="/nba_stats/draft/1956/">1956</a></td>
+        <td>26</td>
+        <td class="draft-worse">-19</td>
+        <td>3</td><td>4.7</td><td>1.3</td><td>0.3</td><td>0.3</td><td>–</td><td>–</td><td>33.3</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Temple</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Tom Gola</a></span></td>
+        <td><a href="/nba_stats/draft/1955/">1955</a></td>
+        <td>2</td>
+        <td>–</td>
+        <td>698</td><td>32.3</td><td>11.3</td><td>8.0</td><td>4.2</td><td>–</td><td>–</td><td>43.1</td><td>–</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Walter Devlin</a></span></td>
+        <td><a href="/nba_stats/draft/1955/">1955</a></td>
+        <td>12</td>
+        <td class="draft-worse">-3</td>
+        <td>210</td><td>19.1</td><td>7.1</td><td>2.2</td><td>2.1</td><td>–</td><td>–</td><td>36.6</td><td>–</td>
+        
+        <td>MNL</td>
+        <td class="draft-from">George Washington</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">17</span> <a>Bob Schafer</a></span></td>
+        <td><a href="/nba_stats/draft/1955/">1955</a></td>
+        <td>18</td>
+        <td class="draft-worse">-1</td>
+        <td>65</td><td>11.5</td><td>4.2</td><td>1.2</td><td>1.1</td><td>–</td><td>–</td><td>29.8</td><td>–</td>
+        
+        <td>SYR</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">3</span> <a>Gene Shue</a></span></td>
+        <td><a href="/nba_stats/draft/1954/">1954</a></td>
+        <td>5</td>
+        <td class="draft-worse">-2</td>
+        <td>699</td><td>33.4</td><td>14.4</td><td>4.1</td><td>3.7</td><td>–</td><td>–</td><td>39.6</td><td>–</td>
+        
+        <td>BLT</td>
+        <td class="draft-from">Maryland</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">12</span> <a>Larry Costello</a></span></td>
+        <td><a href="/nba_stats/draft/1954/">1954</a></td>
+        <td>4</td>
+        <td class="draft-better">+8</td>
+        <td>706</td><td>30.0</td><td>12.2</td><td>3.8</td><td>4.6</td><td>–</td><td>–</td><td>43.8</td><td>–</td>
+        
+        <td>PHL</td>
+        <td class="draft-from">Niagara</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">30</span> <a>Chuck Noble</a></span></td>
+        <td><a href="/nba_stats/draft/1954/">1954</a></td>
+        <td>10</td>
+        <td class="draft-better">+20</td>
+        <td>411</td><td>22.4</td><td>8.0</td><td>2.6</td><td>3.3</td><td>–</td><td>–</td><td>34.6</td><td>–</td>
+        
+        <td>DET</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">100</span> <a>Joe Holup</a></span></td>
+        <td><a href="/nba_stats/draft/1954/">1954</a></td>
+        <td>15</td>
+        <td class="draft-better">+85</td>
+        <td>192</td><td>18.4</td><td>7.0</td><td>4.4</td><td>1.0</td><td>–</td><td>–</td><td>34.2</td><td>–</td>
+        
+        <td>DET</td>
+        <td class="draft-from">George Washington</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Ernie Beck</a></span></td>
+        <td><a href="/nba_stats/draft/1953/">1953</a></td>
+        <td>9</td>
+        <td>–</td>
+        <td>371</td><td>19.0</td><td>6.3</td><td>3.2</td><td>1.8</td><td>–</td><td>–</td><td>38.3</td><td>–</td>
+        
+        <td>STL</td>
+        <td class="draft-from">Pennsylvania</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Jack George</a></span></td>
+        <td><a href="/nba_stats/draft/1953/">1953</a></td>
+        <td>6</td>
+        <td>–</td>
+        <td>506</td><td>31.3</td><td>10.2</td><td>4.2</td><td>4.3</td><td>–</td><td>–</td><td>36.4</td><td>–</td>
+        
+        <td>NYK</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Larry Hennessy</a></span></td>
+        <td><a href="/nba_stats/draft/1953/">1953</a></td>
+        <td>18</td>
+        <td>–</td>
+        <td>74</td><td>11.1</td><td>4.5</td><td>1.2</td><td>1.0</td><td>–</td><td>–</td><td>33.4</td><td>–</td>
+        
+        <td>SYR</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Norm Grekin</a></span></td>
+        <td><a href="/nba_stats/draft/1953/">1953</a></td>
+        <td>31</td>
+        <td>–</td>
+        <td>1</td><td>1.0</td><td>0.0</td><td>0.0</td><td>0.0</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Tom Brennan</a></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>30</td>
+        <td>–</td>
+        <td>11</td><td>4.7</td><td>0.9</td><td>0.5</td><td>0.2</td><td>–</td><td>–</td><td>45.5</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Bill Mlkvy</a></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>16</td>
+        <td>–</td>
+        <td>31</td><td>19.6</td><td>5.8</td><td>3.3</td><td>2.0</td><td>–</td><td>–</td><td>30.5</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Temple</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Moe Radovich</a></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>24</td>
+        <td>–</td>
+        <td>4</td><td>8.3</td><td>3.5</td><td>0.3</td><td>2.0</td><td>–</td><td>–</td><td>38.5</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Wyoming</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Bob Brown</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Louisville</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Burr Carlson</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Connecticut</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Newt Jones</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Nick Kladis</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Loyola-Chicago</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Don Scanlon</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Pennsylvania</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Glenn Smith</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Utah</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <span class="draft-never">Ben Stewart</span></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>–</td>
+        <td>–</td>
+        <td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td><td>–</td>
+        
+        <td>–</td>
+        <td class="draft-from">Villanova</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">–</span> <a>Walt Davis</a></span></td>
+        <td><a href="/nba_stats/draft/1952/">1952</a></td>
+        <td>8</td>
+        <td>–</td>
+        <td>325</td><td>16.5</td><td>4.8</td><td>4.3</td><td>0.7</td><td>–</td><td>–</td><td>37.7</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Texas A&amp;M</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">9</span> <a>Don Sunderlage</a></span></td>
+        <td><a href="/nba_stats/draft/1951/">1951</a></td>
+        <td>6</td>
+        <td class="draft-better">+3</td>
+        <td>113</td><td>23.3</td><td>7.7</td><td>2.5</td><td>2.0</td><td>–</td><td>–</td><td>32.6</td><td>–</td>
+        
+        <td>MNL</td>
+        <td class="draft-from">Illinois</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">18</span> <a>Mel Payton</a></span></td>
+        <td><a href="/nba_stats/draft/1951/">1951</a></td>
+        <td>9</td>
+        <td class="draft-better">+9</td>
+        <td>111</td><td>17.1</td><td>5.4</td><td>3.5</td><td>1.1</td><td>–</td><td>–</td><td>36.4</td><td>–</td>
+        
+        <td>INO</td>
+        <td class="draft-from">Tulane</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">48</span> <a>Michael Kearns</a></span></td>
+        <td><a href="/nba_stats/draft/1951/">1951</a></td>
+        <td>24</td>
+        <td class="draft-better">+24</td>
+        <td>6</td><td>4.2</td><td>0.2</td><td>0.5</td><td>0.8</td><td>–</td><td>–</td><td>0.0</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">Princeton</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">68</span> <a>George Dempsey</a></span></td>
+        <td><a href="/nba_stats/draft/1951/">1951</a></td>
+        <td>5</td>
+        <td class="draft-better">+63</td>
+        <td>315</td><td>18.2</td><td>5.0</td><td>3.6</td><td>2.2</td><td>–</td><td>–</td><td>40.7</td><td>–</td>
+        
+        <td>SYR</td>
+        <td class="draft-from">King&#39;s (NY)</td>
+      </tr>
+      
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">77</span> <a>Jim Phelan</a></span></td>
+        <td><a href="/nba_stats/draft/1951/">1951</a></td>
+        <td>22</td>
+        <td class="draft-better">+55</td>
+        <td>4</td><td>8.3</td><td>0.8</td><td>1.3</td><td>0.5</td><td>–</td><td>–</td><td>0.0</td><td>–</td>
+        
+        <td>PHW</td>
+        <td class="draft-from">La Salle</td>
+      </tr>
+      
+    </tbody>
+  </table>
+</div>
+
+</section>
+
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

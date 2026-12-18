@@ -1,0 +1,25 @@
+{% extends "draft_tabs.html" %}
+{% block title %}What a pick is worth{% endblock %}
+
+{% block tab %}
+<section class="player-section">
+  <p class="section-note draft-note">What came of each pick in the {{ draft.first }} to {{ draft.last }} drafts. A long career is {{ draft.long_career }} games or more.
+    Scorers averaged {{ draft.star_points }} points or more over their career. The best ever is from any draft, by how good and how long their career was.</p>
+  <div class="seasons draft">
+    <table>
+      <thead><tr><th>Pick</th><th class="draft-from">Best ever</th><th>Long career</th><th>Scorers</th><th>Games</th></tr></thead>
+      <tbody>
+        {% for row in draft.rows %}
+        <tr>
+          <td>{{ row.pick }}</td>
+          <td class="draft-from"><a href="{{ url_for('player', player_id=row.best.id) }}">{{ row.best.name }}</a> <span class="draft-pick">{{ row.best.year }}</span></td>
+          <td class="draft-share" style="--share: {{ "%.0f%%"|format(row.long_career) }}">{{ "%.0f%%"|format(row.long_career) }}</td>
+          <td class="draft-share" style="--share: {{ "%.0f%%"|format(row.star) }}">{{ "%.0f%%"|format(row.star) }}</td>
+          <td>{{ "%.0f"|format(row.games) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

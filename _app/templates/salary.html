@@ -1,0 +1,5 @@
+{# A salary, and the credit that JJNBA asks for wherever its numbers are shown. #}
+{% macro millions(dollars) %}${{ "%.2f"|format(dollars / 1000000) }}M{% endmacro %}
+
+{% macro salary_credit() %}Salaries from <a class="facts-link" href="https://jjnba.com/" target="_blank" rel="noreferrer">JJNBA</a>
+(<a class="facts-link" href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>){% endmacro %}
