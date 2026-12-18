@@ -1,0 +1,1109 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>1962-63 player rankings: FG% · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=b6bf10e2">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+
+
+  <header class="page-header">
+    <h1>1962-63 player rankings: FG%</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="tabs">
+  
+  
+  <a href="/nba_stats/rankings/players/1962-63/PTS/" aria-current="page">Player stats</a>
+  
+  
+  <a href="/nba_stats/rankings/teams/1962-63/PTS/">Team stats</a>
+  
+</nav>
+
+<form class="day-picker">
+  <select aria-label="Season" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/rankings/players/2026-27/FG%25/">2026-27 season</option>
+    
+    <option value="/nba_stats/rankings/players/2025-26/FG%25/">2025-26 season</option>
+    
+    <option value="/nba_stats/rankings/players/2024-25/FG%25/">2024-25 season</option>
+    
+    <option value="/nba_stats/rankings/players/2023-24/FG%25/">2023-24 season</option>
+    
+    <option value="/nba_stats/rankings/players/2022-23/FG%25/">2022-23 season</option>
+    
+    <option value="/nba_stats/rankings/players/2021-22/FG%25/">2021-22 season</option>
+    
+    <option value="/nba_stats/rankings/players/2020-21/FG%25/">2020-21 season</option>
+    
+    <option value="/nba_stats/rankings/players/2019-20/FG%25/">2019-20 season</option>
+    
+    <option value="/nba_stats/rankings/players/2018-19/FG%25/">2018-19 season</option>
+    
+    <option value="/nba_stats/rankings/players/2017-18/FG%25/">2017-18 season</option>
+    
+    <option value="/nba_stats/rankings/players/2016-17/FG%25/">2016-17 season</option>
+    
+    <option value="/nba_stats/rankings/players/2015-16/FG%25/">2015-16 season</option>
+    
+    <option value="/nba_stats/rankings/players/2014-15/FG%25/">2014-15 season</option>
+    
+    <option value="/nba_stats/rankings/players/2013-14/FG%25/">2013-14 season</option>
+    
+    <option value="/nba_stats/rankings/players/2012-13/FG%25/">2012-13 season</option>
+    
+    <option value="/nba_stats/rankings/players/2011-12/FG%25/">2011-12 season</option>
+    
+    <option value="/nba_stats/rankings/players/2010-11/FG%25/">2010-11 season</option>
+    
+    <option value="/nba_stats/rankings/players/2009-10/FG%25/">2009-10 season</option>
+    
+    <option value="/nba_stats/rankings/players/2008-09/FG%25/">2008-09 season</option>
+    
+    <option value="/nba_stats/rankings/players/2007-08/FG%25/">2007-08 season</option>
+    
+    <option value="/nba_stats/rankings/players/2006-07/FG%25/">2006-07 season</option>
+    
+    <option value="/nba_stats/rankings/players/2005-06/FG%25/">2005-06 season</option>
+    
+    <option value="/nba_stats/rankings/players/2004-05/FG%25/">2004-05 season</option>
+    
+    <option value="/nba_stats/rankings/players/2003-04/FG%25/">2003-04 season</option>
+    
+    <option value="/nba_stats/rankings/players/2002-03/FG%25/">2002-03 season</option>
+    
+    <option value="/nba_stats/rankings/players/2001-02/FG%25/">2001-02 season</option>
+    
+    <option value="/nba_stats/rankings/players/2000-01/FG%25/">2000-01 season</option>
+    
+    <option value="/nba_stats/rankings/players/1999-00/FG%25/">1999-00 season</option>
+    
+    <option value="/nba_stats/rankings/players/1998-99/FG%25/">1998-99 season</option>
+    
+    <option value="/nba_stats/rankings/players/1997-98/FG%25/">1997-98 season</option>
+    
+    <option value="/nba_stats/rankings/players/1996-97/FG%25/">1996-97 season</option>
+    
+    <option value="/nba_stats/rankings/players/1995-96/FG%25/">1995-96 season</option>
+    
+    <option value="/nba_stats/rankings/players/1994-95/FG%25/">1994-95 season</option>
+    
+    <option value="/nba_stats/rankings/players/1993-94/FG%25/">1993-94 season</option>
+    
+    <option value="/nba_stats/rankings/players/1992-93/FG%25/">1992-93 season</option>
+    
+    <option value="/nba_stats/rankings/players/1991-92/FG%25/">1991-92 season</option>
+    
+    <option value="/nba_stats/rankings/players/1990-91/FG%25/">1990-91 season</option>
+    
+    <option value="/nba_stats/rankings/players/1989-90/FG%25/">1989-90 season</option>
+    
+    <option value="/nba_stats/rankings/players/1988-89/FG%25/">1988-89 season</option>
+    
+    <option value="/nba_stats/rankings/players/1987-88/FG%25/">1987-88 season</option>
+    
+    <option value="/nba_stats/rankings/players/1986-87/FG%25/">1986-87 season</option>
+    
+    <option value="/nba_stats/rankings/players/1985-86/FG%25/">1985-86 season</option>
+    
+    <option value="/nba_stats/rankings/players/1984-85/FG%25/">1984-85 season</option>
+    
+    <option value="/nba_stats/rankings/players/1983-84/FG%25/">1983-84 season</option>
+    
+    <option value="/nba_stats/rankings/players/1982-83/FG%25/">1982-83 season</option>
+    
+    <option value="/nba_stats/rankings/players/1981-82/FG%25/">1981-82 season</option>
+    
+    <option value="/nba_stats/rankings/players/1980-81/FG%25/">1980-81 season</option>
+    
+    <option value="/nba_stats/rankings/players/1979-80/FG%25/">1979-80 season</option>
+    
+    <option value="/nba_stats/rankings/players/1978-79/FG%25/">1978-79 season</option>
+    
+    <option value="/nba_stats/rankings/players/1977-78/FG%25/">1977-78 season</option>
+    
+    <option value="/nba_stats/rankings/players/1976-77/FG%25/">1976-77 season</option>
+    
+    <option value="/nba_stats/rankings/players/1975-76/FG%25/">1975-76 season</option>
+    
+    <option value="/nba_stats/rankings/players/1974-75/FG%25/">1974-75 season</option>
+    
+    <option value="/nba_stats/rankings/players/1973-74/FG%25/">1973-74 season</option>
+    
+    <option value="/nba_stats/rankings/players/1972-73/FG%25/">1972-73 season</option>
+    
+    <option value="/nba_stats/rankings/players/1971-72/FG%25/">1971-72 season</option>
+    
+    <option value="/nba_stats/rankings/players/1970-71/FG%25/">1970-71 season</option>
+    
+    <option value="/nba_stats/rankings/players/1969-70/FG%25/">1969-70 season</option>
+    
+    <option value="/nba_stats/rankings/players/1968-69/FG%25/">1968-69 season</option>
+    
+    <option value="/nba_stats/rankings/players/1967-68/FG%25/">1967-68 season</option>
+    
+    <option value="/nba_stats/rankings/players/1966-67/FG%25/">1966-67 season</option>
+    
+    <option value="/nba_stats/rankings/players/1965-66/FG%25/">1965-66 season</option>
+    
+    <option value="/nba_stats/rankings/players/1964-65/FG%25/">1964-65 season</option>
+    
+    <option value="/nba_stats/rankings/players/1963-64/FG%25/">1963-64 season</option>
+    
+    <option value="/nba_stats/rankings/players/1962-63/FG%25/" selected>1962-63 season</option>
+    
+    <option value="/nba_stats/rankings/players/1961-62/FG%25/">1961-62 season</option>
+    
+    <option value="/nba_stats/rankings/players/1960-61/FG%25/">1960-61 season</option>
+    
+    <option value="/nba_stats/rankings/players/1959-60/FG%25/">1959-60 season</option>
+    
+    <option value="/nba_stats/rankings/players/1958-59/FG%25/">1958-59 season</option>
+    
+    <option value="/nba_stats/rankings/players/1957-58/FG%25/">1957-58 season</option>
+    
+    <option value="/nba_stats/rankings/players/1956-57/FG%25/">1956-57 season</option>
+    
+    <option value="/nba_stats/rankings/players/1955-56/FG%25/">1955-56 season</option>
+    
+    <option value="/nba_stats/rankings/players/1954-55/FG%25/">1954-55 season</option>
+    
+    <option value="/nba_stats/rankings/players/1953-54/FG%25/">1953-54 season</option>
+    
+    <option value="/nba_stats/rankings/players/1952-53/FG%25/">1952-53 season</option>
+    
+    <option value="/nba_stats/rankings/players/1951-52/FG%25/">1951-52 season</option>
+    
+  </select>
+</form>
+<nav class="picker" aria-label="Stat to rank by">
+  
+  <a href="/nba_stats/rankings/players/1962-63/PTS/">PTS</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/REB/">REB</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/AST/">AST</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/MIN/">MIN</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/FGM/">FGM</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/FGA/">FGA</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/FG%25/" aria-current="page">FG%</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/FTM/">FTM</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/FTA/">FTA</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/FT%25/">FT%</a>
+  
+  <a href="/nba_stats/rankings/players/1962-63/Games/">Games</a>
+  
+</nav>
+
+
+
+<section class="player-section">
+  <h2>Every player</h2>
+  
+  <p class="section-note">Regular season, per game, highest first.
+    A rank takes at least 293 field goals made. Everyone else is at the bottom.
+    
+    
+  </p>
+  <div class="seasons">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th class="ranking-name">Player</th><th>FG%</th><th>FGM</th><th>FGA</th><th>Games</th><th>Team</th></tr>
+      </thead>
+      <tbody>
+        
+        <tr id="row-76375">
+          <td>1</td>
+          <td class="ranking-name"><a>Wilt Chamberlain</a></td>
+          <td><strong>52.8</strong></td><td>18.3</td><td>34.6</td><td>80</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-76144">
+          <td>2</td>
+          <td class="ranking-name"><a>Walt Bellamy</a></td>
+          <td><strong>52.7</strong></td><td>10.5</td><td>19.9</td><td>80</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-600015">
+          <td>3</td>
+          <td class="ranking-name"><a>Oscar Robertson</a></td>
+          <td><strong>51.8</strong></td><td>10.3</td><td>19.9</td><td>80</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-77070">
+          <td>4</td>
+          <td class="ranking-name"><a>Bailey Howell</a></td>
+          <td><strong>51.6</strong></td><td>8.1</td><td>15.6</td><td>79</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76577">
+          <td>5</td>
+          <td class="ranking-name"><a>Terry Dischinger</a></td>
+          <td><strong>51.2</strong></td><td>9.2</td><td>18.0</td><td>57</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-76297">
+          <td>6</td>
+          <td class="ranking-name"><a>Dave Budd</a></td>
+          <td><strong>49.3</strong></td><td>3.8</td><td>7.6</td><td>78</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-78388">
+          <td>7</td>
+          <td class="ranking-name"><a>Jack Twyman</a></td>
+          <td><strong>48.0</strong></td><td>8.0</td><td>16.7</td><td>80</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-76070">
+          <td>8</td>
+          <td class="ranking-name"><a>Alvin Attles</a></td>
+          <td><strong>47.8</strong></td><td>4.2</td><td>8.9</td><td>71</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77196">
+          <td>9</td>
+          <td class="ranking-name"><a>Sam Jones</a></td>
+          <td><strong>47.6</strong></td><td>8.2</td><td>17.2</td><td>76</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-77248">
+          <td>10</td>
+          <td class="ranking-name"><a>Johnny Kerr</a></td>
+          <td><strong>47.4</strong></td><td>6.3</td><td>13.4</td><td>80</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-76107">
+          <td>11</td>
+          <td class="ranking-name"><a>Dick Barnett</a></td>
+          <td><strong>47.1</strong></td><td>6.8</td><td>14.5</td><td>80</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-76977">
+          <td>11</td>
+          <td class="ranking-name"><a>Tom Hawkins</a></td>
+          <td><strong>47.1</strong></td><td>3.8</td><td>8.0</td><td>79</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-78435">
+          <td>13</td>
+          <td class="ranking-name"><a>Chet Walker</a></td>
+          <td><strong>46.9</strong></td><td>4.5</td><td>9.6</td><td>78</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-76912">
+          <td>14</td>
+          <td class="ranking-name"><a>Cliff Hagan</a></td>
+          <td><strong>46.5</strong></td><td>6.2</td><td>13.4</td><td>79</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-76882">
+          <td>15</td>
+          <td class="ranking-name"><a>Hal Greer</a></td>
+          <td><strong>46.4</strong></td><td>7.5</td><td>16.2</td><td>80</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-76867">
+          <td>16</td>
+          <td class="ranking-name"><a>Johnny Green</a></td>
+          <td><strong>46.2</strong></td><td>7.3</td><td>15.8</td><td>80</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-78497">
+          <td>17</td>
+          <td class="ranking-name"><a>Jerry West</a></td>
+          <td><strong>46.1</strong></td><td>10.2</td><td>22.1</td><td>55</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-76828">
+          <td>18</td>
+          <td class="ranking-name"><a>Tom Gola</a></td>
+          <td><strong>45.9</strong></td><td>5.0</td><td>10.8</td><td>73</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-76668">
+          <td>19</td>
+          <td class="ranking-name"><a>Wayne Embry</a></td>
+          <td><strong>45.8</strong></td><td>7.0</td><td>15.3</td><td>76</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-78060">
+          <td>20</td>
+          <td class="ranking-name"><a>Thomas Sanders</a></td>
+          <td><strong>45.6</strong></td><td>4.2</td><td>9.3</td><td>80</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-76127">
+          <td>21</td>
+          <td class="ranking-name"><a>Elgin Baylor</a></td>
+          <td><strong>45.3</strong></td><td>12.9</td><td>28.4</td><td>80</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-77847">
+          <td>22</td>
+          <td class="ranking-name"><a>Bob Pettit</a></td>
+          <td><strong>44.6</strong></td><td>9.8</td><td>22.1</td><td>79</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-76970">
+          <td>23</td>
+          <td class="ranking-name"><a>John Havlicek</a></td>
+          <td><strong>44.5</strong></td><td>6.0</td><td>13.6</td><td>80</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-76206">
+          <td>24</td>
+          <td class="ranking-name"><a>Bob Boozer</a></td>
+          <td><strong>44.4</strong></td><td>5.6</td><td>12.6</td><td>79</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-76946">
+          <td>25</td>
+          <td class="ranking-name"><a>Charlie Hardnett</a></td>
+          <td><strong>44.1</strong></td><td>3.9</td><td>8.8</td><td>78</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77751">
+          <td>26</td>
+          <td class="ranking-name"><a>Don Ohl</a></td>
+          <td><strong>43.9</strong></td><td>8.0</td><td>18.1</td><td>80</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76133">
+          <td>26</td>
+          <td class="ranking-name"><a>Zelmo Beaty</a></td>
+          <td><strong>43.9</strong></td><td>3.7</td><td>8.5</td><td>80</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-76319">
+          <td>26</td>
+          <td class="ranking-name"><a>Al Butler</a></td>
+          <td><strong>43.9</strong></td><td>4.0</td><td>9.1</td><td>74</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-76712">
+          <td>29</td>
+          <td class="ranking-name"><a>Bob Ferry</a></td>
+          <td><strong>43.3</strong></td><td>5.4</td><td>12.5</td><td>79</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76902">
+          <td>30</td>
+          <td class="ranking-name"><a>Richie Guerin</a></td>
+          <td><strong>43.2</strong></td><td>7.5</td><td>17.5</td><td>79</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-78049">
+          <td>30</td>
+          <td class="ranking-name"><a>Bill Russell</a></td>
+          <td><strong>43.2</strong></td><td>6.6</td><td>15.2</td><td>78</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-76545">
+          <td>32</td>
+          <td class="ranking-name"><a>Dave DeBusschere</a></td>
+          <td><strong>43.0</strong></td><td>5.1</td><td>11.8</td><td>80</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76108">
+          <td>32</td>
+          <td class="ranking-name"><a>John Barnhill</a></td>
+          <td><strong>43.0</strong></td><td>4.7</td><td>10.9</td><td>77</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-78121">
+          <td>34</td>
+          <td class="ranking-name"><a>Lee Shaffer</a></td>
+          <td><strong>42.9</strong></td><td>7.5</td><td>17.4</td><td>80</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-77584">
+          <td>35</td>
+          <td class="ranking-name"><a>Tom Meschery</a></td>
+          <td><strong>42.5</strong></td><td>6.2</td><td>14.6</td><td>64</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-78113">
+          <td>36</td>
+          <td class="ranking-name"><a>Frank Selvy</a></td>
+          <td><strong>42.4</strong></td><td>4.0</td><td>9.3</td><td>80</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-76988">
+          <td>37</td>
+          <td class="ranking-name"><a>Tom Heinsohn</a></td>
+          <td><strong>42.3</strong></td><td>7.2</td><td>17.1</td><td>76</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-77340">
+          <td>38</td>
+          <td class="ranking-name"><a>Rudy LaRusso</a></td>
+          <td><strong>42.2</strong></td><td>4.3</td><td>10.1</td><td>75</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-77202">
+          <td>39</td>
+          <td class="ranking-name"><a>Willie Jones</a></td>
+          <td><strong>41.8</strong></td><td>3.9</td><td>9.2</td><td>79</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-77693">
+          <td>40</td>
+          <td class="ranking-name"><a>Willie Naulls</a></td>
+          <td><strong>41.7</strong></td><td>5.3</td><td>12.7</td><td>70</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-78100">
+          <td>41</td>
+          <td class="ranking-name"><a>Ray Scott</a></td>
+          <td><strong>41.4</strong></td><td>6.1</td><td>14.6</td><td>76</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76877">
+          <td>42</td>
+          <td class="ranking-name"><a>Si Green</a></td>
+          <td><strong>41.1</strong></td><td>4.4</td><td>10.7</td><td>73</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-78530">
+          <td>43</td>
+          <td class="ranking-name"><a>Lenny Wilkens</a></td>
+          <td><strong>39.9</strong></td><td>4.4</td><td>11.1</td><td>75</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-600003">
+          <td>44</td>
+          <td class="ranking-name"><a>Bob Cousy</a></td>
+          <td><strong>39.7</strong></td><td>5.2</td><td>13.0</td><td>76</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-78142">
+          <td>45</td>
+          <td class="ranking-name"><a>Gene Shue</a></td>
+          <td><strong>39.6</strong></td><td>4.5</td><td>11.5</td><td>78</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-76191">
+          <td>46</td>
+          <td class="ranking-name"><a>Arlen Bockhorn</a></td>
+          <td><strong>39.3</strong></td><td>4.7</td><td>11.9</td><td>80</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-78003">
+          <td>47</td>
+          <td class="ranking-name"><a>Guy Rodgers</a></td>
+          <td><strong>38.7</strong></td><td>5.6</td><td>14.6</td><td>79</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-78064">
+          <td>48</td>
+          <td class="ranking-name"><a>Woody Sauldsberry</a></td>
+          <td><strong>37.9</strong></td><td>4.8</td><td>12.5</td><td>77</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-78106">
+          <td>–</td>
+          <td class="ranking-name"><a>Ken Sears</a></td>
+          <td><strong>53.0</strong></td><td>2.1</td><td>3.9</td><td>77</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77531">
+          <td>–</td>
+          <td class="ranking-name"><a>Bill McGill</a></td>
+          <td><strong>51.3</strong></td><td>3.0</td><td>5.9</td><td>60</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-76595">
+          <td>–</td>
+          <td class="ranking-name"><a>Danny Doyle</a></td>
+          <td><strong>50.0</strong></td><td>1.5</td><td>3.0</td><td>4</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76295">
+          <td>–</td>
+          <td class="ranking-name"><a>Cleveland Buckner</a></td>
+          <td><strong>50.0</strong></td><td>0.8</td><td>1.7</td><td>6</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-78358">
+          <td>–</td>
+          <td class="ranking-name"><a>Gene Tormohlen</a></td>
+          <td><strong>50.0</strong></td><td>0.7</td><td>1.4</td><td>7</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-76906">
+          <td>–</td>
+          <td class="ranking-name"><a>Dave Gunther</a></td>
+          <td><strong>50.0</strong></td><td>1.0</td><td>2.0</td><td>1</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77727">
+          <td>–</td>
+          <td class="ranking-name"><a>Robert Nordmann</a></td>
+          <td><strong>48.9</strong></td><td>2.9</td><td>6.0</td><td>53</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-78244">
+          <td>–</td>
+          <td class="ranking-name"><a>Larry Staverman</a></td>
+          <td><strong>48.5</strong></td><td>2.8</td><td>5.9</td><td>33</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77706">
+          <td>–</td>
+          <td class="ranking-name"><a>Paul Neumann</a></td>
+          <td><strong>47.1</strong></td><td>3.0</td><td>6.3</td><td>80</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-77927">
+          <td>–</td>
+          <td class="ranking-name"><a>Hub Reed</a></td>
+          <td><strong>46.6</strong></td><td>2.5</td><td>5.3</td><td>80</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-76382">
+          <td>–</td>
+          <td class="ranking-name"><a>Len Chappell</a></td>
+          <td><strong>46.5</strong></td><td>3.5</td><td>7.6</td><td>80</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-78526">
+          <td>–</td>
+          <td class="ranking-name"><a>Gene Wiley</a></td>
+          <td><strong>46.2</strong></td><td>1.5</td><td>3.1</td><td>75</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-76324">
+          <td>–</td>
+          <td class="ranking-name"><a>Barney Cable</a></td>
+          <td><strong>45.5</strong></td><td>2.8</td><td>6.2</td><td>61</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-78458">
+          <td>–</td>
+          <td class="ranking-name"><a>Ben Warley</a></td>
+          <td><strong>45.0</strong></td><td>1.9</td><td>4.3</td><td>26</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-78178">
+          <td>–</td>
+          <td class="ranking-name"><a>Adrian Smith</a></td>
+          <td><strong>44.3</strong></td><td>3.1</td><td>6.9</td><td>79</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-77700">
+          <td>–</td>
+          <td class="ranking-name"><a>Don Nelson</a></td>
+          <td><strong>44.0</strong></td><td>2.1</td><td>4.7</td><td>62</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-76774">
+          <td>–</td>
+          <td class="ranking-name"><a>Dave Gambee</a></td>
+          <td><strong>43.8</strong></td><td>3.9</td><td>9.0</td><td>60</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-77639">
+          <td>–</td>
+          <td class="ranking-name"><a>Jackie Moreland</a></td>
+          <td><strong>43.6</strong></td><td>3.5</td><td>8.0</td><td>78</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-77311">
+          <td>–</td>
+          <td class="ranking-name"><a>Jim Krebs</a></td>
+          <td><strong>43.4</strong></td><td>3.4</td><td>7.9</td><td>79</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-76454">
+          <td>–</td>
+          <td class="ranking-name"><a>Larry Costello</a></td>
+          <td><strong>43.2</strong></td><td>3.7</td><td>8.5</td><td>78</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-77414">
+          <td>–</td>
+          <td class="ranking-name"><a>Clyde Lovellette</a></td>
+          <td><strong>42.8</strong></td><td>2.6</td><td>6.2</td><td>61</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-76694">
+          <td>–</td>
+          <td class="ranking-name"><a>Mike Farmer</a></td>
+          <td><strong>42.5</strong></td><td>3.0</td><td>7.0</td><td>80</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-77630">
+          <td>–</td>
+          <td class="ranking-name"><a>Howie Montgomery</a></td>
+          <td><strong>42.5</strong></td><td>3.3</td><td>7.7</td><td>20</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-76160">
+          <td>–</td>
+          <td class="ranking-name"><a>Al Bianchi</a></td>
+          <td><strong>42.4</strong></td><td>3.3</td><td>7.8</td><td>61</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-76464">
+          <td>–</td>
+          <td class="ranking-name"><a>Johnny Cox</a></td>
+          <td><strong>42.1</strong></td><td>3.3</td><td>7.8</td><td>73</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-76663">
+          <td>–</td>
+          <td class="ranking-name"><a>Leroy Ellis</a></td>
+          <td><strong>41.9</strong></td><td>2.8</td><td>6.6</td><td>80</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-78409">
+          <td>–</td>
+          <td class="ranking-name"><a>Charles Vaughn</a></td>
+          <td><strong>41.7</strong></td><td>3.8</td><td>9.2</td><td>77</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-76253">
+          <td>–</td>
+          <td class="ranking-name"><a>Bill Bridges</a></td>
+          <td><strong>41.3</strong></td><td>2.4</td><td>5.9</td><td>27</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-76318">
+          <td>–</td>
+          <td class="ranking-name"><a>Donnie Butcher</a></td>
+          <td><strong>40.6</strong></td><td>2.5</td><td>6.2</td><td>68</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-77210">
+          <td>–</td>
+          <td class="ranking-name"><a>Phil Jordon</a></td>
+          <td><strong>40.0</strong></td><td>2.9</td><td>7.2</td><td>73</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-78170">
+          <td>–</td>
+          <td class="ranking-name"><a>Jeff Slade</a></td>
+          <td><strong>40.0</strong></td><td>0.7</td><td>1.7</td><td>3</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77855">
+          <td>–</td>
+          <td class="ranking-name"><a>Gary Phillips</a></td>
+          <td><strong>39.8</strong></td><td>3.4</td><td>8.6</td><td>75</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77583">
+          <td>–</td>
+          <td class="ranking-name"><a>Porter Meriwether</a></td>
+          <td><strong>39.3</strong></td><td>1.5</td><td>3.9</td><td>31</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-76729">
+          <td>–</td>
+          <td class="ranking-name"><a>Jack Foley</a></td>
+          <td><strong>39.2</strong></td><td>1.8</td><td>4.6</td><td>11</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-76428">
+          <td>–</td>
+          <td class="ranking-name"><a>Gene Conley</a></td>
+          <td><strong>39.0</strong></td><td>3.6</td><td>9.3</td><td>70</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-77272">
+          <td>–</td>
+          <td class="ranking-name"><a>Maury King</a></td>
+          <td><strong>39.0</strong></td><td>2.5</td><td>6.5</td><td>37</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77188">
+          <td>–</td>
+          <td class="ranking-name"><a>K.C. Jones</a></td>
+          <td><strong>38.9</strong></td><td>2.9</td><td>7.5</td><td>79</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-78076">
+          <td>–</td>
+          <td class="ranking-name"><a>Dolph Schayes</a></td>
+          <td><strong>38.8</strong></td><td>3.4</td><td>8.7</td><td>66</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-77737">
+          <td>–</td>
+          <td class="ranking-name"><a>Mel Nowell</a></td>
+          <td><strong>38.8</strong></td><td>2.4</td><td>6.1</td><td>39</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77457">
+          <td>–</td>
+          <td class="ranking-name"><a>Nick Mantis</a></td>
+          <td><strong>38.5</strong></td><td>2.9</td><td>7.6</td><td>32</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77327">
+          <td>–</td>
+          <td class="ranking-name"><a>Fred LaCour</a></td>
+          <td><strong>38.4</strong></td><td>1.8</td><td>4.6</td><td>16</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77907">
+          <td>–</td>
+          <td class="ranking-name"><a>Frank Ramsey</a></td>
+          <td><strong>38.2</strong></td><td>3.7</td><td>9.6</td><td>77</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-77421">
+          <td>–</td>
+          <td class="ranking-name"><a>Ted Luckenbill</a></td>
+          <td><strong>38.2</strong></td><td>1.3</td><td>3.4</td><td>20</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-78285">
+          <td>–</td>
+          <td class="ranking-name"><a>Dan Swartz</a></td>
+          <td><strong>38.0</strong></td><td>1.5</td><td>3.8</td><td>39</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-77862">
+          <td>–</td>
+          <td class="ranking-name"><a>Dave Piontek</a></td>
+          <td><strong>38.0</strong></td><td>1.3</td><td>3.3</td><td>48</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-76610">
+          <td>–</td>
+          <td class="ranking-name"><a>Bob Duffy</a></td>
+          <td><strong>37.9</strong></td><td>1.6</td><td>4.1</td><td>42</td>
+          <td>STL</td>
+        </tr>
+        
+        <tr id="row-77359">
+          <td>–</td>
+          <td class="ranking-name"><a>George Lee</a></td>
+          <td><strong>37.8</strong></td><td>2.3</td><td>6.2</td><td>64</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77409">
+          <td>–</td>
+          <td class="ranking-name"><a>Jim Loscutoff</a></td>
+          <td><strong>37.5</strong></td><td>1.5</td><td>4.0</td><td>63</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-76647">
+          <td>–</td>
+          <td class="ranking-name"><a>Johnny Egan</a></td>
+          <td><strong>37.2</strong></td><td>2.4</td><td>6.4</td><td>46</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-77977">
+          <td>–</td>
+          <td class="ranking-name"><a>Joe Roberts</a></td>
+          <td><strong>37.2</strong></td><td>2.2</td><td>5.9</td><td>33</td>
+          <td>SYR</td>
+        </tr>
+        
+        <tr id="row-77411">
+          <td>–</td>
+          <td class="ranking-name"><a>Kevin Loughery</a></td>
+          <td><strong>36.8</strong></td><td>2.6</td><td>7.0</td><td>57</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-77038">
+          <td>–</td>
+          <td class="ranking-name"><a>Paul Hogue</a></td>
+          <td><strong>36.3</strong></td><td>3.0</td><td>8.4</td><td>50</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-78509">
+          <td>–</td>
+          <td class="ranking-name"><a>Hubie White</a></td>
+          <td><strong>36.0</strong></td><td>1.4</td><td>3.8</td><td>29</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-77023">
+          <td>–</td>
+          <td class="ranking-name"><a>Wayne Hightower</a></td>
+          <td><strong>35.4</strong></td><td>2.9</td><td>8.2</td><td>66</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-78037">
+          <td>–</td>
+          <td class="ranking-name"><a>John Rudometkin</a></td>
+          <td><strong>35.2</strong></td><td>1.9</td><td>5.5</td><td>56</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-77371">
+          <td>–</td>
+          <td class="ranking-name"><a>Bob Leonard</a></td>
+          <td><strong>34.3</strong></td><td>2.6</td><td>7.7</td><td>32</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77082">
+          <td>–</td>
+          <td class="ranking-name"><a>Rod Hundley</a></td>
+          <td><strong>33.6</strong></td><td>1.4</td><td>4.0</td><td>65</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-78260">
+          <td>–</td>
+          <td class="ranking-name"><a>Tom Stith</a></td>
+          <td><strong>33.6</strong></td><td>1.5</td><td>4.4</td><td>25</td>
+          <td>NYK</td>
+        </tr>
+        
+        <tr id="row-77058">
+          <td>–</td>
+          <td class="ranking-name"><a>Ron Horn</a></td>
+          <td><strong>32.9</strong></td><td>1.0</td><td>2.9</td><td>28</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-76611">
+          <td>–</td>
+          <td class="ranking-name"><a>Walter Dukes</a></td>
+          <td><strong>32.5</strong></td><td>1.3</td><td>4.1</td><td>62</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76708">
+          <td>–</td>
+          <td class="ranking-name"><a>Al Ferrari</a></td>
+          <td><strong>32.4</strong></td><td>0.7</td><td>2.1</td><td>18</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-77765">
+          <td>–</td>
+          <td class="ranking-name"><a>Enoch Olsen</a></td>
+          <td><strong>32.3</strong></td><td>0.8</td><td>2.6</td><td>52</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-77093">
+          <td>–</td>
+          <td class="ranking-name"><a>Darrall Imhoff</a></td>
+          <td><strong>31.4</strong></td><td>1.1</td><td>3.4</td><td>45</td>
+          <td>DET</td>
+        </tr>
+        
+        <tr id="row-76697">
+          <td>–</td>
+          <td class="ranking-name"><a>Dave Fedor</a></td>
+          <td><strong>30.0</strong></td><td>0.4</td><td>1.4</td><td>7</td>
+          <td>SFW</td>
+        </tr>
+        
+        <tr id="row-76900">
+          <td>–</td>
+          <td class="ranking-name"><a>Gene Guarilia</a></td>
+          <td><strong>28.9</strong></td><td>1.0</td><td>3.5</td><td>11</td>
+          <td>BOS</td>
+        </tr>
+        
+        <tr id="row-77172">
+          <td>–</td>
+          <td class="ranking-name"><a>Howie Jolliff</a></td>
+          <td><strong>27.3</strong></td><td>0.5</td><td>2.0</td><td>28</td>
+          <td>LAL</td>
+        </tr>
+        
+        <tr id="row-78342">
+          <td>–</td>
+          <td class="ranking-name"><a>Dan Tieman</a></td>
+          <td><strong>26.3</strong></td><td>0.5</td><td>2.0</td><td>29</td>
+          <td>CIN</td>
+        </tr>
+        
+        <tr id="row-78489">
+          <td>–</td>
+          <td class="ranking-name"><a>Ralph Wells</a></td>
+          <td><strong>14.3</strong></td><td>0.3</td><td>2.3</td><td>3</td>
+          <td>CHZ</td>
+        </tr>
+        
+        <tr id="row-76293">
+          <td>–</td>
+          <td class="ranking-name"><a>Joe Buckhalter</a></td>
+          <td><strong>0.0</strong></td><td>0.0</td><td>2.5</td><td>2</td>
+          <td>CIN</td>
+        </tr>
+        
+      </tbody>
+    </table>
+  </div>
+  
+</section>
+
+<script>
+  // Seasons that aren't in the copy yet have no page to go to.
+  for (const season of document.querySelectorAll("option:not([value])")) season.remove();
+
+  // The copy has one page per ranking, so the phone points out the chosen player or team itself.
+  const row = document.getElementById("row-" + new URLSearchParams(location.search).get("selected"));
+  row?.classList.add("ranking-highlight");
+  row?.scrollIntoView({ block: "center" });
+</script>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

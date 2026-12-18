@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% from "game_card.html" import game_card %}
+{% set main_tab = "schedule" %}
+{% block title %}{{ "Today" if schedule.is_today and not online else schedule.day.strftime("%A") }}, {{ schedule.day.strftime("%B %-d") }}{% endblock %}
+
+{% block content %}
+{% if online %}
+{# The copy can be from an earlier day, so the Schedule tab goes to the day it is on the phone. #}
+<script>
+  const today = new Date().toLocaleDateString("en-CA");  // Written like 2026-12-15.
+  const onTab = location.pathname === "{{ url_for('schedule') }}/";
+  if (onTab && today !== "{{ schedule.day }}" && today >= "{{ schedule.first }}" && today <= "{{ schedule.last }}") location.replace(today + "/");
+</script>
+{% endif %}
+<form class="day-picker">
+  {% if schedule.previous %}<a href="{{ url_for('schedule', day=schedule.previous) }}" aria-label="Previous day">‹<span class="day-word"> Previous day</span></a>{% endif %}
+  <input type="date" name="date" aria-label="Pick a day" value="{{ schedule.day }}" min="{{ schedule.first }}" max="{{ schedule.last }}" onchange="if (this.value && this.checkValidity()) location.href = '{{ url_for('schedule') }}/' + this.value">
+  {% if schedule.next %}<a href="{{ url_for('schedule', day=schedule.next) }}" aria-label="Next day"><span class="day-word">Next day </span>›</a>{% endif %}
+  {% if online or not schedule.is_today %}<a href="{{ url_for('schedule') }}">Today</a>{% endif %}
+</form>
+
+{% if schedule.games %}
+<ul class="games">
+  {% for game in schedule.games %}
+  <li>{{ game_card(game, link=True) }}</li>
+  {% endfor %}
+</ul>
+<p class="section-note games-note">Under each team are its local channels. League Pass has every game that
+  isn't on national TV, except in the two teams' home areas. Click a game for its stats.</p>
+{% else %}
+<p>No games on this day.</p>
+{% endif %}
+{% endblock %}

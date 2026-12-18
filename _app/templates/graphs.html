@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% from "salary.html" import salary_credit %}
+{% from "tabs.html" import tabs %}
+{% set main_tab = "player_graphs" %}
+{% block title %}Graphs{% endblock %}
+{% block source %}{{ super() }}. {{ salary_credit() }}{% endblock %}
+
+{# One choice above the graph. It only shows in the views it is for. #}
+{% macro choice(name, label, views) %}
+<label data-views="{{ views }}"><span>{{ label }}</span>
+  <select name="{{ name }}" autocomplete="off">{{ caller() }}</select>
+</label>
+{% endmacro %}
+
+{# Every stat, in groups. Where its history is, for the view over time, goes along. #}
+{% macro stat_options() %}
+{% for group, names in stats.items() %}
+<optgroup label="{{ group }}">
+  {% for name, stat in names.items() %}
+  <option value="{{ name }}"
+    {%- for span in ("games", "seasons") if name in history[span] %} data-{{ span }}="{{ url_for('graph_history', kind=kind, span=span, stat=name) }}"{% endfor %}>{{ stat.label }}</option>
+  {% endfor %}
+</optgroup>
+{% endfor %}
+{% endmacro %}
+
+{% block content %}
+{{ tabs([("player_graphs", "Players"), ("team_graphs", "Teams")], request.endpoint) }}
+<nav class="picker" id="graph-views" aria-label="Kind of graph">
+  {% for view, label in views.items() %}<a href="?view={{ view }}">{{ label }}</a>{% endfor %}
+</nav>
+
+<div class="graph-controls">
+<form class="graph-choices" id="graph-choices">
+  {% call choice("y", "Up", "map") %}{{ stat_options() }}{% endcall %}
+  {% call choice("x", "Across", "map") %}{{ stat_options() }}{% endcall %}
+  {% call choice("stat", "Stat", "rank time") %}{{ stat_options() }}{% endcall %}
+  {% call choice("span", "When", "time") %}
+    <option value="games">This season</option>
+    <option value="seasons">Every season</option>
+    {% if kind == "players" %}<option value="career">Careers, lined up</option>{% endif %}
+  {% endcall %}
+  {% call choice("smooth", "Each point is", "time-games") %}
+    <option value="1">One game</option>
+    <option value="5">5-game average</option>
+    <option value="10">10-game average</option>
+    <option value="season">Season so far</option>
+  {% endcall %}
+  {% call choice("from", "From", "time") %}<option value="">Start</option>{% endcall %}
+  {% call choice("to", "To", "time") %}<option value="">End</option>{% endcall %}
+  {% call choice("season", "Season", "map rank duel") %}
+    {% for season in seasons %}<option value="{{ url_for('graph_numbers', kind=kind, season=season) }}" data-season="{{ season }}">{{ season }}</option>{% endfor %}
+  {% endcall %}
+  {% if kind == "players" %}
+  {% call choice("who", "Who", "map rank") %}
+    <option value="0">Regulars</option>
+    <option value="20">20+ minutes</option>
+    <option value="30">30+ minutes</option>
+    <option value="all">Everyone</option>
+  {% endcall %}
+  {% call choice("position", "Position", "map rank") %}
+    <option value="">All</option>
+    {% for position in ("Guard", "Forward", "Center") %}<option>{{ position }}</option>{% endfor %}
+  {% endcall %}
+  {% call choice("team", "Team", "map rank") %}<option value="">All</option>{% endcall %}
+  {% endif %}
+  {% call choice("order", "Order", "rank") %}
+    <option value="best">Best first</option>
+    <option value="worst">Worst first</option>
+  {% endcall %}
+</form>
+
+<div class="graph-picks">
+  <div class="graph-search">
+    <input type="search" id="graph-search" placeholder="Point out a {{ 'player' if kind == 'players' else 'team' }}…" aria-label="Search for a {{ 'player' if kind == 'players' else 'team' }} to point out" autocomplete="off" autocorrect="off" spellcheck="false">
+    <div id="graph-found" hidden></div>
+  </div>
+  <div id="graph-picked"></div>
+</div>
+</div>
+
+<section class="graph" id="graph" aria-live="polite">
+  <h2></h2>
+  <p class="section-note"></p>
+  <div class="graph-canvas"></div>
+  <div class="graph-meanings"></div>
+  <details class="graph-table"><summary>See the numbers</summary><div class="seasons"></div></details>
+  <details class="graph-table" hidden><summary></summary><div class="graph-matches"></div></details>
+</section>
+
+<h2 class="graph-ideas">Ready-made graphs</h2>
+<div class="graph-groups">
+  {% for group in groups %}
+  <section class="graph-group">
+    <h3>{{ group.title }}</h3>
+    <p>{{ group.note }}</p>
+    {% for name, graph in group.graphs.items() %}<a href="?graph={{ name }}">{{ graph.title }}</a>{% endfor %}
+  </section>
+  {% endfor %}
+</div>
+
+<script type="application/json" id="graph-facts" data-page="{{ url_for('player', player_id=0) if kind == 'players' else url_for('team', team_id=0) }}"{% if online %} data-online{% endif %}>{{ for_script|tojson }}</script>
+<script src="{{ url_for('static', filename='graphs.js') }}" type="module"></script>
+{% endblock %}
