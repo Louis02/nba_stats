@@ -1,0 +1,34 @@
+{# A player's or team's averages. `rows` has their "seasons", and as "others" their last games and all seasons together.
+   Their "playoffs" are in it too, but hidden: those are only for choosing them above the tiles.
+   What can be chosen above the tiles (see spans.html) has its "span", and the place in the league for each stat.
+   Double-clicking a stat opens the rankings of its `kind`, "players" or "teams", pointing out `id`. #}
+{% macro seasons_table(rows, kind, id) %}
+{% macro stats_of(row, span) %}
+{%- for name, value in row.stats.items() -%}
+{%- set ranked = name in row.ranks if row.ranks else "season" in row -%}
+<td{% if value != "–" and ranked %} data-rankings="{{ url_for('rankings', kind=kind, span=span, stat=name, selected=id) }}"{% if row.ranks %} data-rank="{{ row.ranks[name] or "" }}"{% endif %}{% endif %}>{{ value }}</td>
+{%- endfor %}
+{% endmacro %}
+<div class="seasons">
+  <table id="seasons">
+    <thead>
+      <tr><th>Season</th><th>Team</th>{% for name in (rows.seasons|last).stats %}<th>{{ name }}</th>{% endfor %}</tr>
+    </thead>
+    <tbody>
+      {% for row in rows.seasons|reverse %}
+      <tr{% if row.span %} data-span="{{ row.span }}"{% endif %}><th>{{ row.season }}</th><td>{{ row.team }}</td>{{ stats_of(row, row.season) }}</tr>
+      {% endfor %}
+    </tbody>
+    <tbody hidden>
+      {% for row in rows.playoffs.values() %}
+      <tr data-span="{{ row.span }}"><th>{{ row.name }}</th><td></td>{{ stats_of(row, row.span) }}</tr>
+      {% endfor %}
+    </tbody>
+    <tfoot>
+      {% for row in rows.others %}
+      <tr data-span="{{ row.span }}"><th>{{ row.name }}</th><td></td>{{ stats_of(row, row.span) }}</tr>
+      {% endfor %}
+    </tfoot>
+  </table>
+</div>
+{% endmacro %}

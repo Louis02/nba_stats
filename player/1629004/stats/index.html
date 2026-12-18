@@ -1,0 +1,596 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Svi Mykhailiuk · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=822a0e3d">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+
+<a class="back" href="/nba_stats/team/1610612762/">‹ Utah Jazz</a>
+
+
+  <header class="page-header">
+    <h1>Svi Mykhailiuk</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+<div class="player-summary">
+  <img src="https://cdn.nba.com/headshots/nba/latest/260x190/1629004.png" alt="">
+  <p>
+    <strong>Utah Jazz</strong>
+    #10
+    <span class="player-position">Guard-Forward</span>
+  </p>
+</div>
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/player/1629004/">Profile</a>
+  
+  <a href="/nba_stats/player/1629004/stats/" aria-current="page">Stats</a>
+  
+</nav>
+
+
+
+
+
+
+<section class="player-section">
+  <h2>Averages</h2>
+  
+<form class="day-picker">
+  <select id="span" aria-label="Season, playoffs or last games" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/player/1629004/stats/#2026-27" selected>2026-27 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#last-5">Last 5 games</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#last-10">Last 10 games</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#last-20">Last 20 games</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#career">Career</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2025-26">2025-26 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2024-25">2024-25 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2023-24">2023-24 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2023-24-playoffs">2023-24 playoffs</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2022-23">2022-23 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2021-22">2021-22 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2021-22-playoffs">2021-22 playoffs</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2020-21">2020-21 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2019-20">2019-20 season</option>
+    
+    <option value="/nba_stats/player/1629004/stats/#2018-19">2018-19 season</option>
+    
+  </select>
+</form>
+
+  <p class="section-note">The # is the place in the league. Unranked means not enough games, minutes or made shots. Each stat opens its full rankings.</p>
+  
+<dl class="stats" id="averages">
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/PTS/?selected=1629004">PTS</a></dt>
+    <dd>7.4</dd>
+    <dd class="stat-rank">#212</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/REB/?selected=1629004">REB</a></dt>
+    <dd>2.2</dd>
+    <dd class="stat-rank">#279</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/AST/?selected=1629004">AST</a></dt>
+    <dd>1.7</dd>
+    <dd class="stat-rank">#192</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/STL/?selected=1629004">STL</a></dt>
+    <dd>0.5</dd>
+    <dd class="stat-rank">#230</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/BLK/?selected=1629004">BLK</a></dt>
+    <dd>0.1</dd>
+    <dd class="stat-rank">#275</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/TOV/?selected=1629004">TOV</a></dt>
+    <dd>0.8</dd>
+    <dd class="stat-rank stat-unranked">Unranked</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/DRTG/?selected=1629004">DRTG</a></dt>
+    <dd>114.1</dd>
+    <dd class="stat-rank stat-unranked">Unranked</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/OPP%20PAINT/?selected=1629004">OPP PAINT</a></dt>
+    <dd>19.6</dd>
+    <dd class="stat-rank stat-unranked">Unranked</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/+/-/?selected=1629004">+/-</a></dt>
+    <dd>-1.0</dd>
+    <dd class="stat-rank">#209</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/MIN/?selected=1629004">MIN</a></dt>
+    <dd>20.8</dd>
+    <dd class="stat-rank">#199</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/FGM/?selected=1629004">FGM</a></dt>
+    <dd>2.5</dd>
+    <dd class="stat-rank">#224</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/FGA/?selected=1629004">FGA</a></dt>
+    <dd>6.1</dd>
+    <dd class="stat-rank">#209</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/FG%25/?selected=1629004">FG%</a></dt>
+    <dd>41.5</dd>
+    <dd class="stat-rank stat-unranked">Unranked</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/3PM/?selected=1629004">3PM</a></dt>
+    <dd>1.8</dd>
+    <dd class="stat-rank">#92</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/3PA/?selected=1629004">3PA</a></dt>
+    <dd>4.4</dd>
+    <dd class="stat-rank">#121</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/3P%25/?selected=1629004">3P%</a></dt>
+    <dd>41.7</dd>
+    <dd class="stat-rank">#25</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/FTM/?selected=1629004">FTM</a></dt>
+    <dd>0.6</dd>
+    <dd class="stat-rank">#252</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/FTA/?selected=1629004">FTA</a></dt>
+    <dd>0.7</dd>
+    <dd class="stat-rank">#276</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/FT%25/?selected=1629004">FT%</a></dt>
+    <dd>81.0</dd>
+    <dd class="stat-rank stat-unranked">Unranked</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/OREB/?selected=1629004">OREB</a></dt>
+    <dd>0.5</dd>
+    <dd class="stat-rank">#267</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/DREB/?selected=1629004">DREB</a></dt>
+    <dd>1.7</dd>
+    <dd class="stat-rank">#271</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2026-27/Games/?selected=1629004">Games</a></dt>
+    <dd>29</dd>
+    <dd class="stat-rank">#160</dd>
+    
+  </div>
+  
+</dl>
+
+</section>
+
+
+
+
+<section class="player-section">
+  <h2>Last game played</h2>
+  <p class="section-note">Wed, Dec 30, 2026 ·
+    UTA vs. NYK · Lost</p>
+  
+<dl class="stats">
+  
+  <div class="stat">
+    
+    <dt>PTS</dt>
+    <dd>23</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>REB</dt>
+    <dd>6</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>AST</dt>
+    <dd>3</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>STL</dt>
+    <dd>1</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>BLK</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>TOV</dt>
+    <dd>1</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>DRTG</dt>
+    <dd>110.5</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>OPP PAINT</dt>
+    <dd>30.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>+/-</dt>
+    <dd>-8</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>MIN</dt>
+    <dd>26:58</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FGM</dt>
+    <dd>7</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FGA</dt>
+    <dd>10</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FG%</dt>
+    <dd>70.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>3PM</dt>
+    <dd>7</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>3PA</dt>
+    <dd>9</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>3P%</dt>
+    <dd>77.8</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FTM</dt>
+    <dd>2</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FTA</dt>
+    <dd>2</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FT%</dt>
+    <dd>100.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>OREB</dt>
+    <dd>1</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>DREB</dt>
+    <dd>5</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>PF</dt>
+    <dd>3</dd>
+    
+  </div>
+  
+</dl>
+
+</section>
+
+
+
+<section class="player-section">
+  <h2>Every season</h2>
+  <p class="section-note">Regular season, per game. Double-click (or double-tap) a stat to see how every player ranked that season.
+    <a class="facts-link" href="/nba_stats/graphs/?view=time&amp;stat=points&amp;span=seasons&amp;picks=1629004">See it as a graph</a></p>
+  
+
+<div class="seasons">
+  <table id="seasons">
+    <thead>
+      <tr><th>Season</th><th>Team</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>DRTG</th><th>OPP PAINT</th><th>+/-</th><th>MIN</th><th>FGM</th><th>FGA</th><th>FG%</th><th>3PM</th><th>3PA</th><th>3P%</th><th>FTM</th><th>FTA</th><th>FT%</th><th>OREB</th><th>DREB</th><th>Games</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr data-span="2026-27"><th>2026-27</th><td>UTA</td><td data-rankings="/nba_stats/rankings/players/2026-27/PTS/?selected=1629004" data-rank="212">7.4</td><td data-rankings="/nba_stats/rankings/players/2026-27/REB/?selected=1629004" data-rank="279">2.2</td><td data-rankings="/nba_stats/rankings/players/2026-27/AST/?selected=1629004" data-rank="192">1.7</td><td data-rankings="/nba_stats/rankings/players/2026-27/STL/?selected=1629004" data-rank="230">0.5</td><td data-rankings="/nba_stats/rankings/players/2026-27/BLK/?selected=1629004" data-rank="275">0.1</td><td data-rankings="/nba_stats/rankings/players/2026-27/TOV/?selected=1629004" data-rank="">0.8</td><td data-rankings="/nba_stats/rankings/players/2026-27/DRTG/?selected=1629004" data-rank="">114.1</td><td data-rankings="/nba_stats/rankings/players/2026-27/OPP%20PAINT/?selected=1629004" data-rank="">19.6</td><td data-rankings="/nba_stats/rankings/players/2026-27/+/-/?selected=1629004" data-rank="209">-1.0</td><td data-rankings="/nba_stats/rankings/players/2026-27/MIN/?selected=1629004" data-rank="199">20.8</td><td data-rankings="/nba_stats/rankings/players/2026-27/FGM/?selected=1629004" data-rank="224">2.5</td><td data-rankings="/nba_stats/rankings/players/2026-27/FGA/?selected=1629004" data-rank="209">6.1</td><td data-rankings="/nba_stats/rankings/players/2026-27/FG%25/?selected=1629004" data-rank="">41.5</td><td data-rankings="/nba_stats/rankings/players/2026-27/3PM/?selected=1629004" data-rank="92">1.8</td><td data-rankings="/nba_stats/rankings/players/2026-27/3PA/?selected=1629004" data-rank="121">4.4</td><td data-rankings="/nba_stats/rankings/players/2026-27/3P%25/?selected=1629004" data-rank="25">41.7</td><td data-rankings="/nba_stats/rankings/players/2026-27/FTM/?selected=1629004" data-rank="252">0.6</td><td data-rankings="/nba_stats/rankings/players/2026-27/FTA/?selected=1629004" data-rank="276">0.7</td><td data-rankings="/nba_stats/rankings/players/2026-27/FT%25/?selected=1629004" data-rank="">81.0</td><td data-rankings="/nba_stats/rankings/players/2026-27/OREB/?selected=1629004" data-rank="267">0.5</td><td data-rankings="/nba_stats/rankings/players/2026-27/DREB/?selected=1629004" data-rank="271">1.7</td><td data-rankings="/nba_stats/rankings/players/2026-27/Games/?selected=1629004" data-rank="160">29</td>
+</tr>
+      
+      <tr data-span="2025-26"><th>2025-26</th><td>UTA</td><td data-rankings="/nba_stats/rankings/players/2025-26/PTS/?selected=1629004" data-rank="184">9.4</td><td data-rankings="/nba_stats/rankings/players/2025-26/REB/?selected=1629004" data-rank="270">2.5</td><td data-rankings="/nba_stats/rankings/players/2025-26/AST/?selected=1629004" data-rank="187">1.9</td><td data-rankings="/nba_stats/rankings/players/2025-26/STL/?selected=1629004" data-rank="268">0.5</td><td data-rankings="/nba_stats/rankings/players/2025-26/BLK/?selected=1629004" data-rank="292">0.1</td><td data-rankings="/nba_stats/rankings/players/2025-26/TOV/?selected=1629004" data-rank="">0.8</td><td data-rankings="/nba_stats/rankings/players/2025-26/DRTG/?selected=1629004" data-rank="">117.9</td><td data-rankings="/nba_stats/rankings/players/2025-26/OPP%20PAINT/?selected=1629004" data-rank="">24.7</td><td data-rankings="/nba_stats/rankings/players/2025-26/+/-/?selected=1629004" data-rank="245">-1.5</td><td data-rankings="/nba_stats/rankings/players/2025-26/MIN/?selected=1629004" data-rank="176">23.1</td><td data-rankings="/nba_stats/rankings/players/2025-26/FGM/?selected=1629004" data-rank="179">3.5</td><td data-rankings="/nba_stats/rankings/players/2025-26/FGA/?selected=1629004" data-rank="192">7.2</td><td data-rankings="/nba_stats/rankings/players/2025-26/FG%25/?selected=1629004" data-rank="">47.8</td><td data-rankings="/nba_stats/rankings/players/2025-26/3PM/?selected=1629004" data-rank="63">2.0</td><td data-rankings="/nba_stats/rankings/players/2025-26/3PA/?selected=1629004" data-rank="95">4.8</td><td data-rankings="/nba_stats/rankings/players/2025-26/3P%25/?selected=1629004" data-rank="20">40.8</td><td data-rankings="/nba_stats/rankings/players/2025-26/FTM/?selected=1629004" data-rank="306">0.5</td><td data-rankings="/nba_stats/rankings/players/2025-26/FTA/?selected=1629004" data-rank="318">0.6</td><td data-rankings="/nba_stats/rankings/players/2025-26/FT%25/?selected=1629004" data-rank="">89.3</td><td data-rankings="/nba_stats/rankings/players/2025-26/OREB/?selected=1629004" data-rank="218">0.7</td><td data-rankings="/nba_stats/rankings/players/2025-26/DREB/?selected=1629004" data-rank="274">1.8</td><td data-rankings="/nba_stats/rankings/players/2025-26/Games/?selected=1629004" data-rank="297">50</td>
+</tr>
+      
+      <tr data-span="2024-25"><th>2024-25</th><td>UTA</td><td data-rankings="/nba_stats/rankings/players/2024-25/PTS/?selected=1629004" data-rank="">8.8</td><td data-rankings="/nba_stats/rankings/players/2024-25/REB/?selected=1629004" data-rank="">2.4</td><td data-rankings="/nba_stats/rankings/players/2024-25/AST/?selected=1629004" data-rank="">2.0</td><td data-rankings="/nba_stats/rankings/players/2024-25/STL/?selected=1629004" data-rank="">0.5</td><td data-rankings="/nba_stats/rankings/players/2024-25/BLK/?selected=1629004" data-rank="">0.2</td><td data-rankings="/nba_stats/rankings/players/2024-25/TOV/?selected=1629004" data-rank="">1.4</td><td data-rankings="/nba_stats/rankings/players/2024-25/DRTG/?selected=1629004" data-rank="">117.7</td><td data-rankings="/nba_stats/rankings/players/2024-25/OPP%20PAINT/?selected=1629004" data-rank="">21.3</td><td data-rankings="/nba_stats/rankings/players/2024-25/+/-/?selected=1629004" data-rank="">-2.8</td><td data-rankings="/nba_stats/rankings/players/2024-25/MIN/?selected=1629004" data-rank="">20.0</td><td data-rankings="/nba_stats/rankings/players/2024-25/FGM/?selected=1629004" data-rank="">3.1</td><td data-rankings="/nba_stats/rankings/players/2024-25/FGA/?selected=1629004" data-rank="">7.9</td><td data-rankings="/nba_stats/rankings/players/2024-25/FG%25/?selected=1629004" data-rank="">39.1</td><td data-rankings="/nba_stats/rankings/players/2024-25/3PM/?selected=1629004" data-rank="">1.8</td><td data-rankings="/nba_stats/rankings/players/2024-25/3PA/?selected=1629004" data-rank="">5.3</td><td data-rankings="/nba_stats/rankings/players/2024-25/3P%25/?selected=1629004" data-rank="">34.5</td><td data-rankings="/nba_stats/rankings/players/2024-25/FTM/?selected=1629004" data-rank="">0.7</td><td data-rankings="/nba_stats/rankings/players/2024-25/FTA/?selected=1629004" data-rank="">0.9</td><td data-rankings="/nba_stats/rankings/players/2024-25/FT%25/?selected=1629004" data-rank="">80.0</td><td data-rankings="/nba_stats/rankings/players/2024-25/OREB/?selected=1629004" data-rank="">0.6</td><td data-rankings="/nba_stats/rankings/players/2024-25/DREB/?selected=1629004" data-rank="">1.8</td><td data-rankings="/nba_stats/rankings/players/2024-25/Games/?selected=1629004" data-rank="357">38</td>
+</tr>
+      
+      <tr data-span="2023-24"><th>2023-24</th><td>BOS</td><td data-rankings="/nba_stats/rankings/players/2023-24/PTS/?selected=1629004" data-rank="">4.0</td><td data-rankings="/nba_stats/rankings/players/2023-24/REB/?selected=1629004" data-rank="">1.2</td><td data-rankings="/nba_stats/rankings/players/2023-24/AST/?selected=1629004" data-rank="">0.9</td><td data-rankings="/nba_stats/rankings/players/2023-24/STL/?selected=1629004" data-rank="">0.3</td><td data-rankings="/nba_stats/rankings/players/2023-24/BLK/?selected=1629004" data-rank="">0.0</td><td data-rankings="/nba_stats/rankings/players/2023-24/TOV/?selected=1629004" data-rank="">0.3</td><td data-rankings="/nba_stats/rankings/players/2023-24/DRTG/?selected=1629004" data-rank="">103.4</td><td data-rankings="/nba_stats/rankings/players/2023-24/OPP%20PAINT/?selected=1629004" data-rank="">9.8</td><td data-rankings="/nba_stats/rankings/players/2023-24/+/-/?selected=1629004" data-rank="">+3.6</td><td data-rankings="/nba_stats/rankings/players/2023-24/MIN/?selected=1629004" data-rank="">10.1</td><td data-rankings="/nba_stats/rankings/players/2023-24/FGM/?selected=1629004" data-rank="">1.4</td><td data-rankings="/nba_stats/rankings/players/2023-24/FGA/?selected=1629004" data-rank="">3.3</td><td data-rankings="/nba_stats/rankings/players/2023-24/FG%25/?selected=1629004" data-rank="">41.6</td><td data-rankings="/nba_stats/rankings/players/2023-24/3PM/?selected=1629004" data-rank="">1.0</td><td data-rankings="/nba_stats/rankings/players/2023-24/3PA/?selected=1629004" data-rank="">2.6</td><td data-rankings="/nba_stats/rankings/players/2023-24/3P%25/?selected=1629004" data-rank="">38.9</td><td data-rankings="/nba_stats/rankings/players/2023-24/FTM/?selected=1629004" data-rank="">0.1</td><td data-rankings="/nba_stats/rankings/players/2023-24/FTA/?selected=1629004" data-rank="">0.2</td><td data-rankings="/nba_stats/rankings/players/2023-24/FT%25/?selected=1629004" data-rank="">66.7</td><td data-rankings="/nba_stats/rankings/players/2023-24/OREB/?selected=1629004" data-rank="">0.3</td><td data-rankings="/nba_stats/rankings/players/2023-24/DREB/?selected=1629004" data-rank="">1.0</td><td data-rankings="/nba_stats/rankings/players/2023-24/Games/?selected=1629004" data-rank="346">41</td>
+</tr>
+      
+      <tr data-span="2022-23"><th>2022-23</th><td>Total</td><td data-rankings="/nba_stats/rankings/players/2022-23/PTS/?selected=1629004" data-rank="">6.9</td><td data-rankings="/nba_stats/rankings/players/2022-23/REB/?selected=1629004" data-rank="">1.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/AST/?selected=1629004" data-rank="">1.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/STL/?selected=1629004" data-rank="">0.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/BLK/?selected=1629004" data-rank="">0.1</td><td data-rankings="/nba_stats/rankings/players/2022-23/TOV/?selected=1629004" data-rank="">0.8</td><td data-rankings="/nba_stats/rankings/players/2022-23/DRTG/?selected=1629004" data-rank="">108.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/OPP%20PAINT/?selected=1629004" data-rank="">16.9</td><td data-rankings="/nba_stats/rankings/players/2022-23/+/-/?selected=1629004" data-rank="">+0.6</td><td data-rankings="/nba_stats/rankings/players/2022-23/MIN/?selected=1629004" data-rank="">14.6</td><td data-rankings="/nba_stats/rankings/players/2022-23/FGM/?selected=1629004" data-rank="">2.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/FGA/?selected=1629004" data-rank="">5.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/FG%25/?selected=1629004" data-rank="">44.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/3PM/?selected=1629004" data-rank="">1.3</td><td data-rankings="/nba_stats/rankings/players/2022-23/3PA/?selected=1629004" data-rank="">3.1</td><td data-rankings="/nba_stats/rankings/players/2022-23/3P%25/?selected=1629004" data-rank="">42.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/FTM/?selected=1629004" data-rank="">0.8</td><td data-rankings="/nba_stats/rankings/players/2022-23/FTA/?selected=1629004" data-rank="">1.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/FT%25/?selected=1629004" data-rank="">66.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/OREB/?selected=1629004" data-rank="">0.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/DREB/?selected=1629004" data-rank="">1.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/Games/?selected=1629004" data-rank="392">32</td>
+</tr>
+      
+      <tr><th>2022-23</th><td>CHA</td><td data-rankings="/nba_stats/rankings/players/2022-23/PTS/?selected=1629004">10.6</td><td data-rankings="/nba_stats/rankings/players/2022-23/REB/?selected=1629004">2.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/AST/?selected=1629004">2.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/STL/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/BLK/?selected=1629004">0.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/TOV/?selected=1629004">1.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/DRTG/?selected=1629004">111.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/OPP%20PAINT/?selected=1629004">27.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/+/-/?selected=1629004">+0.0</td><td data-rankings="/nba_stats/rankings/players/2022-23/MIN/?selected=1629004">22.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/FGM/?selected=1629004">3.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/FGA/?selected=1629004">8.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/FG%25/?selected=1629004">44.1</td><td data-rankings="/nba_stats/rankings/players/2022-23/3PM/?selected=1629004">1.9</td><td data-rankings="/nba_stats/rankings/players/2022-23/3PA/?selected=1629004">4.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/3P%25/?selected=1629004">40.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/FTM/?selected=1629004">1.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/FTA/?selected=1629004">1.8</td><td data-rankings="/nba_stats/rankings/players/2022-23/FT%25/?selected=1629004">67.6</td><td data-rankings="/nba_stats/rankings/players/2022-23/OREB/?selected=1629004">0.8</td><td data-rankings="/nba_stats/rankings/players/2022-23/DREB/?selected=1629004">1.6</td><td data-rankings="/nba_stats/rankings/players/2022-23/Games/?selected=1629004">19</td>
+</tr>
+      
+      <tr><th>2022-23</th><td>NYK</td><td data-rankings="/nba_stats/rankings/players/2022-23/PTS/?selected=1629004">1.6</td><td data-rankings="/nba_stats/rankings/players/2022-23/REB/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/AST/?selected=1629004">0.1</td><td data-rankings="/nba_stats/rankings/players/2022-23/STL/?selected=1629004">0.1</td><td data-rankings="/nba_stats/rankings/players/2022-23/BLK/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2022-23/TOV/?selected=1629004">0.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/DRTG/?selected=1629004">77.9</td><td data-rankings="/nba_stats/rankings/players/2022-23/OPP%20PAINT/?selected=1629004">1.7</td><td data-rankings="/nba_stats/rankings/players/2022-23/+/-/?selected=1629004">+1.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/MIN/?selected=1629004">3.1</td><td data-rankings="/nba_stats/rankings/players/2022-23/FGM/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/FGA/?selected=1629004">0.9</td><td data-rankings="/nba_stats/rankings/players/2022-23/FG%25/?selected=1629004">50.0</td><td data-rankings="/nba_stats/rankings/players/2022-23/3PM/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/3PA/?selected=1629004">0.8</td><td data-rankings="/nba_stats/rankings/players/2022-23/3P%25/?selected=1629004">60.0</td><td data-rankings="/nba_stats/rankings/players/2022-23/FTM/?selected=1629004">0.2</td><td data-rankings="/nba_stats/rankings/players/2022-23/FTA/?selected=1629004">0.4</td><td data-rankings="/nba_stats/rankings/players/2022-23/FT%25/?selected=1629004">60.0</td><td data-rankings="/nba_stats/rankings/players/2022-23/OREB/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2022-23/DREB/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2022-23/Games/?selected=1629004">13</td>
+</tr>
+      
+      <tr data-span="2021-22"><th>2021-22</th><td>TOR</td><td data-rankings="/nba_stats/rankings/players/2021-22/PTS/?selected=1629004" data-rank="316">4.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/REB/?selected=1629004" data-rank="334">1.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/AST/?selected=1629004" data-rank="305">0.8</td><td data-rankings="/nba_stats/rankings/players/2021-22/STL/?selected=1629004" data-rank="232">0.5</td><td data-rankings="/nba_stats/rankings/players/2021-22/BLK/?selected=1629004" data-rank="298">0.1</td><td data-rankings="/nba_stats/rankings/players/2021-22/TOV/?selected=1629004" data-rank="">0.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/DRTG/?selected=1629004" data-rank="">109.5</td><td data-rankings="/nba_stats/rankings/players/2021-22/OPP%20PAINT/?selected=1629004" data-rank="">11.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/+/-/?selected=1629004" data-rank="253">-1.4</td><td data-rankings="/nba_stats/rankings/players/2021-22/MIN/?selected=1629004" data-rank="327">12.8</td><td data-rankings="/nba_stats/rankings/players/2021-22/FGM/?selected=1629004" data-rank="321">1.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/FGA/?selected=1629004" data-rank="305">4.2</td><td data-rankings="/nba_stats/rankings/players/2021-22/FG%25/?selected=1629004" data-rank="">38.9</td><td data-rankings="/nba_stats/rankings/players/2021-22/3PM/?selected=1629004" data-rank="231">0.7</td><td data-rankings="/nba_stats/rankings/players/2021-22/3PA/?selected=1629004" data-rank="219">2.4</td><td data-rankings="/nba_stats/rankings/players/2021-22/3P%25/?selected=1629004" data-rank="">30.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/FTM/?selected=1629004" data-rank="283">0.6</td><td data-rankings="/nba_stats/rankings/players/2021-22/FTA/?selected=1629004" data-rank="302">0.7</td><td data-rankings="/nba_stats/rankings/players/2021-22/FT%25/?selected=1629004" data-rank="">86.5</td><td data-rankings="/nba_stats/rankings/players/2021-22/OREB/?selected=1629004" data-rank="266">0.4</td><td data-rankings="/nba_stats/rankings/players/2021-22/DREB/?selected=1629004" data-rank="325">1.3</td><td data-rankings="/nba_stats/rankings/players/2021-22/Games/?selected=1629004" data-rank="234">56</td>
+</tr>
+      
+      <tr data-span="2020-21"><th>2020-21</th><td>Total</td><td data-rankings="/nba_stats/rankings/players/2020-21/PTS/?selected=1629004" data-rank="201">8.5</td><td data-rankings="/nba_stats/rankings/players/2020-21/REB/?selected=1629004" data-rank="271">2.5</td><td data-rankings="/nba_stats/rankings/players/2020-21/AST/?selected=1629004" data-rank="184">1.7</td><td data-rankings="/nba_stats/rankings/players/2020-21/STL/?selected=1629004" data-rank="123">0.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/BLK/?selected=1629004" data-rank="230">0.2</td><td data-rankings="/nba_stats/rankings/players/2020-21/TOV/?selected=1629004" data-rank="67">1.3</td><td data-rankings="/nba_stats/rankings/players/2020-21/DRTG/?selected=1629004" data-rank="113">112.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/OPP%20PAINT/?selected=1629004" data-rank="12">20.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/+/-/?selected=1629004" data-rank="319">-3.5</td><td data-rankings="/nba_stats/rankings/players/2020-21/MIN/?selected=1629004" data-rank="227">20.1</td><td data-rankings="/nba_stats/rankings/players/2020-21/FGM/?selected=1629004" data-rank="196">3.2</td><td data-rankings="/nba_stats/rankings/players/2020-21/FGA/?selected=1629004" data-rank="170">7.7</td><td data-rankings="/nba_stats/rankings/players/2020-21/FG%25/?selected=1629004" data-rank="">41.1</td><td data-rankings="/nba_stats/rankings/players/2020-21/3PM/?selected=1629004" data-rank="117">1.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/3PA/?selected=1629004" data-rank="97">4.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/3P%25/?selected=1629004" data-rank="141">33.4</td><td data-rankings="/nba_stats/rankings/players/2020-21/FTM/?selected=1629004" data-rank="279">0.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/FTA/?selected=1629004" data-rank="282">0.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/FT%25/?selected=1629004" data-rank="">76.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/OREB/?selected=1629004" data-rank="251">0.4</td><td data-rankings="/nba_stats/rankings/players/2020-21/DREB/?selected=1629004" data-rank="260">2.1</td><td data-rankings="/nba_stats/rankings/players/2020-21/Games/?selected=1629004" data-rank="70">66</td>
+</tr>
+      
+      <tr><th>2020-21</th><td>OKC</td><td data-rankings="/nba_stats/rankings/players/2020-21/PTS/?selected=1629004">10.3</td><td data-rankings="/nba_stats/rankings/players/2020-21/REB/?selected=1629004">3.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/AST/?selected=1629004">1.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/STL/?selected=1629004">0.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/BLK/?selected=1629004">0.2</td><td data-rankings="/nba_stats/rankings/players/2020-21/TOV/?selected=1629004">1.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/DRTG/?selected=1629004">113.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/OPP%20PAINT/?selected=1629004">23.4</td><td data-rankings="/nba_stats/rankings/players/2020-21/+/-/?selected=1629004">-6.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/MIN/?selected=1629004">23.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/FGM/?selected=1629004">4.1</td><td data-rankings="/nba_stats/rankings/players/2020-21/FGA/?selected=1629004">9.4</td><td data-rankings="/nba_stats/rankings/players/2020-21/FG%25/?selected=1629004">43.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/3PM/?selected=1629004">1.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/3PA/?selected=1629004">4.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/3P%25/?selected=1629004">33.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/FTM/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2020-21/FTA/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2020-21/FT%25/?selected=1629004">70.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/OREB/?selected=1629004">0.4</td><td data-rankings="/nba_stats/rankings/players/2020-21/DREB/?selected=1629004">2.5</td><td data-rankings="/nba_stats/rankings/players/2020-21/Games/?selected=1629004">30</td>
+</tr>
+      
+      <tr><th>2020-21</th><td>DET</td><td data-rankings="/nba_stats/rankings/players/2020-21/PTS/?selected=1629004">6.9</td><td data-rankings="/nba_stats/rankings/players/2020-21/REB/?selected=1629004">2.1</td><td data-rankings="/nba_stats/rankings/players/2020-21/AST/?selected=1629004">1.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/STL/?selected=1629004">0.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/BLK/?selected=1629004">0.2</td><td data-rankings="/nba_stats/rankings/players/2020-21/TOV/?selected=1629004">1.1</td><td data-rankings="/nba_stats/rankings/players/2020-21/DRTG/?selected=1629004">110.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/OPP%20PAINT/?selected=1629004">18.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/+/-/?selected=1629004">-0.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/MIN/?selected=1629004">17.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/FGM/?selected=1629004">2.3</td><td data-rankings="/nba_stats/rankings/players/2020-21/FGA/?selected=1629004">6.2</td><td data-rankings="/nba_stats/rankings/players/2020-21/FG%25/?selected=1629004">37.7</td><td data-rankings="/nba_stats/rankings/players/2020-21/3PM/?selected=1629004">1.6</td><td data-rankings="/nba_stats/rankings/players/2020-21/3PA/?selected=1629004">4.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/3P%25/?selected=1629004">33.3</td><td data-rankings="/nba_stats/rankings/players/2020-21/FTM/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2020-21/FTA/?selected=1629004">0.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/FT%25/?selected=1629004">80.0</td><td data-rankings="/nba_stats/rankings/players/2020-21/OREB/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2020-21/DREB/?selected=1629004">1.8</td><td data-rankings="/nba_stats/rankings/players/2020-21/Games/?selected=1629004">36</td>
+</tr>
+      
+      <tr data-span="2019-20"><th>2019-20</th><td>DET</td><td data-rankings="/nba_stats/rankings/players/2019-20/PTS/?selected=1629004" data-rank="183">9.0</td><td data-rankings="/nba_stats/rankings/players/2019-20/REB/?selected=1629004" data-rank="299">1.9</td><td data-rankings="/nba_stats/rankings/players/2019-20/AST/?selected=1629004" data-rank="138">1.9</td><td data-rankings="/nba_stats/rankings/players/2019-20/STL/?selected=1629004" data-rank="155">0.7</td><td data-rankings="/nba_stats/rankings/players/2019-20/BLK/?selected=1629004" data-rank="276">0.1</td><td data-rankings="/nba_stats/rankings/players/2019-20/TOV/?selected=1629004" data-rank="">1.1</td><td data-rankings="/nba_stats/rankings/players/2019-20/DRTG/?selected=1629004" data-rank="">109.2</td><td data-rankings="/nba_stats/rankings/players/2019-20/OPP%20PAINT/?selected=1629004" data-rank="">23.7</td><td data-rankings="/nba_stats/rankings/players/2019-20/+/-/?selected=1629004" data-rank="155">-0.1</td><td data-rankings="/nba_stats/rankings/players/2019-20/MIN/?selected=1629004" data-rank="186">22.6</td><td data-rankings="/nba_stats/rankings/players/2019-20/FGM/?selected=1629004" data-rank="200">3.0</td><td data-rankings="/nba_stats/rankings/players/2019-20/FGA/?selected=1629004" data-rank="181">7.2</td><td data-rankings="/nba_stats/rankings/players/2019-20/FG%25/?selected=1629004" data-rank="">41.0</td><td data-rankings="/nba_stats/rankings/players/2019-20/3PM/?selected=1629004" data-rank="48">2.1</td><td data-rankings="/nba_stats/rankings/players/2019-20/3PA/?selected=1629004" data-rank="66">5.1</td><td data-rankings="/nba_stats/rankings/players/2019-20/3P%25/?selected=1629004" data-rank="21">40.4</td><td data-rankings="/nba_stats/rankings/players/2019-20/FTM/?selected=1629004" data-rank="208">1.0</td><td data-rankings="/nba_stats/rankings/players/2019-20/FTA/?selected=1629004" data-rank="210">1.3</td><td data-rankings="/nba_stats/rankings/players/2019-20/FT%25/?selected=1629004" data-rank="">81.4</td><td data-rankings="/nba_stats/rankings/players/2019-20/OREB/?selected=1629004" data-rank="282">0.3</td><td data-rankings="/nba_stats/rankings/players/2019-20/DREB/?selected=1629004" data-rank="295">1.6</td><td data-rankings="/nba_stats/rankings/players/2019-20/Games/?selected=1629004" data-rank="206">56</td>
+</tr>
+      
+      <tr data-span="2018-19"><th>2018-19</th><td>Total</td><td data-rankings="/nba_stats/rankings/players/2018-19/PTS/?selected=1629004" data-rank="342">3.2</td><td data-rankings="/nba_stats/rankings/players/2018-19/REB/?selected=1629004" data-rank="349">0.9</td><td data-rankings="/nba_stats/rankings/players/2018-19/AST/?selected=1629004" data-rank="286">0.9</td><td data-rankings="/nba_stats/rankings/players/2018-19/STL/?selected=1629004" data-rank="300">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/BLK/?selected=1629004" data-rank="339">0.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/TOV/?selected=1629004" data-rank="">0.5</td><td data-rankings="/nba_stats/rankings/players/2018-19/DRTG/?selected=1629004" data-rank="">105.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/OPP%20PAINT/?selected=1629004" data-rank="">10.5</td><td data-rankings="/nba_stats/rankings/players/2018-19/+/-/?selected=1629004" data-rank="181">-0.2</td><td data-rankings="/nba_stats/rankings/players/2018-19/MIN/?selected=1629004" data-rank="337">10.5</td><td data-rankings="/nba_stats/rankings/players/2018-19/FGM/?selected=1629004" data-rank="343">1.1</td><td data-rankings="/nba_stats/rankings/players/2018-19/FGA/?selected=1629004" data-rank="325">3.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/FG%25/?selected=1629004" data-rank="">32.9</td><td data-rankings="/nba_stats/rankings/players/2018-19/3PM/?selected=1629004" data-rank="223">0.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/3PA/?selected=1629004" data-rank="230">2.1</td><td data-rankings="/nba_stats/rankings/players/2018-19/3P%25/?selected=1629004" data-rank="">32.6</td><td data-rankings="/nba_stats/rankings/players/2018-19/FTM/?selected=1629004" data-rank="338">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/FTA/?selected=1629004" data-rank="331">0.5</td><td data-rankings="/nba_stats/rankings/players/2018-19/FT%25/?selected=1629004" data-rank="">60.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/OREB/?selected=1629004" data-rank="321">0.2</td><td data-rankings="/nba_stats/rankings/players/2018-19/DREB/?selected=1629004" data-rank="350">0.6</td><td data-rankings="/nba_stats/rankings/players/2018-19/Games/?selected=1629004" data-rank="341">42</td>
+</tr>
+      
+      <tr><th>2018-19</th><td>DET</td><td data-rankings="/nba_stats/rankings/players/2018-19/PTS/?selected=1629004">2.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/REB/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/AST/?selected=1629004">1.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/STL/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/BLK/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/TOV/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/DRTG/?selected=1629004">112.2</td><td data-rankings="/nba_stats/rankings/players/2018-19/OPP%20PAINT/?selected=1629004">6.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/+/-/?selected=1629004">-4.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/MIN/?selected=1629004">6.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/FGM/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/FGA/?selected=1629004">2.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/FG%25/?selected=1629004">25.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/3PM/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/3PA/?selected=1629004">1.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/3P%25/?selected=1629004">50.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/FTM/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/FTA/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/FT%25/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/OREB/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/DREB/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/Games/?selected=1629004">3</td>
+</tr>
+      
+      <tr><th>2018-19</th><td>LAL</td><td data-rankings="/nba_stats/rankings/players/2018-19/PTS/?selected=1629004">3.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/REB/?selected=1629004">0.9</td><td data-rankings="/nba_stats/rankings/players/2018-19/AST/?selected=1629004">0.8</td><td data-rankings="/nba_stats/rankings/players/2018-19/STL/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/BLK/?selected=1629004">0.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/TOV/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2018-19/DRTG/?selected=1629004">105.4</td><td data-rankings="/nba_stats/rankings/players/2018-19/OPP%20PAINT/?selected=1629004">10.8</td><td data-rankings="/nba_stats/rankings/players/2018-19/+/-/?selected=1629004">+0.1</td><td data-rankings="/nba_stats/rankings/players/2018-19/MIN/?selected=1629004">10.8</td><td data-rankings="/nba_stats/rankings/players/2018-19/FGM/?selected=1629004">1.1</td><td data-rankings="/nba_stats/rankings/players/2018-19/FGA/?selected=1629004">3.4</td><td data-rankings="/nba_stats/rankings/players/2018-19/FG%25/?selected=1629004">33.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/3PM/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/3PA/?selected=1629004">2.2</td><td data-rankings="/nba_stats/rankings/players/2018-19/3P%25/?selected=1629004">31.8</td><td data-rankings="/nba_stats/rankings/players/2018-19/FTM/?selected=1629004">0.3</td><td data-rankings="/nba_stats/rankings/players/2018-19/FTA/?selected=1629004">0.5</td><td data-rankings="/nba_stats/rankings/players/2018-19/FT%25/?selected=1629004">60.0</td><td data-rankings="/nba_stats/rankings/players/2018-19/OREB/?selected=1629004">0.2</td><td data-rankings="/nba_stats/rankings/players/2018-19/DREB/?selected=1629004">0.7</td><td data-rankings="/nba_stats/rankings/players/2018-19/Games/?selected=1629004">39</td>
+</tr>
+      
+    </tbody>
+    <tbody hidden>
+      
+      <tr data-span="2021-22-playoffs"><th>2021-22 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/PTS/?selected=1629004" data-rank="188">0.3</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/REB/?selected=1629004" data-rank="185">0.3</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/AST/?selected=1629004" data-rank="180">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/STL/?selected=1629004" data-rank="168">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/BLK/?selected=1629004" data-rank="146">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/TOV/?selected=1629004" data-rank="">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/DRTG/?selected=1629004" data-rank="">153.8</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/OPP%20PAINT/?selected=1629004" data-rank="">2.7</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/+/-/?selected=1629004" data-rank="144">-3.7</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/MIN/?selected=1629004" data-rank="192">1.6</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/FGM/?selected=1629004" data-rank="189">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/FGA/?selected=1629004" data-rank="182">0.7</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/FG%25/?selected=1629004" data-rank="">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/3PM/?selected=1629004" data-rank="157">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/3PA/?selected=1629004" data-rank="141">0.7</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/3P%25/?selected=1629004" data-rank="">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/FTM/?selected=1629004" data-rank="135">0.3</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/FTA/?selected=1629004" data-rank="149">0.3</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/FT%25/?selected=1629004" data-rank="">100.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/OREB/?selected=1629004" data-rank="174">0.0</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/DREB/?selected=1629004" data-rank="181">0.3</td><td data-rankings="/nba_stats/rankings/players/2021-22-playoffs/Games/?selected=1629004" data-rank="188">3</td>
+</tr>
+      
+      <tr data-span="2023-24-playoffs"><th>2023-24 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/PTS/?selected=1629004" data-rank="170">1.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/REB/?selected=1629004" data-rank="179">0.6</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/AST/?selected=1629004" data-rank="173">0.1</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/STL/?selected=1629004" data-rank="149">0.1</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/BLK/?selected=1629004" data-rank="137">0.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/TOV/?selected=1629004" data-rank="">0.3</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/DRTG/?selected=1629004" data-rank="">98.4</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/OPP%20PAINT/?selected=1629004" data-rank="">2.8</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/+/-/?selected=1629004" data-rank="102">-1.1</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/MIN/?selected=1629004" data-rank="170">4.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/FGM/?selected=1629004" data-rank="166">0.4</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/FGA/?selected=1629004" data-rank="156">1.5</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/FG%25/?selected=1629004" data-rank="">25.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/3PM/?selected=1629004" data-rank="118">0.3</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/3PA/?selected=1629004" data-rank="129">1.1</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/3P%25/?selected=1629004" data-rank="">22.2</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/FTM/?selected=1629004" data-rank="156">0.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/FTA/?selected=1629004" data-rank="157">0.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/FT%25/?selected=1629004" data-rank="">0.0</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/OREB/?selected=1629004" data-rank="156">0.1</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/DREB/?selected=1629004" data-rank="174">0.5</td><td data-rankings="/nba_stats/rankings/players/2023-24-playoffs/Games/?selected=1629004" data-rank="78">8</td>
+</tr>
+      
+    </tbody>
+    <tfoot>
+      
+      <tr data-span="last-5"><th>Last 5 games</th><td></td><td data-rankings="/nba_stats/rankings/players/last-5/PTS/?selected=1629004" data-rank="196">9.6</td><td data-rankings="/nba_stats/rankings/players/last-5/REB/?selected=1629004" data-rank="270">2.6</td><td data-rankings="/nba_stats/rankings/players/last-5/AST/?selected=1629004" data-rank="184">2.0</td><td data-rankings="/nba_stats/rankings/players/last-5/STL/?selected=1629004" data-rank="269">0.4</td><td data-rankings="/nba_stats/rankings/players/last-5/BLK/?selected=1629004" data-rank="92">0.6</td><td data-rankings="/nba_stats/rankings/players/last-5/TOV/?selected=1629004" data-rank="17">0.6</td><td data-rankings="/nba_stats/rankings/players/last-5/DRTG/?selected=1629004" data-rank="183">116.8</td><td>–</td><td data-rankings="/nba_stats/rankings/players/last-5/+/-/?selected=1629004" data-rank="118">+3.2</td><td data-rankings="/nba_stats/rankings/players/last-5/MIN/?selected=1629004" data-rank="190">23.9</td><td data-rankings="/nba_stats/rankings/players/last-5/FGM/?selected=1629004" data-rank="211">3.2</td><td data-rankings="/nba_stats/rankings/players/last-5/FGA/?selected=1629004" data-rank="245">5.8</td><td data-rankings="/nba_stats/rankings/players/last-5/FG%25/?selected=1629004" data-rank="">55.2</td><td data-rankings="/nba_stats/rankings/players/last-5/3PM/?selected=1629004" data-rank="30">2.8</td><td data-rankings="/nba_stats/rankings/players/last-5/3PA/?selected=1629004" data-rank="118">4.6</td><td data-rankings="/nba_stats/rankings/players/last-5/3P%25/?selected=1629004" data-rank="7">60.9</td><td data-rankings="/nba_stats/rankings/players/last-5/FTM/?selected=1629004" data-rank="313">0.4</td><td data-rankings="/nba_stats/rankings/players/last-5/FTA/?selected=1629004" data-rank="360">0.4</td><td data-rankings="/nba_stats/rankings/players/last-5/FT%25/?selected=1629004" data-rank="">100.0</td><td data-rankings="/nba_stats/rankings/players/last-5/OREB/?selected=1629004" data-rank="198">0.8</td><td data-rankings="/nba_stats/rankings/players/last-5/DREB/?selected=1629004" data-rank="280">1.8</td><td>5</td>
+</tr>
+      
+      <tr data-span="last-10"><th>Last 10 games</th><td></td><td data-rankings="/nba_stats/rankings/players/last-10/PTS/?selected=1629004" data-rank="206">9.0</td><td data-rankings="/nba_stats/rankings/players/last-10/REB/?selected=1629004" data-rank="364">1.7</td><td data-rankings="/nba_stats/rankings/players/last-10/AST/?selected=1629004" data-rank="243">1.5</td><td data-rankings="/nba_stats/rankings/players/last-10/STL/?selected=1629004" data-rank="294">0.4</td><td data-rankings="/nba_stats/rankings/players/last-10/BLK/?selected=1629004" data-rank="146">0.4</td><td data-rankings="/nba_stats/rankings/players/last-10/TOV/?selected=1629004" data-rank="7">0.5</td><td data-rankings="/nba_stats/rankings/players/last-10/DRTG/?selected=1629004" data-rank="206">118.8</td><td>–</td><td data-rankings="/nba_stats/rankings/players/last-10/+/-/?selected=1629004" data-rank="203">+0.0</td><td data-rankings="/nba_stats/rankings/players/last-10/MIN/?selected=1629004" data-rank="195">22.9</td><td data-rankings="/nba_stats/rankings/players/last-10/FGM/?selected=1629004" data-rank="214">3.0</td><td data-rankings="/nba_stats/rankings/players/last-10/FGA/?selected=1629004" data-rank="232">6.1</td><td data-rankings="/nba_stats/rankings/players/last-10/FG%25/?selected=1629004" data-rank="">49.2</td><td data-rankings="/nba_stats/rankings/players/last-10/3PM/?selected=1629004" data-rank="49">2.4</td><td data-rankings="/nba_stats/rankings/players/last-10/3PA/?selected=1629004" data-rank="112">4.7</td><td data-rankings="/nba_stats/rankings/players/last-10/3P%25/?selected=1629004" data-rank="12">51.1</td><td data-rankings="/nba_stats/rankings/players/last-10/FTM/?selected=1629004" data-rank="297">0.6</td><td data-rankings="/nba_stats/rankings/players/last-10/FTA/?selected=1629004" data-rank="304">0.8</td><td data-rankings="/nba_stats/rankings/players/last-10/FT%25/?selected=1629004" data-rank="">75.0</td><td data-rankings="/nba_stats/rankings/players/last-10/OREB/?selected=1629004" data-rank="335">0.4</td><td data-rankings="/nba_stats/rankings/players/last-10/DREB/?selected=1629004" data-rank="347">1.3</td><td>10</td>
+</tr>
+      
+      <tr data-span="last-20"><th>Last 20 games</th><td></td><td data-rankings="/nba_stats/rankings/players/last-20/PTS/?selected=1629004" data-rank="194">9.2</td><td data-rankings="/nba_stats/rankings/players/last-20/REB/?selected=1629004" data-rank="288">2.4</td><td data-rankings="/nba_stats/rankings/players/last-20/AST/?selected=1629004" data-rank="183">2.0</td><td data-rankings="/nba_stats/rankings/players/last-20/STL/?selected=1629004" data-rank="289">0.4</td><td data-rankings="/nba_stats/rankings/players/last-20/BLK/?selected=1629004" data-rank="257">0.2</td><td data-rankings="/nba_stats/rankings/players/last-20/TOV/?selected=1629004" data-rank="47">1.0</td><td data-rankings="/nba_stats/rankings/players/last-20/DRTG/?selected=1629004" data-rank="166">114.9</td><td>–</td><td data-rankings="/nba_stats/rankings/players/last-20/+/-/?selected=1629004" data-rank="172">+0.5</td><td data-rankings="/nba_stats/rankings/players/last-20/MIN/?selected=1629004" data-rank="187">22.8</td><td data-rankings="/nba_stats/rankings/players/last-20/FGM/?selected=1629004" data-rank="205">3.0</td><td data-rankings="/nba_stats/rankings/players/last-20/FGA/?selected=1629004" data-rank="209">6.5</td><td data-rankings="/nba_stats/rankings/players/last-20/FG%25/?selected=1629004" data-rank="">46.2</td><td data-rankings="/nba_stats/rankings/players/last-20/3PM/?selected=1629004" data-rank="51">2.4</td><td data-rankings="/nba_stats/rankings/players/last-20/3PA/?selected=1629004" data-rank="102">4.9</td><td data-rankings="/nba_stats/rankings/players/last-20/3P%25/?selected=1629004" data-rank="3">48.0</td><td data-rankings="/nba_stats/rankings/players/last-20/FTM/?selected=1629004" data-rank="234">0.8</td><td data-rankings="/nba_stats/rankings/players/last-20/FTA/?selected=1629004" data-rank="269">0.9</td><td data-rankings="/nba_stats/rankings/players/last-20/FT%25/?selected=1629004" data-rank="">84.2</td><td data-rankings="/nba_stats/rankings/players/last-20/OREB/?selected=1629004" data-rank="306">0.5</td><td data-rankings="/nba_stats/rankings/players/last-20/DREB/?selected=1629004" data-rank="274">1.9</td><td>20</td>
+</tr>
+      
+      <tr data-span="career"><th>Career</th><td></td><td data-rankings="/nba_stats/rankings/players/career/PTS/?selected=1629004" data-rank="1123">7.0</td><td data-rankings="/nba_stats/rankings/players/career/REB/?selected=1629004" data-rank="1320">1.9</td><td data-rankings="/nba_stats/rankings/players/career/AST/?selected=1629004" data-rank="901">1.5</td><td data-rankings="/nba_stats/rankings/players/career/STL/?selected=1629004" data-rank="992">0.5</td><td data-rankings="/nba_stats/rankings/players/career/BLK/?selected=1629004" data-rank="1074">0.1</td><td data-rankings="/nba_stats/rankings/players/career/TOV/?selected=1629004" data-rank="">0.9</td><td data-rankings="/nba_stats/rankings/players/career/DRTG/?selected=1629004" data-rank="">111.9</td><td data-rankings="/nba_stats/rankings/players/career/OPP%20PAINT/?selected=1629004" data-rank="">17.9</td><td data-rankings="/nba_stats/rankings/players/career/+/-/?selected=1629004" data-rank="648">-0.9</td><td data-rankings="/nba_stats/rankings/players/career/MIN/?selected=1629004" data-rank="1285">17.4</td><td data-rankings="/nba_stats/rankings/players/career/FGM/?selected=1629004" data-rank="1175">2.5</td><td data-rankings="/nba_stats/rankings/players/career/FGA/?selected=1629004" data-rank="1109">5.9</td><td data-rankings="/nba_stats/rankings/players/career/FG%25/?selected=1629004" data-rank="">41.4</td><td data-rankings="/nba_stats/rankings/players/career/3PM/?selected=1629004" data-rank="135">1.5</td><td data-rankings="/nba_stats/rankings/players/career/3PA/?selected=1629004" data-rank="162">3.9</td><td data-rankings="/nba_stats/rankings/players/career/3P%25/?selected=1629004" data-rank="236">37.2</td><td data-rankings="/nba_stats/rankings/players/career/FTM/?selected=1629004" data-rank="1350">0.6</td><td data-rankings="/nba_stats/rankings/players/career/FTA/?selected=1629004" data-rank="1361">0.8</td><td data-rankings="/nba_stats/rankings/players/career/FT%25/?selected=1629004" data-rank="">78.0</td><td data-rankings="/nba_stats/rankings/players/career/OREB/?selected=1629004" data-rank="1135">0.4</td><td data-rankings="/nba_stats/rankings/players/career/DREB/?selected=1629004" data-rank="1172">1.5</td><td data-rankings="/nba_stats/rankings/players/career/Games/?selected=1629004" data-rank="1395">410</td>
+</tr>
+      
+    </tfoot>
+  </table>
+</div>
+
+</section>
+<script src="/nba_stats/static/spans.js?v=397d442e" type="module"></script>
+
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

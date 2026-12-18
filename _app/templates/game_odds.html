@@ -1,0 +1,39 @@
+{% extends "game_tabs.html" %}
+{% from "compare.html" import bars, side_by_side %}
+
+{# As they stood before tip-off. #}
+{% block tab %}
+{% if game.predictions %}
+<section class="player-section">
+  <h2>Chance to win</h2>
+  {% if game.started %}<p class="section-note">From before the game.</p>{% endif %}
+  {{ bars(game.teams, game.predictions) }}
+</section>
+{% endif %}
+
+{% if game.odds %}
+<section class="player-section">
+  <h2>Betting odds</h2>
+  {{ side_by_side(game.teams, game.odds) }}
+  {% if game.total %}
+  <dl class="facts">
+    <div><dt>Total points expected</dt><dd>{{ "%g"|format(game.total) }}</dd></div>
+    {% if game.first_total %}<div><dt>Total when the odds came out</dt><dd>{{ "%g"|format(game.first_total) }}</dd></div>{% endif %}
+  </dl>
+  {% endif %}
+</section>
+
+<section class="player-section">
+  <h2>What these mean</h2>
+  <dl class="facts">
+    <div><dt>Spread</dt><dd>-5.5 means expected to win by 5.5 points</dd></div>
+    <div><dt>Opening spread</dt><dd>The spread when the odds came out</dd></div>
+    <div><dt>Moneyline</dt><dd>-150: bet $150 to win $100. +150: bet $100 to win $150</dd></div>
+  </dl>
+</section>
+{% elif game.predictions %}
+<p class="section-note games-note">Betting odds usually come out the day of the game.</p>
+{% else %}
+<p>There are no predictions for this game. They show up in the week before a game.</p>
+{% endif %}
+{% endblock %}

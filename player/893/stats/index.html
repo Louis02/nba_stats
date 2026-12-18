@@ -1,0 +1,648 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Michael Jordan · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=822a0e3d">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  
+
+<a class="back" href="/nba_stats/">‹ All teams</a>
+
+
+  <header class="page-header">
+    <h1>Michael Jordan</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+<div class="player-summary">
+  <img src="https://cdn.nba.com/headshots/nba/latest/260x190/893.png" alt="">
+  <p>
+    <strong>No team</strong>
+    
+    <span class="player-position">Guard</span>
+  </p>
+</div>
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/player/893/">Profile</a>
+  
+  <a href="/nba_stats/player/893/stats/" aria-current="page">Stats</a>
+  
+</nav>
+
+
+
+
+
+
+<section class="player-section">
+  <h2>Averages</h2>
+  
+<form class="day-picker">
+  <select id="span" aria-label="Season, playoffs or last games" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/player/893/stats/#2002-03" selected>2002-03 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#career">Career</option>
+    
+    <option value="/nba_stats/player/893/stats/#2001-02">2001-02 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1997-98">1997-98 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1997-98-playoffs">1997-98 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1996-97">1996-97 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1996-97-playoffs">1996-97 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1995-96">1995-96 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1995-96-playoffs">1995-96 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1994-95">1994-95 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1994-95-playoffs">1994-95 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1992-93">1992-93 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1992-93-playoffs">1992-93 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1991-92">1991-92 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1991-92-playoffs">1991-92 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1990-91">1990-91 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1990-91-playoffs">1990-91 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1989-90">1989-90 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1989-90-playoffs">1989-90 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1988-89">1988-89 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1988-89-playoffs">1988-89 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1987-88">1987-88 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1987-88-playoffs">1987-88 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1986-87">1986-87 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1986-87-playoffs">1986-87 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1985-86">1985-86 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1985-86-playoffs">1985-86 playoffs</option>
+    
+    <option value="/nba_stats/player/893/stats/#1984-85">1984-85 season</option>
+    
+    <option value="/nba_stats/player/893/stats/#1984-85-playoffs">1984-85 playoffs</option>
+    
+  </select>
+</form>
+
+  <p class="section-note">The # is the place in the league. Unranked means not enough games, minutes or made shots. Each stat opens its full rankings.</p>
+  
+<dl class="stats" id="averages">
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/PTS/?selected=893">PTS</a></dt>
+    <dd>20.0</dd>
+    <dd class="stat-rank">#26</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/REB/?selected=893">REB</a></dt>
+    <dd>6.1</dd>
+    <dd class="stat-rank">#66</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/AST/?selected=893">AST</a></dt>
+    <dd>3.8</dd>
+    <dd class="stat-rank">#51</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/STL/?selected=893">STL</a></dt>
+    <dd>1.5</dd>
+    <dd class="stat-rank">#28</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/BLK/?selected=893">BLK</a></dt>
+    <dd>0.5</dd>
+    <dd class="stat-rank">#86</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/TOV/?selected=893">TOV</a></dt>
+    <dd>2.1</dd>
+    <dd class="stat-rank">#115</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/DRTG/?selected=893">DRTG</a></dt>
+    <dd>102.3</dd>
+    <dd class="stat-rank">#107</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/OPP%20PAINT/?selected=893">OPP PAINT</a></dt>
+    <dd>27.1</dd>
+    <dd class="stat-rank">#121</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/+/-/?selected=893">+/-</a></dt>
+    <dd>+0.1</dd>
+    <dd class="stat-rank">#148</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/MIN/?selected=893">MIN</a></dt>
+    <dd>36.9</dd>
+    <dd class="stat-rank">#37</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/FGM/?selected=893">FGM</a></dt>
+    <dd>8.3</dd>
+    <dd class="stat-rank">#11</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/FGA/?selected=893">FGA</a></dt>
+    <dd>18.6</dd>
+    <dd class="stat-rank">#10</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/FG%25/?selected=893">FG%</a></dt>
+    <dd>44.5</dd>
+    <dd class="stat-rank">#55</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/3PM/?selected=893">3PM</a></dt>
+    <dd>0.2</dd>
+    <dd class="stat-rank">#161</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/3PA/?selected=893">3PA</a></dt>
+    <dd>0.7</dd>
+    <dd class="stat-rank">#163</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/3P%25/?selected=893">3P%</a></dt>
+    <dd>29.1</dd>
+    <dd class="stat-rank stat-unranked">Unranked</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/FTM/?selected=893">FTM</a></dt>
+    <dd>3.2</dd>
+    <dd class="stat-rank">#48</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/FTA/?selected=893">FTA</a></dt>
+    <dd>4.0</dd>
+    <dd class="stat-rank">#51</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/FT%25/?selected=893">FT%</a></dt>
+    <dd>82.1</dd>
+    <dd class="stat-rank">#35</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/OREB/?selected=893">OREB</a></dt>
+    <dd>0.9</dd>
+    <dd class="stat-rank">#166</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/DREB/?selected=893">DREB</a></dt>
+    <dd>5.2</dd>
+    <dd class="stat-rank">#34</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/players/2002-03/Games/?selected=893">Games</a></dt>
+    <dd>82</dd>
+    <dd class="stat-rank">#2</dd>
+    
+  </div>
+  
+</dl>
+
+</section>
+
+
+
+
+<section class="player-section">
+  <h2>Last game played</h2>
+  <p class="section-note">Wed, Apr 16, 2003 ·
+    WAS @ PHI · Lost</p>
+  
+<dl class="stats">
+  
+  <div class="stat">
+    
+    <dt>PTS</dt>
+    <dd>15</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>REB</dt>
+    <dd>4</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>AST</dt>
+    <dd>4</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>STL</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>BLK</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>TOV</dt>
+    <dd>2</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>DRTG</dt>
+    <dd>115.8</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>OPP PAINT</dt>
+    <dd>34.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>+/-</dt>
+    <dd>-12</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>MIN</dt>
+    <dd>28:10</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FGM</dt>
+    <dd>6</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FGA</dt>
+    <dd>15</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FG%</dt>
+    <dd>40.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>3PM</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>3PA</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>3P%</dt>
+    <dd>0.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FTM</dt>
+    <dd>3</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FTA</dt>
+    <dd>4</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>FT%</dt>
+    <dd>75.0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>OREB</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>DREB</dt>
+    <dd>4</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    <dt>PF</dt>
+    <dd>0</dd>
+    
+  </div>
+  
+</dl>
+
+</section>
+
+
+
+<section class="player-section">
+  <h2>Every season</h2>
+  <p class="section-note">Regular season, per game. Double-click (or double-tap) a stat to see how every player ranked that season.
+    <a class="facts-link" href="/nba_stats/graphs/?view=time&amp;stat=points&amp;span=seasons&amp;picks=893">See it as a graph</a></p>
+  
+
+<div class="seasons">
+  <table id="seasons">
+    <thead>
+      <tr><th>Season</th><th>Team</th><th>PTS</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>DRTG</th><th>OPP PAINT</th><th>+/-</th><th>MIN</th><th>FGM</th><th>FGA</th><th>FG%</th><th>3PM</th><th>3PA</th><th>3P%</th><th>FTM</th><th>FTA</th><th>FT%</th><th>OREB</th><th>DREB</th><th>Games</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr data-span="2002-03"><th>2002-03</th><td>WAS</td><td data-rankings="/nba_stats/rankings/players/2002-03/PTS/?selected=893" data-rank="26">20.0</td><td data-rankings="/nba_stats/rankings/players/2002-03/REB/?selected=893" data-rank="66">6.1</td><td data-rankings="/nba_stats/rankings/players/2002-03/AST/?selected=893" data-rank="51">3.8</td><td data-rankings="/nba_stats/rankings/players/2002-03/STL/?selected=893" data-rank="28">1.5</td><td data-rankings="/nba_stats/rankings/players/2002-03/BLK/?selected=893" data-rank="86">0.5</td><td data-rankings="/nba_stats/rankings/players/2002-03/TOV/?selected=893" data-rank="115">2.1</td><td data-rankings="/nba_stats/rankings/players/2002-03/DRTG/?selected=893" data-rank="107">102.3</td><td data-rankings="/nba_stats/rankings/players/2002-03/OPP%20PAINT/?selected=893" data-rank="121">27.1</td><td data-rankings="/nba_stats/rankings/players/2002-03/+/-/?selected=893" data-rank="148">+0.1</td><td data-rankings="/nba_stats/rankings/players/2002-03/MIN/?selected=893" data-rank="37">36.9</td><td data-rankings="/nba_stats/rankings/players/2002-03/FGM/?selected=893" data-rank="11">8.3</td><td data-rankings="/nba_stats/rankings/players/2002-03/FGA/?selected=893" data-rank="10">18.6</td><td data-rankings="/nba_stats/rankings/players/2002-03/FG%25/?selected=893" data-rank="55">44.5</td><td data-rankings="/nba_stats/rankings/players/2002-03/3PM/?selected=893" data-rank="161">0.2</td><td data-rankings="/nba_stats/rankings/players/2002-03/3PA/?selected=893" data-rank="163">0.7</td><td data-rankings="/nba_stats/rankings/players/2002-03/3P%25/?selected=893" data-rank="">29.1</td><td data-rankings="/nba_stats/rankings/players/2002-03/FTM/?selected=893" data-rank="48">3.2</td><td data-rankings="/nba_stats/rankings/players/2002-03/FTA/?selected=893" data-rank="51">4.0</td><td data-rankings="/nba_stats/rankings/players/2002-03/FT%25/?selected=893" data-rank="35">82.1</td><td data-rankings="/nba_stats/rankings/players/2002-03/OREB/?selected=893" data-rank="166">0.9</td><td data-rankings="/nba_stats/rankings/players/2002-03/DREB/?selected=893" data-rank="34">5.2</td><td data-rankings="/nba_stats/rankings/players/2002-03/Games/?selected=893" data-rank="2">82</td>
+</tr>
+      
+      <tr data-span="2001-02"><th>2001-02</th><td>WAS</td><td data-rankings="/nba_stats/rankings/players/2001-02/PTS/?selected=893" data-rank="10">22.9</td><td data-rankings="/nba_stats/rankings/players/2001-02/REB/?selected=893" data-rank="70">5.7</td><td data-rankings="/nba_stats/rankings/players/2001-02/AST/?selected=893" data-rank="30">5.2</td><td data-rankings="/nba_stats/rankings/players/2001-02/STL/?selected=893" data-rank="38">1.4</td><td data-rankings="/nba_stats/rankings/players/2001-02/BLK/?selected=893" data-rank="122">0.4</td><td data-rankings="/nba_stats/rankings/players/2001-02/TOV/?selected=893" data-rank="161">2.7</td><td data-rankings="/nba_stats/rankings/players/2001-02/DRTG/?selected=893" data-rank="150">105.7</td><td data-rankings="/nba_stats/rankings/players/2001-02/OPP%20PAINT/?selected=893" data-rank="110">26.0</td><td data-rankings="/nba_stats/rankings/players/2001-02/+/-/?selected=893" data-rank="128">+0.3</td><td data-rankings="/nba_stats/rankings/players/2001-02/MIN/?selected=893" data-rank="56">34.8</td><td data-rankings="/nba_stats/rankings/players/2001-02/FGM/?selected=893" data-rank="8">9.2</td><td data-rankings="/nba_stats/rankings/players/2001-02/FGA/?selected=893" data-rank="2">22.1</td><td data-rankings="/nba_stats/rankings/players/2001-02/FG%25/?selected=893" data-rank="95">41.6</td><td data-rankings="/nba_stats/rankings/players/2001-02/3PM/?selected=893" data-rank="155">0.2</td><td data-rankings="/nba_stats/rankings/players/2001-02/3PA/?selected=893" data-rank="149">0.9</td><td data-rankings="/nba_stats/rankings/players/2001-02/3P%25/?selected=893" data-rank="">18.9</td><td data-rankings="/nba_stats/rankings/players/2001-02/FTM/?selected=893" data-rank="16">4.4</td><td data-rankings="/nba_stats/rankings/players/2001-02/FTA/?selected=893" data-rank="17">5.6</td><td data-rankings="/nba_stats/rankings/players/2001-02/FT%25/?selected=893" data-rank="66">79.0</td><td data-rankings="/nba_stats/rankings/players/2001-02/OREB/?selected=893" data-rank="189">0.8</td><td data-rankings="/nba_stats/rankings/players/2001-02/DREB/?selected=893" data-rank="45">4.8</td><td data-rankings="/nba_stats/rankings/players/2001-02/Games/?selected=893" data-rank="235">60</td>
+</tr>
+      
+      <tr data-span="1997-98"><th>1997-98</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1997-98/PTS/?selected=893" data-rank="1">28.7</td><td data-rankings="/nba_stats/rankings/players/1997-98/REB/?selected=893" data-rank="75">5.8</td><td data-rankings="/nba_stats/rankings/players/1997-98/AST/?selected=893" data-rank="54">3.5</td><td data-rankings="/nba_stats/rankings/players/1997-98/STL/?selected=893" data-rank="16">1.7</td><td data-rankings="/nba_stats/rankings/players/1997-98/BLK/?selected=893" data-rank="96">0.5</td><td data-rankings="/nba_stats/rankings/players/1997-98/TOV/?selected=893" data-rank="134">2.3</td><td data-rankings="/nba_stats/rankings/players/1997-98/DRTG/?selected=893" data-rank="28">98.3</td><td data-rankings="/nba_stats/rankings/players/1997-98/OPP%20PAINT/?selected=893" data-rank="145">29.9</td><td data-rankings="/nba_stats/rankings/players/1997-98/+/-/?selected=893" data-rank="7">+7.3</td><td data-rankings="/nba_stats/rankings/players/1997-98/MIN/?selected=893" data-rank="17">38.8</td><td data-rankings="/nba_stats/rankings/players/1997-98/FGM/?selected=893" data-rank="2">10.7</td><td data-rankings="/nba_stats/rankings/players/1997-98/FGA/?selected=893" data-rank="1">23.1</td><td data-rankings="/nba_stats/rankings/players/1997-98/FG%25/?selected=893" data-rank="49">46.5</td><td data-rankings="/nba_stats/rankings/players/1997-98/3PM/?selected=893" data-rank="116">0.4</td><td data-rankings="/nba_stats/rankings/players/1997-98/3PA/?selected=893" data-rank="110">1.5</td><td data-rankings="/nba_stats/rankings/players/1997-98/3P%25/?selected=893" data-rank="">23.8</td><td data-rankings="/nba_stats/rankings/players/1997-98/FTM/?selected=893" data-rank="2">6.9</td><td data-rankings="/nba_stats/rankings/players/1997-98/FTA/?selected=893" data-rank="4">8.8</td><td data-rankings="/nba_stats/rankings/players/1997-98/FT%25/?selected=893" data-rank="57">78.4</td><td data-rankings="/nba_stats/rankings/players/1997-98/OREB/?selected=893" data-rank="99">1.6</td><td data-rankings="/nba_stats/rankings/players/1997-98/DREB/?selected=893" data-rank="60">4.2</td><td data-rankings="/nba_stats/rankings/players/1997-98/Games/?selected=893" data-rank="1">82</td>
+</tr>
+      
+      <tr data-span="1996-97"><th>1996-97</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1996-97/PTS/?selected=893" data-rank="1">29.6</td><td data-rankings="/nba_stats/rankings/players/1996-97/REB/?selected=893" data-rank="70">5.9</td><td data-rankings="/nba_stats/rankings/players/1996-97/AST/?selected=893" data-rank="37">4.3</td><td data-rankings="/nba_stats/rankings/players/1996-97/STL/?selected=893" data-rank="21">1.7</td><td data-rankings="/nba_stats/rankings/players/1996-97/BLK/?selected=893" data-rank="94">0.5</td><td data-rankings="/nba_stats/rankings/players/1996-97/TOV/?selected=893" data-rank="88">2.0</td><td data-rankings="/nba_stats/rankings/players/1996-97/DRTG/?selected=893" data-rank="40">100.1</td><td data-rankings="/nba_stats/rankings/players/1996-97/OPP%20PAINT/?selected=893" data-rank="120">29.6</td><td data-rankings="/nba_stats/rankings/players/1996-97/+/-/?selected=893" data-rank="2">+10.0</td><td data-rankings="/nba_stats/rankings/players/1996-97/MIN/?selected=893" data-rank="27">37.9</td><td data-rankings="/nba_stats/rankings/players/1996-97/FGM/?selected=893" data-rank="1">11.2</td><td data-rankings="/nba_stats/rankings/players/1996-97/FGA/?selected=893" data-rank="1">23.1</td><td data-rankings="/nba_stats/rankings/players/1996-97/FG%25/?selected=893" data-rank="37">48.6</td><td data-rankings="/nba_stats/rankings/players/1996-97/3PM/?selected=893" data-rank="45">1.4</td><td data-rankings="/nba_stats/rankings/players/1996-97/3PA/?selected=893" data-rank="55">3.6</td><td data-rankings="/nba_stats/rankings/players/1996-97/3P%25/?selected=893" data-rank="34">37.4</td><td data-rankings="/nba_stats/rankings/players/1996-97/FTM/?selected=893" data-rank="5">5.9</td><td data-rankings="/nba_stats/rankings/players/1996-97/FTA/?selected=893" data-rank="12">7.0</td><td data-rankings="/nba_stats/rankings/players/1996-97/FT%25/?selected=893" data-rank="23">83.3</td><td data-rankings="/nba_stats/rankings/players/1996-97/OREB/?selected=893" data-rank="108">1.4</td><td data-rankings="/nba_stats/rankings/players/1996-97/DREB/?selected=893" data-rank="57">4.5</td><td data-rankings="/nba_stats/rankings/players/1996-97/Games/?selected=893" data-rank="4">82</td>
+</tr>
+      
+      <tr data-span="1995-96"><th>1995-96</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1995-96/PTS/?selected=893" data-rank="1">30.4</td><td data-rankings="/nba_stats/rankings/players/1995-96/REB/?selected=893" data-rank="54">6.6</td><td data-rankings="/nba_stats/rankings/players/1995-96/AST/?selected=893" data-rank="42">4.3</td><td data-rankings="/nba_stats/rankings/players/1995-96/STL/?selected=893" data-rank="3">2.2</td><td data-rankings="/nba_stats/rankings/players/1995-96/BLK/?selected=893" data-rank="99">0.5</td><td data-rankings="/nba_stats/rankings/players/1995-96/TOV/?selected=893" data-rank="134">2.4</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1995-96/MIN/?selected=893" data-rank="19">37.7</td><td data-rankings="/nba_stats/rankings/players/1995-96/FGM/?selected=893" data-rank="1">11.2</td><td data-rankings="/nba_stats/rankings/players/1995-96/FGA/?selected=893" data-rank="1">22.6</td><td data-rankings="/nba_stats/rankings/players/1995-96/FG%25/?selected=893" data-rank="33">49.5</td><td data-rankings="/nba_stats/rankings/players/1995-96/3PM/?selected=893" data-rank="45">1.4</td><td data-rankings="/nba_stats/rankings/players/1995-96/3PA/?selected=893" data-rank="60">3.2</td><td data-rankings="/nba_stats/rankings/players/1995-96/3P%25/?selected=893" data-rank="10">42.7</td><td data-rankings="/nba_stats/rankings/players/1995-96/FTM/?selected=893" data-rank="3">6.7</td><td data-rankings="/nba_stats/rankings/players/1995-96/FTA/?selected=893" data-rank="7">8.0</td><td data-rankings="/nba_stats/rankings/players/1995-96/FT%25/?selected=893" data-rank="23">83.4</td><td data-rankings="/nba_stats/rankings/players/1995-96/OREB/?selected=893" data-rank="75">1.8</td><td data-rankings="/nba_stats/rankings/players/1995-96/DREB/?selected=893" data-rank="46">4.8</td><td data-rankings="/nba_stats/rankings/players/1995-96/Games/?selected=893" data-rank="2">82</td>
+</tr>
+      
+      <tr data-span="1994-95"><th>1994-95</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1994-95/PTS/?selected=893" data-rank="">26.9</td><td data-rankings="/nba_stats/rankings/players/1994-95/REB/?selected=893" data-rank="">6.9</td><td data-rankings="/nba_stats/rankings/players/1994-95/AST/?selected=893" data-rank="">5.3</td><td data-rankings="/nba_stats/rankings/players/1994-95/STL/?selected=893" data-rank="">1.8</td><td data-rankings="/nba_stats/rankings/players/1994-95/BLK/?selected=893" data-rank="">0.8</td><td data-rankings="/nba_stats/rankings/players/1994-95/TOV/?selected=893" data-rank="">2.1</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1994-95/MIN/?selected=893" data-rank="">39.3</td><td data-rankings="/nba_stats/rankings/players/1994-95/FGM/?selected=893" data-rank="">9.8</td><td data-rankings="/nba_stats/rankings/players/1994-95/FGA/?selected=893" data-rank="">23.8</td><td data-rankings="/nba_stats/rankings/players/1994-95/FG%25/?selected=893" data-rank="">41.1</td><td data-rankings="/nba_stats/rankings/players/1994-95/3PM/?selected=893" data-rank="">0.9</td><td data-rankings="/nba_stats/rankings/players/1994-95/3PA/?selected=893" data-rank="">1.9</td><td data-rankings="/nba_stats/rankings/players/1994-95/3P%25/?selected=893" data-rank="">50.0</td><td data-rankings="/nba_stats/rankings/players/1994-95/FTM/?selected=893" data-rank="">6.4</td><td data-rankings="/nba_stats/rankings/players/1994-95/FTA/?selected=893" data-rank="">8.0</td><td data-rankings="/nba_stats/rankings/players/1994-95/FT%25/?selected=893" data-rank="">80.1</td><td data-rankings="/nba_stats/rankings/players/1994-95/OREB/?selected=893" data-rank="">1.5</td><td data-rankings="/nba_stats/rankings/players/1994-95/DREB/?selected=893" data-rank="">5.4</td><td data-rankings="/nba_stats/rankings/players/1994-95/Games/?selected=893" data-rank="355">17</td>
+</tr>
+      
+      <tr data-span="1992-93"><th>1992-93</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1992-93/PTS/?selected=893" data-rank="1">32.6</td><td data-rankings="/nba_stats/rankings/players/1992-93/REB/?selected=893" data-rank="43">6.7</td><td data-rankings="/nba_stats/rankings/players/1992-93/AST/?selected=893" data-rank="27">5.5</td><td data-rankings="/nba_stats/rankings/players/1992-93/STL/?selected=893" data-rank="1">2.8</td><td data-rankings="/nba_stats/rankings/players/1992-93/BLK/?selected=893" data-rank="54">0.8</td><td data-rankings="/nba_stats/rankings/players/1992-93/TOV/?selected=893" data-rank="139">2.7</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1992-93/MIN/?selected=893" data-rank="7">39.3</td><td data-rankings="/nba_stats/rankings/players/1992-93/FGM/?selected=893" data-rank="1">12.7</td><td data-rankings="/nba_stats/rankings/players/1992-93/FGA/?selected=893" data-rank="1">25.7</td><td data-rankings="/nba_stats/rankings/players/1992-93/FG%25/?selected=893" data-rank="42">49.5</td><td data-rankings="/nba_stats/rankings/players/1992-93/3PM/?selected=893" data-rank="29">1.0</td><td data-rankings="/nba_stats/rankings/players/1992-93/3PA/?selected=893" data-rank="26">2.9</td><td data-rankings="/nba_stats/rankings/players/1992-93/3P%25/?selected=893" data-rank="">35.2</td><td data-rankings="/nba_stats/rankings/players/1992-93/FTM/?selected=893" data-rank="6">6.1</td><td data-rankings="/nba_stats/rankings/players/1992-93/FTA/?selected=893" data-rank="9">7.3</td><td data-rankings="/nba_stats/rankings/players/1992-93/FT%25/?selected=893" data-rank="29">83.7</td><td data-rankings="/nba_stats/rankings/players/1992-93/OREB/?selected=893" data-rank="82">1.7</td><td data-rankings="/nba_stats/rankings/players/1992-93/DREB/?selected=893" data-rank="32">5.0</td><td data-rankings="/nba_stats/rankings/players/1992-93/Games/?selected=893" data-rank="98">78</td>
+</tr>
+      
+      <tr data-span="1991-92"><th>1991-92</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1991-92/PTS/?selected=893" data-rank="1">30.1</td><td data-rankings="/nba_stats/rankings/players/1991-92/REB/?selected=893" data-rank="56">6.4</td><td data-rankings="/nba_stats/rankings/players/1991-92/AST/?selected=893" data-rank="25">6.1</td><td data-rankings="/nba_stats/rankings/players/1991-92/STL/?selected=893" data-rank="5">2.3</td><td data-rankings="/nba_stats/rankings/players/1991-92/BLK/?selected=893" data-rank="49">0.9</td><td data-rankings="/nba_stats/rankings/players/1991-92/TOV/?selected=893" data-rank="134">2.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1991-92/MIN/?selected=893" data-rank="6">38.8</td><td data-rankings="/nba_stats/rankings/players/1991-92/FGM/?selected=893" data-rank="1">11.8</td><td data-rankings="/nba_stats/rankings/players/1991-92/FGA/?selected=893" data-rank="1">22.7</td><td data-rankings="/nba_stats/rankings/players/1991-92/FG%25/?selected=893" data-rank="23">51.9</td><td data-rankings="/nba_stats/rankings/players/1991-92/3PM/?selected=893" data-rank="73">0.3</td><td data-rankings="/nba_stats/rankings/players/1991-92/3PA/?selected=893" data-rank="57">1.3</td><td data-rankings="/nba_stats/rankings/players/1991-92/3P%25/?selected=893" data-rank="">27.0</td><td data-rankings="/nba_stats/rankings/players/1991-92/FTM/?selected=893" data-rank="3">6.1</td><td data-rankings="/nba_stats/rankings/players/1991-92/FTA/?selected=893" data-rank="5">7.4</td><td data-rankings="/nba_stats/rankings/players/1991-92/FT%25/?selected=893" data-rank="35">83.2</td><td data-rankings="/nba_stats/rankings/players/1991-92/OREB/?selected=893" data-rank="150">1.1</td><td data-rankings="/nba_stats/rankings/players/1991-92/DREB/?selected=893" data-rank="32">5.3</td><td data-rankings="/nba_stats/rankings/players/1991-92/Games/?selected=893" data-rank="88">80</td>
+</tr>
+      
+      <tr data-span="1990-91"><th>1990-91</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1990-91/PTS/?selected=893" data-rank="1">31.5</td><td data-rankings="/nba_stats/rankings/players/1990-91/REB/?selected=893" data-rank="71">6.0</td><td data-rankings="/nba_stats/rankings/players/1990-91/AST/?selected=893" data-rank="27">5.5</td><td data-rankings="/nba_stats/rankings/players/1990-91/STL/?selected=893" data-rank="3">2.7</td><td data-rankings="/nba_stats/rankings/players/1990-91/BLK/?selected=893" data-rank="39">1.0</td><td data-rankings="/nba_stats/rankings/players/1990-91/TOV/?selected=893" data-rank="134">2.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1990-91/MIN/?selected=893" data-rank="26">37.0</td><td data-rankings="/nba_stats/rankings/players/1990-91/FGM/?selected=893" data-rank="1">12.1</td><td data-rankings="/nba_stats/rankings/players/1990-91/FGA/?selected=893" data-rank="2">22.4</td><td data-rankings="/nba_stats/rankings/players/1990-91/FG%25/?selected=893" data-rank="12">53.9</td><td data-rankings="/nba_stats/rankings/players/1990-91/3PM/?selected=893" data-rank="53">0.4</td><td data-rankings="/nba_stats/rankings/players/1990-91/3PA/?selected=893" data-rank="59">1.1</td><td data-rankings="/nba_stats/rankings/players/1990-91/3P%25/?selected=893" data-rank="">31.2</td><td data-rankings="/nba_stats/rankings/players/1990-91/FTM/?selected=893" data-rank="4">7.0</td><td data-rankings="/nba_stats/rankings/players/1990-91/FTA/?selected=893" data-rank="5">8.2</td><td data-rankings="/nba_stats/rankings/players/1990-91/FT%25/?selected=893" data-rank="20">85.1</td><td data-rankings="/nba_stats/rankings/players/1990-91/OREB/?selected=893" data-rank="113">1.4</td><td data-rankings="/nba_stats/rankings/players/1990-91/DREB/?selected=893" data-rank="52">4.6</td><td data-rankings="/nba_stats/rankings/players/1990-91/Games/?selected=893" data-rank="1">82</td>
+</tr>
+      
+      <tr data-span="1989-90"><th>1989-90</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1989-90/PTS/?selected=893" data-rank="1">33.6</td><td data-rankings="/nba_stats/rankings/players/1989-90/REB/?selected=893" data-rank="49">6.9</td><td data-rankings="/nba_stats/rankings/players/1989-90/AST/?selected=893" data-rank="22">6.3</td><td data-rankings="/nba_stats/rankings/players/1989-90/STL/?selected=893" data-rank="1">2.8</td><td data-rankings="/nba_stats/rankings/players/1989-90/BLK/?selected=893" data-rank="56">0.7</td><td data-rankings="/nba_stats/rankings/players/1989-90/TOV/?selected=893" data-rank="158">3.0</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1989-90/MIN/?selected=893" data-rank="4">39.0</td><td data-rankings="/nba_stats/rankings/players/1989-90/FGM/?selected=893" data-rank="1">12.6</td><td data-rankings="/nba_stats/rankings/players/1989-90/FGA/?selected=893" data-rank="1">24.0</td><td data-rankings="/nba_stats/rankings/players/1989-90/FG%25/?selected=893" data-rank="16">52.6</td><td data-rankings="/nba_stats/rankings/players/1989-90/3PM/?selected=893" data-rank="13">1.1</td><td data-rankings="/nba_stats/rankings/players/1989-90/3PA/?selected=893" data-rank="9">3.0</td><td data-rankings="/nba_stats/rankings/players/1989-90/3P%25/?selected=893" data-rank="11">37.6</td><td data-rankings="/nba_stats/rankings/players/1989-90/FTM/?selected=893" data-rank="3">7.2</td><td data-rankings="/nba_stats/rankings/players/1989-90/FTA/?selected=893" data-rank="4">8.5</td><td data-rankings="/nba_stats/rankings/players/1989-90/FT%25/?selected=893" data-rank="28">84.8</td><td data-rankings="/nba_stats/rankings/players/1989-90/OREB/?selected=893" data-rank="88">1.7</td><td data-rankings="/nba_stats/rankings/players/1989-90/DREB/?selected=893" data-rank="42">5.1</td><td data-rankings="/nba_stats/rankings/players/1989-90/Games/?selected=893" data-rank="1">82</td>
+</tr>
+      
+      <tr data-span="1988-89"><th>1988-89</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1988-89/PTS/?selected=893" data-rank="1">32.5</td><td data-rankings="/nba_stats/rankings/players/1988-89/REB/?selected=893" data-rank="31">8.0</td><td data-rankings="/nba_stats/rankings/players/1988-89/AST/?selected=893" data-rank="10">8.0</td><td data-rankings="/nba_stats/rankings/players/1988-89/STL/?selected=893" data-rank="3">2.9</td><td data-rankings="/nba_stats/rankings/players/1988-89/BLK/?selected=893" data-rank="51">0.8</td><td data-rankings="/nba_stats/rankings/players/1988-89/TOV/?selected=893" data-rank="148">3.6</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1988-89/MIN/?selected=893" data-rank="1">40.2</td><td data-rankings="/nba_stats/rankings/players/1988-89/FGM/?selected=893" data-rank="1">11.9</td><td data-rankings="/nba_stats/rankings/players/1988-89/FGA/?selected=893" data-rank="2">22.2</td><td data-rankings="/nba_stats/rankings/players/1988-89/FG%25/?selected=893" data-rank="10">53.8</td><td data-rankings="/nba_stats/rankings/players/1988-89/3PM/?selected=893" data-rank="57">0.3</td><td data-rankings="/nba_stats/rankings/players/1988-89/3PA/?selected=893" data-rank="47">1.2</td><td data-rankings="/nba_stats/rankings/players/1988-89/3P%25/?selected=893" data-rank="">27.6</td><td data-rankings="/nba_stats/rankings/players/1988-89/FTM/?selected=893" data-rank="2">8.3</td><td data-rankings="/nba_stats/rankings/players/1988-89/FTA/?selected=893" data-rank="3">9.8</td><td data-rankings="/nba_stats/rankings/players/1988-89/FT%25/?selected=893" data-rank="25">85.0</td><td data-rankings="/nba_stats/rankings/players/1988-89/OREB/?selected=893" data-rank="77">1.8</td><td data-rankings="/nba_stats/rankings/players/1988-89/DREB/?selected=893" data-rank="19">6.2</td><td data-rankings="/nba_stats/rankings/players/1988-89/Games/?selected=893" data-rank="39">81</td>
+</tr>
+      
+      <tr data-span="1987-88"><th>1987-88</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1987-88/PTS/?selected=893" data-rank="1">35.0</td><td data-rankings="/nba_stats/rankings/players/1987-88/REB/?selected=893" data-rank="73">5.5</td><td data-rankings="/nba_stats/rankings/players/1987-88/AST/?selected=893" data-rank="25">5.9</td><td data-rankings="/nba_stats/rankings/players/1987-88/STL/?selected=893" data-rank="1">3.2</td><td data-rankings="/nba_stats/rankings/players/1987-88/BLK/?selected=893" data-rank="17">1.6</td><td data-rankings="/nba_stats/rankings/players/1987-88/TOV/?selected=893" data-rank="128">3.1</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1987-88/MIN/?selected=893" data-rank="1">40.4</td><td data-rankings="/nba_stats/rankings/players/1987-88/FGM/?selected=893" data-rank="1">13.0</td><td data-rankings="/nba_stats/rankings/players/1987-88/FGA/?selected=893" data-rank="2">24.4</td><td data-rankings="/nba_stats/rankings/players/1987-88/FG%25/?selected=893" data-rank="13">53.5</td><td data-rankings="/nba_stats/rankings/players/1987-88/3PM/?selected=893" data-rank="70">0.1</td><td data-rankings="/nba_stats/rankings/players/1987-88/3PA/?selected=893" data-rank="60">0.6</td><td data-rankings="/nba_stats/rankings/players/1987-88/3P%25/?selected=893" data-rank="">13.2</td><td data-rankings="/nba_stats/rankings/players/1987-88/FTM/?selected=893" data-rank="2">8.8</td><td data-rankings="/nba_stats/rankings/players/1987-88/FTA/?selected=893" data-rank="2">10.5</td><td data-rankings="/nba_stats/rankings/players/1987-88/FT%25/?selected=893" data-rank="27">84.1</td><td data-rankings="/nba_stats/rankings/players/1987-88/OREB/?selected=893" data-rank="71">1.7</td><td data-rankings="/nba_stats/rankings/players/1987-88/DREB/?selected=893" data-rank="67">3.8</td><td data-rankings="/nba_stats/rankings/players/1987-88/Games/?selected=893" data-rank="3">82</td>
+</tr>
+      
+      <tr data-span="1986-87"><th>1986-87</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1986-87/PTS/?selected=893" data-rank="1">37.1</td><td data-rankings="/nba_stats/rankings/players/1986-87/REB/?selected=893" data-rank="75">5.2</td><td data-rankings="/nba_stats/rankings/players/1986-87/AST/?selected=893" data-rank="36">4.6</td><td data-rankings="/nba_stats/rankings/players/1986-87/STL/?selected=893" data-rank="2">2.9</td><td data-rankings="/nba_stats/rankings/players/1986-87/BLK/?selected=893" data-rank="17">1.5</td><td data-rankings="/nba_stats/rankings/players/1986-87/TOV/?selected=893" data-rank="138">3.3</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1986-87/MIN/?selected=893" data-rank="3">40.0</td><td data-rankings="/nba_stats/rankings/players/1986-87/FGM/?selected=893" data-rank="1">13.4</td><td data-rankings="/nba_stats/rankings/players/1986-87/FGA/?selected=893" data-rank="1">27.8</td><td data-rankings="/nba_stats/rankings/players/1986-87/FG%25/?selected=893" data-rank="63">48.2</td><td data-rankings="/nba_stats/rankings/players/1986-87/3PM/?selected=893" data-rank="69">0.1</td><td data-rankings="/nba_stats/rankings/players/1986-87/3PA/?selected=893" data-rank="50">0.8</td><td data-rankings="/nba_stats/rankings/players/1986-87/3P%25/?selected=893" data-rank="">18.2</td><td data-rankings="/nba_stats/rankings/players/1986-87/FTM/?selected=893" data-rank="1">10.2</td><td data-rankings="/nba_stats/rankings/players/1986-87/FTA/?selected=893" data-rank="1">11.9</td><td data-rankings="/nba_stats/rankings/players/1986-87/FT%25/?selected=893" data-rank="16">85.7</td><td data-rankings="/nba_stats/rankings/players/1986-87/OREB/?selected=893" data-rank="62">2.0</td><td data-rankings="/nba_stats/rankings/players/1986-87/DREB/?selected=893" data-rank="77">3.2</td><td data-rankings="/nba_stats/rankings/players/1986-87/Games/?selected=893" data-rank="1">82</td>
+</tr>
+      
+      <tr data-span="1985-86"><th>1985-86</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1985-86/PTS/?selected=893" data-rank="">22.7</td><td data-rankings="/nba_stats/rankings/players/1985-86/REB/?selected=893" data-rank="">3.6</td><td data-rankings="/nba_stats/rankings/players/1985-86/AST/?selected=893" data-rank="">2.9</td><td data-rankings="/nba_stats/rankings/players/1985-86/STL/?selected=893" data-rank="">2.1</td><td data-rankings="/nba_stats/rankings/players/1985-86/BLK/?selected=893" data-rank="">1.2</td><td data-rankings="/nba_stats/rankings/players/1985-86/TOV/?selected=893" data-rank="">2.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1985-86/MIN/?selected=893" data-rank="">25.1</td><td data-rankings="/nba_stats/rankings/players/1985-86/FGM/?selected=893" data-rank="">8.3</td><td data-rankings="/nba_stats/rankings/players/1985-86/FGA/?selected=893" data-rank="">18.2</td><td data-rankings="/nba_stats/rankings/players/1985-86/FG%25/?selected=893" data-rank="">45.7</td><td data-rankings="/nba_stats/rankings/players/1985-86/3PM/?selected=893" data-rank="">0.2</td><td data-rankings="/nba_stats/rankings/players/1985-86/3PA/?selected=893" data-rank="">1.0</td><td data-rankings="/nba_stats/rankings/players/1985-86/3P%25/?selected=893" data-rank="">16.7</td><td data-rankings="/nba_stats/rankings/players/1985-86/FTM/?selected=893" data-rank="">5.8</td><td data-rankings="/nba_stats/rankings/players/1985-86/FTA/?selected=893" data-rank="">6.9</td><td data-rankings="/nba_stats/rankings/players/1985-86/FT%25/?selected=893" data-rank="">84.0</td><td data-rankings="/nba_stats/rankings/players/1985-86/OREB/?selected=893" data-rank="">1.3</td><td data-rankings="/nba_stats/rankings/players/1985-86/DREB/?selected=893" data-rank="">2.3</td><td data-rankings="/nba_stats/rankings/players/1985-86/Games/?selected=893" data-rank="287">18</td>
+</tr>
+      
+      <tr data-span="1984-85"><th>1984-85</th><td>CHI</td><td data-rankings="/nba_stats/rankings/players/1984-85/PTS/?selected=893" data-rank="3">28.2</td><td data-rankings="/nba_stats/rankings/players/1984-85/REB/?selected=893" data-rank="45">6.5</td><td data-rankings="/nba_stats/rankings/players/1984-85/AST/?selected=893" data-rank="22">5.9</td><td data-rankings="/nba_stats/rankings/players/1984-85/STL/?selected=893" data-rank="4">2.4</td><td data-rankings="/nba_stats/rankings/players/1984-85/BLK/?selected=893" data-rank="42">0.8</td><td data-rankings="/nba_stats/rankings/players/1984-85/TOV/?selected=893" data-rank="142">3.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1984-85/MIN/?selected=893" data-rank="4">38.3</td><td data-rankings="/nba_stats/rankings/players/1984-85/FGM/?selected=893" data-rank="6">10.2</td><td data-rankings="/nba_stats/rankings/players/1984-85/FGA/?selected=893" data-rank="7">19.8</td><td data-rankings="/nba_stats/rankings/players/1984-85/FG%25/?selected=893" data-rank="34">51.5</td><td data-rankings="/nba_stats/rankings/players/1984-85/3PM/?selected=893" data-rank="46">0.1</td><td data-rankings="/nba_stats/rankings/players/1984-85/3PA/?selected=893" data-rank="34">0.6</td><td data-rankings="/nba_stats/rankings/players/1984-85/3P%25/?selected=893" data-rank="">17.3</td><td data-rankings="/nba_stats/rankings/players/1984-85/FTM/?selected=893" data-rank="3">7.7</td><td data-rankings="/nba_stats/rankings/players/1984-85/FTA/?selected=893" data-rank="4">9.1</td><td data-rankings="/nba_stats/rankings/players/1984-85/FT%25/?selected=893" data-rank="17">84.5</td><td data-rankings="/nba_stats/rankings/players/1984-85/OREB/?selected=893" data-rank="55">2.0</td><td data-rankings="/nba_stats/rankings/players/1984-85/DREB/?selected=893" data-rank="46">4.5</td><td data-rankings="/nba_stats/rankings/players/1984-85/Games/?selected=893" data-rank="1">82</td>
+</tr>
+      
+    </tbody>
+    <tbody hidden>
+      
+      <tr data-span="1984-85-playoffs"><th>1984-85 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/PTS/?selected=893" data-rank="3">29.3</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/REB/?selected=893" data-rank="46">5.8</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/AST/?selected=893" data-rank="6">8.5</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/STL/?selected=893" data-rank="1">2.8</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/BLK/?selected=893" data-rank="27">1.0</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/TOV/?selected=893" data-rank="75">3.8</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/MIN/?selected=893" data-rank="1">42.8</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/FGM/?selected=893" data-rank="16">8.5</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/FGA/?selected=893" data-rank="7">19.5</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/FG%25/?selected=893" data-rank="77">43.6</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/3PM/?selected=893" data-rank="17">0.3</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/3PA/?selected=893" data-rank="6">2.0</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/3P%25/?selected=893" data-rank="">12.5</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/FTM/?selected=893" data-rank="1">12.0</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/FTA/?selected=893" data-rank="1">14.5</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/FT%25/?selected=893" data-rank="26">82.8</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/OREB/?selected=893" data-rank="51">1.8</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/DREB/?selected=893" data-rank="40">4.0</td><td data-rankings="/nba_stats/rankings/players/1984-85-playoffs/Games/?selected=893" data-rank="108">4</td>
+</tr>
+      
+      <tr data-span="1985-86-playoffs"><th>1985-86 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/PTS/?selected=893" data-rank="1">43.7</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/REB/?selected=893" data-rank="36">6.3</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/AST/?selected=893" data-rank="20">5.7</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/STL/?selected=893" data-rank="1">2.3</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/BLK/?selected=893" data-rank="13">1.3</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/TOV/?selected=893" data-rank="">4.7</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/MIN/?selected=893" data-rank="1">45.0</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/FGM/?selected=893" data-rank="1">16.0</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/FGA/?selected=893" data-rank="1">31.7</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/FG%25/?selected=893" data-rank="43">50.5</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/3PM/?selected=893" data-rank="18">0.3</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/3PA/?selected=893" data-rank="50">0.3</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/3P%25/?selected=893" data-rank="">100.0</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/FTM/?selected=893" data-rank="1">11.3</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/FTA/?selected=893" data-rank="1">13.0</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/FT%25/?selected=893" data-rank="15">87.2</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/OREB/?selected=893" data-rank="58">1.7</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/DREB/?selected=893" data-rank="31">4.7</td><td data-rankings="/nba_stats/rankings/players/1985-86-playoffs/Games/?selected=893" data-rank="128">3</td>
+</tr>
+      
+      <tr data-span="1986-87-playoffs"><th>1986-87 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/PTS/?selected=893" data-rank="1">35.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/REB/?selected=893" data-rank="32">7.0</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/AST/?selected=893" data-rank="16">6.0</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/STL/?selected=893" data-rank="8">2.0</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/BLK/?selected=893" data-rank="4">2.3</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/TOV/?selected=893" data-rank="">2.7</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/MIN/?selected=893" data-rank="6">42.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/FGM/?selected=893" data-rank="1">11.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/FGA/?selected=893" data-rank="1">28.0</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/FG%25/?selected=893" data-rank="76">41.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/3PM/?selected=893" data-rank="9">0.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/3PA/?selected=893" data-rank="17">1.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/3P%25/?selected=893" data-rank="">40.0</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/FTM/?selected=893" data-rank="1">11.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/FTA/?selected=893" data-rank="1">13.0</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/FT%25/?selected=893" data-rank="11">89.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/OREB/?selected=893" data-rank="30">2.3</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/DREB/?selected=893" data-rank="33">4.7</td><td data-rankings="/nba_stats/rankings/players/1986-87-playoffs/Games/?selected=893" data-rank="137">3</td>
+</tr>
+      
+      <tr data-span="1987-88-playoffs"><th>1987-88 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/PTS/?selected=893" data-rank="2">36.3</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/REB/?selected=893" data-rank="26">7.1</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/AST/?selected=893" data-rank="24">4.7</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/STL/?selected=893" data-rank="8">2.4</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/BLK/?selected=893" data-rank="16">1.1</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/TOV/?selected=893" data-rank="83">3.9</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/MIN/?selected=893" data-rank="5">42.7</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/FGM/?selected=893" data-rank="2">13.8</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/FGA/?selected=893" data-rank="1">26.0</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/FG%25/?selected=893" data-rank="23">53.1</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/3PM/?selected=893" data-rank="47">0.1</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/3PA/?selected=893" data-rank="60">0.3</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/3P%25/?selected=893" data-rank="">33.3</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/FTM/?selected=893" data-rank="2">8.6</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/FTA/?selected=893" data-rank="4">9.9</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/FT%25/?selected=893" data-rank="21">86.9</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/OREB/?selected=893" data-rank="30">2.3</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/DREB/?selected=893" data-rank="24">4.8</td><td data-rankings="/nba_stats/rankings/players/1987-88-playoffs/Games/?selected=893" data-rank="61">10</td>
+</tr>
+      
+      <tr data-span="1988-89-playoffs"><th>1988-89 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/PTS/?selected=893" data-rank="1">34.8</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/REB/?selected=893" data-rank="29">7.0</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/AST/?selected=893" data-rank="11">7.6</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/STL/?selected=893" data-rank="3">2.5</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/BLK/?selected=893" data-rank="28">0.8</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/TOV/?selected=893" data-rank="69">4.0</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/MIN/?selected=893" data-rank="8">42.2</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/FGM/?selected=893" data-rank="1">11.7</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/FGA/?selected=893" data-rank="3">22.9</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/FG%25/?selected=893" data-rank="24">51.0</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/3PM/?selected=893" data-rank="31">0.6</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/3PA/?selected=893" data-rank="28">2.1</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/3P%25/?selected=893" data-rank="20">28.6</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/FTM/?selected=893" data-rank="1">10.8</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/FTA/?selected=893" data-rank="1">13.5</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/FT%25/?selected=893" data-rank="38">79.9</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/OREB/?selected=893" data-rank="58">1.5</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/DREB/?selected=893" data-rank="20">5.5</td><td data-rankings="/nba_stats/rankings/players/1988-89-playoffs/Games/?selected=893" data-rank="1">17</td>
+</tr>
+      
+      <tr data-span="1989-90-playoffs"><th>1989-90 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/PTS/?selected=893" data-rank="1">36.7</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/REB/?selected=893" data-rank="27">7.2</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/AST/?selected=893" data-rank="16">6.8</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/STL/?selected=893" data-rank="1">2.8</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/BLK/?selected=893" data-rank="29">0.9</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/TOV/?selected=893" data-rank="75">3.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/MIN/?selected=893" data-rank="4">42.1</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/FGM/?selected=893" data-rank="1">13.7</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/FGA/?selected=893" data-rank="1">26.6</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/FG%25/?selected=893" data-rank="25">51.4</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/3PM/?selected=893" data-rank="12">1.0</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/3PA/?selected=893" data-rank="12">3.1</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/3P%25/?selected=893" data-rank="19">32.0</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/FTM/?selected=893" data-rank="1">8.3</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/FTA/?selected=893" data-rank="2">9.9</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/FT%25/?selected=893" data-rank="25">83.6</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/OREB/?selected=893" data-rank="55">1.5</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/DREB/?selected=893" data-rank="19">5.7</td><td data-rankings="/nba_stats/rankings/players/1989-90-playoffs/Games/?selected=893" data-rank="17">16</td>
+</tr>
+      
+      <tr data-span="1990-91-playoffs"><th>1990-91 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/PTS/?selected=893" data-rank="1">31.1</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/REB/?selected=893" data-rank="31">6.4</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/AST/?selected=893" data-rank="7">8.4</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/STL/?selected=893" data-rank="6">2.4</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/BLK/?selected=893" data-rank="9">1.4</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/TOV/?selected=893" data-rank="59">2.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/MIN/?selected=893" data-rank="16">40.5</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/FGM/?selected=893" data-rank="1">11.6</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/FGA/?selected=893" data-rank="2">22.1</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/FG%25/?selected=893" data-rank="23">52.4</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/3PM/?selected=893" data-rank="31">0.6</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/3PA/?selected=893" data-rank="38">1.5</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/3P%25/?selected=893" data-rank="11">38.5</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/FTM/?selected=893" data-rank="5">7.4</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/FTA/?selected=893" data-rank="6">8.7</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/FT%25/?selected=893" data-rank="28">84.5</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/OREB/?selected=893" data-rank="71">1.1</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/DREB/?selected=893" data-rank="20">5.3</td><td data-rankings="/nba_stats/rankings/players/1990-91-playoffs/Games/?selected=893" data-rank="9">17</td>
+</tr>
+      
+      <tr data-span="1991-92-playoffs"><th>1991-92 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/PTS/?selected=893" data-rank="1">34.5</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/REB/?selected=893" data-rank="36">6.2</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/AST/?selected=893" data-rank="14">5.8</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/STL/?selected=893" data-rank="6">2.0</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/BLK/?selected=893" data-rank="44">0.7</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/TOV/?selected=893" data-rank="75">3.7</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/MIN/?selected=893" data-rank="9">41.8</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/FGM/?selected=893" data-rank="1">13.2</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/FGA/?selected=893" data-rank="1">26.4</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/FG%25/?selected=893" data-rank="33">49.9</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/3PM/?selected=893" data-rank="25">0.8</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/3PA/?selected=893" data-rank="25">2.0</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/3P%25/?selected=893" data-rank="14">38.6</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/FTM/?selected=893" data-rank="7">7.4</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/FTA/?selected=893" data-rank="9">8.6</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/FT%25/?selected=893" data-rank="15">85.7</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/OREB/?selected=893" data-rank="47">1.7</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/DREB/?selected=893" data-rank="28">4.5</td><td data-rankings="/nba_stats/rankings/players/1991-92-playoffs/Games/?selected=893" data-rank="1">22</td>
+</tr>
+      
+      <tr data-span="1992-93-playoffs"><th>1992-93 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/PTS/?selected=893" data-rank="1">35.1</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/REB/?selected=893" data-rank="33">6.7</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/AST/?selected=893" data-rank="13">6.0</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/STL/?selected=893" data-rank="7">2.1</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/BLK/?selected=893" data-rank="34">0.9</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/TOV/?selected=893" data-rank="63">2.4</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/MIN/?selected=893" data-rank="12">41.2</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/FGM/?selected=893" data-rank="1">13.2</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/FGA/?selected=893" data-rank="1">27.8</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/FG%25/?selected=893" data-rank="44">47.5</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/3PM/?selected=893" data-rank="8">1.5</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/3PA/?selected=893" data-rank="10">3.8</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/3P%25/?selected=893" data-rank="16">38.9</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/FTM/?selected=893" data-rank="5">7.2</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/FTA/?selected=893" data-rank="7">8.9</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/FT%25/?selected=893" data-rank="28">80.5</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/OREB/?selected=893" data-rank="47">1.7</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/DREB/?selected=893" data-rank="20">5.1</td><td data-rankings="/nba_stats/rankings/players/1992-93-playoffs/Games/?selected=893" data-rank="10">19</td>
+</tr>
+      
+      <tr data-span="1994-95-playoffs"><th>1994-95 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/PTS/?selected=893" data-rank="2">31.5</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/REB/?selected=893" data-rank="25">6.5</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/AST/?selected=893" data-rank="21">4.5</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/STL/?selected=893" data-rank="2">2.3</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/BLK/?selected=893" data-rank="10">1.4</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/TOV/?selected=893" data-rank="73">4.1</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/MIN/?selected=893" data-rank="8">42.0</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/FGM/?selected=893" data-rank="2">12.0</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/FGA/?selected=893" data-rank="2">24.8</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/FG%25/?selected=893" data-rank="22">48.4</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/3PM/?selected=893" data-rank="37">1.1</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/3PA/?selected=893" data-rank="37">3.0</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/3P%25/?selected=893" data-rank="39">36.7</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/FTM/?selected=893" data-rank="9">6.4</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/FTA/?selected=893" data-rank="9">7.9</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/FT%25/?selected=893" data-rank="31">81.0</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/OREB/?selected=893" data-rank="26">2.0</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/DREB/?selected=893" data-rank="28">4.5</td><td data-rankings="/nba_stats/rankings/players/1994-95-playoffs/Games/?selected=893" data-rank="47">10</td>
+</tr>
+      
+      <tr data-span="1995-96-playoffs"><th>1995-96 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/PTS/?selected=893" data-rank="1">30.7</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/REB/?selected=893" data-rank="51">4.9</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/AST/?selected=893" data-rank="21">4.1</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/STL/?selected=893" data-rank="13">1.8</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/BLK/?selected=893" data-rank="59">0.3</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/TOV/?selected=893" data-rank="47">2.3</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/MIN/?selected=893" data-rank="13">40.7</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/FGM/?selected=893" data-rank="2">10.4</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/FGA/?selected=893" data-rank="1">22.6</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/FG%25/?selected=893" data-rank="38">45.9</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/3PM/?selected=893" data-rank="23">1.4</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/3PA/?selected=893" data-rank="32">3.4</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/3P%25/?selected=893" data-rank="18">40.3</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/FTM/?selected=893" data-rank="3">8.5</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/FTA/?selected=893" data-rank="4">10.4</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/FT%25/?selected=893" data-rank="22">81.8</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/OREB/?selected=893" data-rank="40">1.7</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/DREB/?selected=893" data-rank="55">3.2</td><td data-rankings="/nba_stats/rankings/players/1995-96-playoffs/Games/?selected=893" data-rank="9">18</td>
+</tr>
+      
+      <tr data-span="1996-97-playoffs"><th>1996-97 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/PTS/?selected=893" data-rank="1">31.1</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/REB/?selected=893" data-rank="19">7.9</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/AST/?selected=893" data-rank="12">4.8</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/STL/?selected=893" data-rank="13">1.6</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/BLK/?selected=893" data-rank="27">0.9</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/TOV/?selected=893" data-rank="52">2.6</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/DRTG/?selected=893" data-rank="14">98.1</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/OPP%20PAINT/?selected=893" data-rank="41">27.8</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/+/-/?selected=893" data-rank="2">+7.2</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/MIN/?selected=893" data-rank="8">42.3</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/FGM/?selected=893" data-rank="1">11.9</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/FGA/?selected=893" data-rank="1">26.2</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/FG%25/?selected=893" data-rank="32">45.6</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/3PM/?selected=893" data-rank="51">0.7</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/3PA/?selected=893" data-rank="36">3.5</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/3P%25/?selected=893" data-rank="56">19.4</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/FTM/?selected=893" data-rank="6">6.5</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/FTA/?selected=893" data-rank="7">7.8</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/FT%25/?selected=893" data-rank="26">83.1</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/OREB/?selected=893" data-rank="26">2.2</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/DREB/?selected=893" data-rank="15">5.7</td><td data-rankings="/nba_stats/rankings/players/1996-97-playoffs/Games/?selected=893" data-rank="10">19</td>
+</tr>
+      
+      <tr data-span="1997-98-playoffs"><th>1997-98 playoffs</th><td></td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/PTS/?selected=893" data-rank="1">32.4</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/REB/?selected=893" data-rank="42">5.1</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/AST/?selected=893" data-rank="27">3.5</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/STL/?selected=893" data-rank="18">1.5</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/BLK/?selected=893" data-rank="38">0.6</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/TOV/?selected=893" data-rank="54">2.1</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/DRTG/?selected=893" data-rank="26">99.7</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/OPP%20PAINT/?selected=893" data-rank="60">29.4</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/+/-/?selected=893" data-rank="1">+7.7</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/MIN/?selected=893" data-rank="10">41.5</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/FGM/?selected=893" data-rank="2">11.6</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/FGA/?selected=893" data-rank="1">25.0</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/FG%25/?selected=893" data-rank="37">46.2</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/3PM/?selected=893" data-rank="43">0.6</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/3PA/?selected=893" data-rank="41">2.0</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/3P%25/?selected=893" data-rank="38">30.2</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/FTM/?selected=893" data-rank="2">8.6</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/FTA/?selected=893" data-rank="4">10.6</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/FT%25/?selected=893" data-rank="32">81.2</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/OREB/?selected=893" data-rank="43">1.6</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/DREB/?selected=893" data-rank="46">3.5</td><td data-rankings="/nba_stats/rankings/players/1997-98-playoffs/Games/?selected=893" data-rank="1">21</td>
+</tr>
+      
+    </tbody>
+    <tfoot>
+      
+      <tr data-span="career"><th>Career</th><td></td><td data-rankings="/nba_stats/rankings/players/career/PTS/?selected=893" data-rank="1">30.1</td><td data-rankings="/nba_stats/rankings/players/career/REB/?selected=893" data-rank="313">6.2</td><td data-rankings="/nba_stats/rankings/players/career/AST/?selected=893" data-rank="103">5.3</td><td data-rankings="/nba_stats/rankings/players/career/STL/?selected=893" data-rank="4">2.3</td><td data-rankings="/nba_stats/rankings/players/career/BLK/?selected=893" data-rank="231">0.8</td><td data-rankings="/nba_stats/rankings/players/career/TOV/?selected=893" data-rank="639">2.7</td><td data-rankings="/nba_stats/rankings/players/career/DRTG/?selected=893" data-rank="113">101.2</td><td data-rankings="/nba_stats/rankings/players/career/OPP%20PAINT/?selected=893" data-rank="436">28.3</td><td data-rankings="/nba_stats/rankings/players/career/+/-/?selected=893" data-rank="16">+4.7</td><td data-rankings="/nba_stats/rankings/players/career/MIN/?selected=893" data-rank="14">38.3</td><td data-rankings="/nba_stats/rankings/players/career/FGM/?selected=893" data-rank="2">11.4</td><td data-rankings="/nba_stats/rankings/players/career/FGA/?selected=893" data-rank="2">22.9</td><td data-rankings="/nba_stats/rankings/players/career/FG%25/?selected=893" data-rank="169">49.7</td><td data-rankings="/nba_stats/rankings/players/career/3PM/?selected=893" data-rank="519">0.5</td><td data-rankings="/nba_stats/rankings/players/career/3PA/?selected=893" data-rank="500">1.7</td><td data-rankings="/nba_stats/rankings/players/career/3P%25/?selected=893" data-rank="659">32.7</td><td data-rankings="/nba_stats/rankings/players/career/FTM/?selected=893" data-rank="9">6.8</td><td data-rankings="/nba_stats/rankings/players/career/FTA/?selected=893" data-rank="17">8.2</td><td data-rankings="/nba_stats/rankings/players/career/FT%25/?selected=893" data-rank="122">83.5</td><td data-rankings="/nba_stats/rankings/players/career/OREB/?selected=893" data-rank="397">1.6</td><td data-rankings="/nba_stats/rankings/players/career/DREB/?selected=893" data-rank="201">4.7</td><td data-rankings="/nba_stats/rankings/players/career/Games/?selected=893" data-rank="111">1072</td>
+</tr>
+      
+    </tfoot>
+  </table>
+</div>
+
+</section>
+<script src="/nba_stats/static/spans.js?v=397d442e" type="module"></script>
+
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

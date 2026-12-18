@@ -1,0 +1,51 @@
+{# Choosing what a page's stats are about: a season, its playoffs, the last games, or everything. #}
+
+{# `spans` is a list of (address, name). Choosing one goes there. #}
+{% macro span_picker(spans, current) %}
+<form class="day-picker">
+  <select id="span" aria-label="Season, playoffs or last games" autocomplete="off" onchange="location.href = this.value">
+    {% for address, name in spans %}
+    <option value="{{ address }}"{% if name == current %} selected{% endif %}>{{ name }}{{ " season" if name[-1].isdigit() }}</option>
+    {% endfor %}
+  </select>
+</form>
+{% endmacro %}
+
+{# The averages of one player or team, with what to choose from. The rest is in the table on their Stats page, at
+   `page`, where static/spans.js shows what the address says after its #. #}
+{% macro averages(rows, page, kind, id) %}
+{% set latest = rows.seasons|last %}
+{%- set spans = [(page ~ "#" ~ latest.span, latest.season)] %}
+{%- for row in rows.others %}{% set _ = spans.append((page ~ "#" ~ row.span, row.name)) %}{% endfor -%}
+{%- for row in rows.seasons|reverse if row.span -%}
+{%- if row.span != latest.span %}{% set _ = spans.append((page ~ "#" ~ row.span, row.season)) %}{% endif -%}
+{%- if row.season in rows.playoffs %}{% set _ = spans.append((page ~ "#" ~ rows.playoffs[row.season].span, rows.playoffs[row.season].name)) %}{% endif -%}
+{%- endfor %}
+<section class="player-section">
+  <h2>Averages</h2>
+  {{ span_picker(spans, latest.season) }}
+  <p class="section-note">{% if latest.ranks %}The # is the place in the league. {% endif %}
+    {%- if none in latest.ranks.values() %}Unranked means not enough games, minutes or made shots. {% endif -%}
+    Each stat opens its full rankings.</p>
+  {{ stat_tiles(latest, kind, id) }}
+</section>
+{% endmacro %}
+
+{# With a span, each tile links to its rankings and shows the place in them. #}
+{% macro stat_tiles(row, kind=None, id=None) %}
+<dl class="stats"{% if row.span %} id="averages"{% endif %}>
+  {% for name, value in row.stats.items() %}
+  <div class="stat">
+    {% if row.span %}
+    {% set rank = row.ranks[name] %}
+    <dt><a href="{{ url_for('rankings', kind=kind, span=row.span, stat=name, selected=id) }}">{{ name }}</a></dt>
+    <dd>{{ value }}</dd>
+    <dd class="stat-rank{% if not rank %} stat-unranked{% endif %}"{% if not row.ranks or value == "–" %} hidden{% endif %}>{{ "#%d"|format(rank) if rank else "Unranked" }}</dd>
+    {% else %}
+    <dt>{{ name }}</dt>
+    <dd>{{ value }}</dd>
+    {% endif %}
+  </div>
+  {% endfor %}
+</dl>
+{% endmacro %}

@@ -1,0 +1,8 @@
+{
+  "name": "NBA Stats",
+  "short_name": "NBA Stats",
+  "start_url": "../",
+  "scope": "../",
+  "display": "standalone",
+  "icons": [{"src": "icon.png", "sizes": "180x180", "type": "image/png"}]
+}
