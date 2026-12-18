@@ -1,0 +1,37 @@
+{# Two teams next to each other, visitors on the left, with the better value in bold. #}
+{% macro side_by_side(teams, rows) %}
+<div class="seasons">
+  <table class="compare">
+    <tr><th>{{ teams[0].nickname }}</th><td></td><th>{{ teams[1].nickname }}</th></tr>
+    {% for row in rows %}
+    <tr>
+      {% for value in row["values"] %}
+      {% if loop.index == 2 %}<td class="compare-label">{{ row.label }}</td>{% endif %}
+      <td{% if row.better == loop.index0 %} class="compare-better"{% endif %}>{{ value }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endmacro %}
+
+{# The same, with a bar under each row that the two teams share, in their own colors (see game_tabs.html). The better
+   team has the longer part, and the other's is faded. #}
+{% macro bars(teams, rows) %}
+<div class="versus">
+  <p class="versus-teams">{% for team in teams %}<strong>{{ team.nickname }}</strong>{% endfor %}</p>
+  <div class="versus-rows">
+    {% for row in rows %}
+    <div class="versus-row">
+      {% for value in row["values"] %}
+      {% if loop.index == 2 %}<span class="compare-label">{{ row.label }}</span>{% endif %}
+      <span{% if row.better == loop.index0 %} class="compare-better"{% endif %}>{{ value }}</span>
+      {% endfor %}
+      {% if row.share is not none %}
+      <div class="versus-bar{% if row.better is not none %} versus-better-{{ row.better }}{% endif %}" aria-hidden="true"><i style="width: {{ "%.1f"|format(row.share) }}%"></i><i></i></div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endmacro %}

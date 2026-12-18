@@ -1,0 +1,14 @@
+{% extends "game_tabs.html" %}
+{% from "compare.html" import bars %}
+
+{% block tab %}
+<section class="player-section">
+  <h2>{% if game.box_score %}Team stats{% else %}Season averages{% endif %}</h2>
+  {% if game.box_score or game.averages %}
+  <p class="section-note">The longer, brighter side is better. For turnovers{% if not game.box_score %}, DRTG and OPP PAINT{% endif %}, that's the lower number.{% if not game.box_score %} The bars show how big the gap is compared with the rest of the league.{% endif %}</p>
+  {% endif %}
+  {% if game.box_score %}{{ bars(game.teams, game.box_score.team_stats) }}
+  {% elif game.averages %}{{ bars(game.teams, game.averages) }}
+  {% else %}<p>No games played yet this season.</p>{% endif %}
+</section>
+{% endblock %}

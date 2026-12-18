@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Nothing here{% endblock %}
+{% block back %}<a class="back" href="{{ url_for('teams') }}">‹ All teams</a>{% endblock %}
+{% block content %}
+{% if online %}
+<p>This page isn't in the online copy yet. Your Mac adds more while NBA Stats is running on it.</p>
+{% else %}
+<p>There's no page for this. A player who left the league, for example, doesn't have one.</p>
+{% endif %}
+{% endblock %}

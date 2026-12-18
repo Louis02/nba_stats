@@ -1,0 +1,516 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Charlotte Hornets · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  
+  <link rel="preconnect" href="https://cdn.nba.com">
+  <link rel="stylesheet" href="/nba_stats/static/style.css?v=b15be9b6">
+  <script src="/nba_stats/static/theme.js?v=08a6910c"></script>
+  <script src="/nba_stats/static/tables.js?v=103b44e1" defer></script>
+  <script src="/nba_stats/static/touch.js?v=5fa60242" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json?v=85230762">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png?v=b656e6cf">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/">‹ All teams</a>
+  <header class="page-header">
+    <h1>Charlotte Hornets</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt", { cache: "no-cache" }).then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/search/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M15.5 15.5l5 5"/></svg>
+    Search</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="tabs">
+  
+  <a href="/nba_stats/team/1610612766/">Players</a>
+  
+  <a href="/nba_stats/team/1610612766/stats/" aria-current="page">Stats</a>
+  
+  <a href="/nba_stats/team/1610612766/salaries/">Salary cap</a>
+  
+</nav>
+
+
+
+
+<section class="player-section">
+  <h2>Averages</h2>
+  
+<form class="day-picker">
+  <select id="span" aria-label="Season or last games" autocomplete="off" onchange="location.href = this.value">
+    
+    <option value="/nba_stats/team/1610612766/stats/#2026-27" selected>2026-27 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#last-5">Last 5 games</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#last-10">Last 10 games</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#last-20">Last 20 games</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#career">All-time</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2025-26">2025-26 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2024-25">2024-25 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2023-24">2023-24 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2022-23">2022-23 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2021-22">2021-22 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2020-21">2020-21 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2019-20">2019-20 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2018-19">2018-19 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2017-18">2017-18 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2016-17">2016-17 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2015-16">2015-16 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2014-15">2014-15 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2013-14">2013-14 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2012-13">2012-13 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2011-12">2011-12 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2010-11">2010-11 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2009-10">2009-10 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2008-09">2008-09 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2007-08">2007-08 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2006-07">2006-07 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2005-06">2005-06 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2004-05">2004-05 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2001-02">2001-02 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#2000-01">2000-01 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1999-00">1999-00 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1998-99">1998-99 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1997-98">1997-98 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1996-97">1996-97 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1995-96">1995-96 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1994-95">1994-95 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1993-94">1993-94 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1992-93">1992-93 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1991-92">1991-92 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1990-91">1990-91 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1989-90">1989-90 season</option>
+    
+    <option value="/nba_stats/team/1610612766/stats/#1988-89">1988-89 season</option>
+    
+  </select>
+</form>
+
+  <p class="section-note">The # is the place in the league. Each stat opens its full rankings.</p>
+  
+<dl class="stats" id="averages">
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/PTS/?selected=1610612766">PTS</a></dt>
+    <dd>105.7</dd>
+    <dd class="stat-rank">#30</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/OREB/?selected=1610612766">OREB</a></dt>
+    <dd>13.9</dd>
+    <dd class="stat-rank">#1</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/DREB/?selected=1610612766">DREB</a></dt>
+    <dd>31.3</dd>
+    <dd class="stat-rank">#17</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/REB/?selected=1610612766">REB</a></dt>
+    <dd>45.2</dd>
+    <dd class="stat-rank">#6</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/AST/?selected=1610612766">AST</a></dt>
+    <dd>23.1</dd>
+    <dd class="stat-rank">#29</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/STL/?selected=1610612766">STL</a></dt>
+    <dd>6.8</dd>
+    <dd class="stat-rank">#30</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/BLK/?selected=1610612766">BLK</a></dt>
+    <dd>4.6</dd>
+    <dd class="stat-rank">#18</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/TOV/?selected=1610612766">TOV</a></dt>
+    <dd>16.7</dd>
+    <dd class="stat-rank">#28</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/DRTG/?selected=1610612766">DRTG</a></dt>
+    <dd>114.3</dd>
+    <dd class="stat-rank">#18</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/OPP%20PAINT/?selected=1610612766">OPP PAINT</a></dt>
+    <dd>44.3</dd>
+    <dd class="stat-rank">#6</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/+/-/?selected=1610612766">+/-</a></dt>
+    <dd>-2.5</dd>
+    <dd class="stat-rank">#22</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/FGM/?selected=1610612766">FGM</a></dt>
+    <dd>37.1</dd>
+    <dd class="stat-rank">#30</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/FGA/?selected=1610612766">FGA</a></dt>
+    <dd>85.6</dd>
+    <dd class="stat-rank">#25</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/FG%25/?selected=1610612766">FG%</a></dt>
+    <dd>43.3</dd>
+    <dd class="stat-rank">#30</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/3PM/?selected=1610612766">3PM</a></dt>
+    <dd>14.8</dd>
+    <dd class="stat-rank">#4</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/3PA/?selected=1610612766">3PA</a></dt>
+    <dd>42.3</dd>
+    <dd class="stat-rank">#3</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/3P%25/?selected=1610612766">3P%</a></dt>
+    <dd>35.1</dd>
+    <dd class="stat-rank">#20</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/FTM/?selected=1610612766">FTM</a></dt>
+    <dd>16.7</dd>
+    <dd class="stat-rank">#25</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/FTA/?selected=1610612766">FTA</a></dt>
+    <dd>20.4</dd>
+    <dd class="stat-rank">#29</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/FT%25/?selected=1610612766">FT%</a></dt>
+    <dd>81.8</dd>
+    <dd class="stat-rank">#3</dd>
+    
+  </div>
+  
+  <div class="stat">
+    
+    
+    <dt><a href="/nba_stats/rankings/teams/2026-27/W-L/?selected=1610612766">W-L</a></dt>
+    <dd>14-18</dd>
+    <dd class="stat-rank">#21</dd>
+    
+  </div>
+  
+</dl>
+
+</section>
+
+
+<section class="player-section">
+  <h2>Every season</h2>
+  <p class="section-note">Regular season, per game. A – means NBA.com has no record of that stat.
+    The all-time row averages the seasons that have it.
+    Double-click (or double-tap) a stat to see how every team ranked that season.
+    <a class="facts-link" href="/nba_stats/graphs/teams/?view=time&amp;stat=wins&amp;span=seasons&amp;picks=1610612766">See it as a graph</a></p>
+  
+
+<div class="seasons">
+  <table id="seasons">
+    <thead>
+      <tr><th>Season</th><th>Team</th><th>PTS</th><th>OREB</th><th>DREB</th><th>REB</th><th>AST</th><th>STL</th><th>BLK</th><th>TOV</th><th>DRTG</th><th>OPP PAINT</th><th>+/-</th><th>FGM</th><th>FGA</th><th>FG%</th><th>3PM</th><th>3PA</th><th>3P%</th><th>FTM</th><th>FTA</th><th>FT%</th><th>W-L</th></tr>
+    </thead>
+    <tbody>
+      
+      <tr data-span="2026-27"><th>2026-27</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2026-27/PTS/?selected=1610612766" data-rank="30">105.7</td><td data-rankings="/nba_stats/rankings/teams/2026-27/OREB/?selected=1610612766" data-rank="1">13.9</td><td data-rankings="/nba_stats/rankings/teams/2026-27/DREB/?selected=1610612766" data-rank="17">31.3</td><td data-rankings="/nba_stats/rankings/teams/2026-27/REB/?selected=1610612766" data-rank="6">45.2</td><td data-rankings="/nba_stats/rankings/teams/2026-27/AST/?selected=1610612766" data-rank="29">23.1</td><td data-rankings="/nba_stats/rankings/teams/2026-27/STL/?selected=1610612766" data-rank="30">6.8</td><td data-rankings="/nba_stats/rankings/teams/2026-27/BLK/?selected=1610612766" data-rank="18">4.6</td><td data-rankings="/nba_stats/rankings/teams/2026-27/TOV/?selected=1610612766" data-rank="28">16.7</td><td data-rankings="/nba_stats/rankings/teams/2026-27/DRTG/?selected=1610612766" data-rank="18">114.3</td><td data-rankings="/nba_stats/rankings/teams/2026-27/OPP%20PAINT/?selected=1610612766" data-rank="6">44.3</td><td data-rankings="/nba_stats/rankings/teams/2026-27/+/-/?selected=1610612766" data-rank="22">-2.5</td><td data-rankings="/nba_stats/rankings/teams/2026-27/FGM/?selected=1610612766" data-rank="30">37.1</td><td data-rankings="/nba_stats/rankings/teams/2026-27/FGA/?selected=1610612766" data-rank="25">85.6</td><td data-rankings="/nba_stats/rankings/teams/2026-27/FG%25/?selected=1610612766" data-rank="30">43.3</td><td data-rankings="/nba_stats/rankings/teams/2026-27/3PM/?selected=1610612766" data-rank="4">14.8</td><td data-rankings="/nba_stats/rankings/teams/2026-27/3PA/?selected=1610612766" data-rank="3">42.3</td><td data-rankings="/nba_stats/rankings/teams/2026-27/3P%25/?selected=1610612766" data-rank="20">35.1</td><td data-rankings="/nba_stats/rankings/teams/2026-27/FTM/?selected=1610612766" data-rank="25">16.7</td><td data-rankings="/nba_stats/rankings/teams/2026-27/FTA/?selected=1610612766" data-rank="29">20.4</td><td data-rankings="/nba_stats/rankings/teams/2026-27/FT%25/?selected=1610612766" data-rank="3">81.8</td><td data-rankings="/nba_stats/rankings/teams/2026-27/W-L/?selected=1610612766" data-rank="21">14-18</td>
+</tr>
+      
+      <tr data-span="2025-26"><th>2025-26</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2025-26/PTS/?selected=1610612766" data-rank="13">116.0</td><td data-rankings="/nba_stats/rankings/teams/2025-26/OREB/?selected=1610612766" data-rank="5">12.8</td><td data-rankings="/nba_stats/rankings/teams/2025-26/DREB/?selected=1610612766" data-rank="8">33.3</td><td data-rankings="/nba_stats/rankings/teams/2025-26/REB/?selected=1610612766" data-rank="5">46.1</td><td data-rankings="/nba_stats/rankings/teams/2025-26/AST/?selected=1610612766" data-rank="15">26.3</td><td data-rankings="/nba_stats/rankings/teams/2025-26/STL/?selected=1610612766" data-rank="29">7.0</td><td data-rankings="/nba_stats/rankings/teams/2025-26/BLK/?selected=1610612766" data-rank="20">4.5</td><td data-rankings="/nba_stats/rankings/teams/2025-26/TOV/?selected=1610612766" data-rank="24">15.4</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2025-26/+/-/?selected=1610612766" data-rank="8">+4.8</td><td data-rankings="/nba_stats/rankings/teams/2025-26/FGM/?selected=1610612766" data-rank="24">40.9</td><td data-rankings="/nba_stats/rankings/teams/2025-26/FGA/?selected=1610612766" data-rank="21">88.9</td><td data-rankings="/nba_stats/rankings/teams/2025-26/FG%25/?selected=1610612766" data-rank="25">46.0</td><td data-rankings="/nba_stats/rankings/teams/2025-26/3PM/?selected=1610612766" data-rank="1">16.4</td><td data-rankings="/nba_stats/rankings/teams/2025-26/3PA/?selected=1610612766" data-rank="2">43.3</td><td data-rankings="/nba_stats/rankings/teams/2025-26/3P%25/?selected=1610612766" data-rank="3">37.8</td><td data-rankings="/nba_stats/rankings/teams/2025-26/FTM/?selected=1610612766" data-rank="19">17.8</td><td data-rankings="/nba_stats/rankings/teams/2025-26/FTA/?selected=1610612766" data-rank="23">21.7</td><td data-rankings="/nba_stats/rankings/teams/2025-26/FT%25/?selected=1610612766" data-rank="2">81.8</td><td data-rankings="/nba_stats/rankings/teams/2025-26/W-L/?selected=1610612766" data-rank="16">44-38</td>
+</tr>
+      
+      <tr data-span="2024-25"><th>2024-25</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2024-25/PTS/?selected=1610612766" data-rank="29">105.1</td><td data-rankings="/nba_stats/rankings/teams/2024-25/OREB/?selected=1610612766" data-rank="6">12.2</td><td data-rankings="/nba_stats/rankings/teams/2024-25/DREB/?selected=1610612766" data-rank="16">33.0</td><td data-rankings="/nba_stats/rankings/teams/2024-25/REB/?selected=1610612766" data-rank="9">45.2</td><td data-rankings="/nba_stats/rankings/teams/2024-25/AST/?selected=1610612766" data-rank="26">24.3</td><td data-rankings="/nba_stats/rankings/teams/2024-25/STL/?selected=1610612766" data-rank="26">7.4</td><td data-rankings="/nba_stats/rankings/teams/2024-25/BLK/?selected=1610612766" data-rank="20">4.5</td><td data-rankings="/nba_stats/rankings/teams/2024-25/TOV/?selected=1610612766" data-rank="25">15.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2024-25/+/-/?selected=1610612766" data-rank="27">-9.1</td><td data-rankings="/nba_stats/rankings/teams/2024-25/FGM/?selected=1610612766" data-rank="28">38.3</td><td data-rankings="/nba_stats/rankings/teams/2024-25/FGA/?selected=1610612766" data-rank="19">89.1</td><td data-rankings="/nba_stats/rankings/teams/2024-25/FG%25/?selected=1610612766" data-rank="30">43.0</td><td data-rankings="/nba_stats/rankings/teams/2024-25/3PM/?selected=1610612766" data-rank="18">13.0</td><td data-rankings="/nba_stats/rankings/teams/2024-25/3PA/?selected=1610612766" data-rank="11">38.3</td><td data-rankings="/nba_stats/rankings/teams/2024-25/3P%25/?selected=1610612766" data-rank="28">33.9</td><td data-rankings="/nba_stats/rankings/teams/2024-25/FTM/?selected=1610612766" data-rank="29">15.5</td><td data-rankings="/nba_stats/rankings/teams/2024-25/FTA/?selected=1610612766" data-rank="28">19.8</td><td data-rankings="/nba_stats/rankings/teams/2024-25/FT%25/?selected=1610612766" data-rank="14">78.3</td><td data-rankings="/nba_stats/rankings/teams/2024-25/W-L/?selected=1610612766" data-rank="28">19-63</td>
+</tr>
+      
+      <tr data-span="2023-24"><th>2023-24</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2023-24/PTS/?selected=1610612766" data-rank="28">106.6</td><td data-rankings="/nba_stats/rankings/teams/2023-24/OREB/?selected=1610612766" data-rank="26">9.3</td><td data-rankings="/nba_stats/rankings/teams/2023-24/DREB/?selected=1610612766" data-rank="29">31.0</td><td data-rankings="/nba_stats/rankings/teams/2023-24/REB/?selected=1610612766" data-rank="30">40.3</td><td data-rankings="/nba_stats/rankings/teams/2023-24/AST/?selected=1610612766" data-rank="25">24.8</td><td data-rankings="/nba_stats/rankings/teams/2023-24/STL/?selected=1610612766" data-rank="24">6.9</td><td data-rankings="/nba_stats/rankings/teams/2023-24/BLK/?selected=1610612766" data-rank="25">4.5</td><td data-rankings="/nba_stats/rankings/teams/2023-24/TOV/?selected=1610612766" data-rank="18">13.8</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2023-24/+/-/?selected=1610612766" data-rank="30">-10.2</td><td data-rankings="/nba_stats/rankings/teams/2023-24/FGM/?selected=1610612766" data-rank="27">40.0</td><td data-rankings="/nba_stats/rankings/teams/2023-24/FGA/?selected=1610612766" data-rank="25">87.0</td><td data-rankings="/nba_stats/rankings/teams/2023-24/FG%25/?selected=1610612766" data-rank="26">46.0</td><td data-rankings="/nba_stats/rankings/teams/2023-24/3PM/?selected=1610612766" data-rank="22">12.1</td><td data-rankings="/nba_stats/rankings/teams/2023-24/3PA/?selected=1610612766" data-rank="17">34.0</td><td data-rankings="/nba_stats/rankings/teams/2023-24/3P%25/?selected=1610612766" data-rank="21">35.5</td><td data-rankings="/nba_stats/rankings/teams/2023-24/FTM/?selected=1610612766" data-rank="30">14.5</td><td data-rankings="/nba_stats/rankings/teams/2023-24/FTA/?selected=1610612766" data-rank="30">18.4</td><td data-rankings="/nba_stats/rankings/teams/2023-24/FT%25/?selected=1610612766" data-rank="11">78.6</td><td data-rankings="/nba_stats/rankings/teams/2023-24/W-L/?selected=1610612766" data-rank="27">21-61</td>
+</tr>
+      
+      <tr data-span="2022-23"><th>2022-23</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2022-23/PTS/?selected=1610612766" data-rank="27">111.0</td><td data-rankings="/nba_stats/rankings/teams/2022-23/OREB/?selected=1610612766" data-rank="12">11.0</td><td data-rankings="/nba_stats/rankings/teams/2022-23/DREB/?selected=1610612766" data-rank="10">33.5</td><td data-rankings="/nba_stats/rankings/teams/2022-23/REB/?selected=1610612766" data-rank="9">44.5</td><td data-rankings="/nba_stats/rankings/teams/2022-23/AST/?selected=1610612766" data-rank="17">25.1</td><td data-rankings="/nba_stats/rankings/teams/2022-23/STL/?selected=1610612766" data-rank="8">7.7</td><td data-rankings="/nba_stats/rankings/teams/2022-23/BLK/?selected=1610612766" data-rank="6">5.2</td><td data-rankings="/nba_stats/rankings/teams/2022-23/TOV/?selected=1610612766" data-rank="17">14.2</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2022-23/+/-/?selected=1610612766" data-rank="27">-6.2</td><td data-rankings="/nba_stats/rankings/teams/2022-23/FGM/?selected=1610612766" data-rank="22">41.3</td><td data-rankings="/nba_stats/rankings/teams/2022-23/FGA/?selected=1610612766" data-rank="6">90.4</td><td data-rankings="/nba_stats/rankings/teams/2022-23/FG%25/?selected=1610612766" data-rank="28">45.7</td><td data-rankings="/nba_stats/rankings/teams/2022-23/3PM/?selected=1610612766" data-rank="27">10.7</td><td data-rankings="/nba_stats/rankings/teams/2022-23/3PA/?selected=1610612766" data-rank="18">32.5</td><td data-rankings="/nba_stats/rankings/teams/2022-23/3P%25/?selected=1610612766" data-rank="29">33.0</td><td data-rankings="/nba_stats/rankings/teams/2022-23/FTM/?selected=1610612766" data-rank="20">17.6</td><td data-rankings="/nba_stats/rankings/teams/2022-23/FTA/?selected=1610612766" data-rank="17">23.6</td><td data-rankings="/nba_stats/rankings/teams/2022-23/FT%25/?selected=1610612766" data-rank="27">74.9</td><td data-rankings="/nba_stats/rankings/teams/2022-23/W-L/?selected=1610612766" data-rank="27">27-55</td>
+</tr>
+      
+      <tr data-span="2021-22"><th>2021-22</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2021-22/PTS/?selected=1610612766" data-rank="4">115.3</td><td data-rankings="/nba_stats/rankings/teams/2021-22/OREB/?selected=1610612766" data-rank="9">10.8</td><td data-rankings="/nba_stats/rankings/teams/2021-22/DREB/?selected=1610612766" data-rank="21">33.7</td><td data-rankings="/nba_stats/rankings/teams/2021-22/REB/?selected=1610612766" data-rank="12">44.6</td><td data-rankings="/nba_stats/rankings/teams/2021-22/AST/?selected=1610612766" data-rank="1">28.1</td><td data-rankings="/nba_stats/rankings/teams/2021-22/STL/?selected=1610612766" data-rank="5">8.6</td><td data-rankings="/nba_stats/rankings/teams/2021-22/BLK/?selected=1610612766" data-rank="10">4.9</td><td data-rankings="/nba_stats/rankings/teams/2021-22/TOV/?selected=1610612766" data-rank="10">13.3</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2021-22/+/-/?selected=1610612766" data-rank="16">+0.4</td><td data-rankings="/nba_stats/rankings/teams/2021-22/FGM/?selected=1610612766" data-rank="4">42.8</td><td data-rankings="/nba_stats/rankings/teams/2021-22/FGA/?selected=1610612766" data-rank="3">91.4</td><td data-rankings="/nba_stats/rankings/teams/2021-22/FG%25/?selected=1610612766" data-rank="11">46.8</td><td data-rankings="/nba_stats/rankings/teams/2021-22/3PM/?selected=1610612766" data-rank="5">13.9</td><td data-rankings="/nba_stats/rankings/teams/2021-22/3PA/?selected=1610612766" data-rank="6">38.2</td><td data-rankings="/nba_stats/rankings/teams/2021-22/3P%25/?selected=1610612766" data-rank="6">36.5</td><td data-rankings="/nba_stats/rankings/teams/2021-22/FTM/?selected=1610612766" data-rank="25">15.8</td><td data-rankings="/nba_stats/rankings/teams/2021-22/FTA/?selected=1610612766" data-rank="18">21.4</td><td data-rankings="/nba_stats/rankings/teams/2021-22/FT%25/?selected=1610612766" data-rank="27">74.0</td><td data-rankings="/nba_stats/rankings/teams/2021-22/W-L/?selected=1610612766" data-rank="16">43-39</td>
+</tr>
+      
+      <tr data-span="2020-21"><th>2020-21</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2020-21/PTS/?selected=1610612766" data-rank="22">109.5</td><td data-rankings="/nba_stats/rankings/teams/2020-21/OREB/?selected=1610612766" data-rank="3">10.6</td><td data-rankings="/nba_stats/rankings/teams/2020-21/DREB/?selected=1610612766" data-rank="25">33.2</td><td data-rankings="/nba_stats/rankings/teams/2020-21/REB/?selected=1610612766" data-rank="19">43.8</td><td data-rankings="/nba_stats/rankings/teams/2020-21/AST/?selected=1610612766" data-rank="5">26.8</td><td data-rankings="/nba_stats/rankings/teams/2020-21/STL/?selected=1610612766" data-rank="10">7.8</td><td data-rankings="/nba_stats/rankings/teams/2020-21/BLK/?selected=1610612766" data-rank="16">4.8</td><td data-rankings="/nba_stats/rankings/teams/2020-21/TOV/?selected=1610612766" data-rank="24">14.8</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2020-21/+/-/?selected=1610612766" data-rank="23">-1.9</td><td data-rankings="/nba_stats/rankings/teams/2020-21/FGM/?selected=1610612766" data-rank="22">39.9</td><td data-rankings="/nba_stats/rankings/teams/2020-21/FGA/?selected=1610612766" data-rank="20">87.8</td><td data-rankings="/nba_stats/rankings/teams/2020-21/FG%25/?selected=1610612766" data-rank="22">45.5</td><td data-rankings="/nba_stats/rankings/teams/2020-21/3PM/?selected=1610612766" data-rank="10">13.7</td><td data-rankings="/nba_stats/rankings/teams/2020-21/3PA/?selected=1610612766" data-rank="9">37.0</td><td data-rankings="/nba_stats/rankings/teams/2020-21/3P%25/?selected=1610612766" data-rank="14">36.9</td><td data-rankings="/nba_stats/rankings/teams/2020-21/FTM/?selected=1610612766" data-rank="26">15.9</td><td data-rankings="/nba_stats/rankings/teams/2020-21/FTA/?selected=1610612766" data-rank="23">20.9</td><td data-rankings="/nba_stats/rankings/teams/2020-21/FT%25/?selected=1610612766" data-rank="21">76.1</td><td data-rankings="/nba_stats/rankings/teams/2020-21/W-L/?selected=1610612766" data-rank="19">33-39</td>
+</tr>
+      
+      <tr data-span="2019-20"><th>2019-20</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2019-20/PTS/?selected=1610612766" data-rank="30">102.9</td><td data-rankings="/nba_stats/rankings/teams/2019-20/OREB/?selected=1610612766" data-rank="3">11.0</td><td data-rankings="/nba_stats/rankings/teams/2019-20/DREB/?selected=1610612766" data-rank="29">31.8</td><td data-rankings="/nba_stats/rankings/teams/2019-20/REB/?selected=1610612766" data-rank="24">42.8</td><td data-rankings="/nba_stats/rankings/teams/2019-20/AST/?selected=1610612766" data-rank="19">23.8</td><td data-rankings="/nba_stats/rankings/teams/2019-20/STL/?selected=1610612766" data-rank="26">6.6</td><td data-rankings="/nba_stats/rankings/teams/2019-20/BLK/?selected=1610612766" data-rank="25">4.1</td><td data-rankings="/nba_stats/rankings/teams/2019-20/TOV/?selected=1610612766" data-rank="13">14.6</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2019-20/+/-/?selected=1610612766" data-rank="27">-6.8</td><td data-rankings="/nba_stats/rankings/teams/2019-20/FGM/?selected=1610612766" data-rank="30">37.3</td><td data-rankings="/nba_stats/rankings/teams/2019-20/FGA/?selected=1610612766" data-rank="26">85.9</td><td data-rankings="/nba_stats/rankings/teams/2019-20/FG%25/?selected=1610612766" data-rank="30">43.4</td><td data-rankings="/nba_stats/rankings/teams/2019-20/3PM/?selected=1610612766" data-rank="15">12.1</td><td data-rankings="/nba_stats/rankings/teams/2019-20/3PA/?selected=1610612766" data-rank="14">34.3</td><td data-rankings="/nba_stats/rankings/teams/2019-20/3P%25/?selected=1610612766" data-rank="19">35.2</td><td data-rankings="/nba_stats/rankings/teams/2019-20/FTM/?selected=1610612766" data-rank="25">16.2</td><td data-rankings="/nba_stats/rankings/teams/2019-20/FTA/?selected=1610612766" data-rank="25">21.6</td><td data-rankings="/nba_stats/rankings/teams/2019-20/FT%25/?selected=1610612766" data-rank="24">74.8</td><td data-rankings="/nba_stats/rankings/teams/2019-20/W-L/?selected=1610612766" data-rank="22">23-42</td>
+</tr>
+      
+      <tr data-span="2018-19"><th>2018-19</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2018-19/PTS/?selected=1610612766" data-rank="19">110.7</td><td data-rankings="/nba_stats/rankings/teams/2018-19/OREB/?selected=1610612766" data-rank="19">9.9</td><td data-rankings="/nba_stats/rankings/teams/2018-19/DREB/?selected=1610612766" data-rank="22">33.9</td><td data-rankings="/nba_stats/rankings/teams/2018-19/REB/?selected=1610612766" data-rank="23">43.8</td><td data-rankings="/nba_stats/rankings/teams/2018-19/AST/?selected=1610612766" data-rank="24">23.2</td><td data-rankings="/nba_stats/rankings/teams/2018-19/STL/?selected=1610612766" data-rank="21">7.2</td><td data-rankings="/nba_stats/rankings/teams/2018-19/BLK/?selected=1610612766" data-rank="18">4.9</td><td data-rankings="/nba_stats/rankings/teams/2018-19/TOV/?selected=1610612766" data-rank="2">12.2</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2018-19/+/-/?selected=1610612766" data-rank="18">-1.1</td><td data-rankings="/nba_stats/rankings/teams/2018-19/FGM/?selected=1610612766" data-rank="21">40.2</td><td data-rankings="/nba_stats/rankings/teams/2018-19/FGA/?selected=1610612766" data-rank="12">89.8</td><td data-rankings="/nba_stats/rankings/teams/2018-19/FG%25/?selected=1610612766" data-rank="26">44.8</td><td data-rankings="/nba_stats/rankings/teams/2018-19/3PM/?selected=1610612766" data-rank="11">11.9</td><td data-rankings="/nba_stats/rankings/teams/2018-19/3PA/?selected=1610612766" data-rank="10">33.9</td><td data-rankings="/nba_stats/rankings/teams/2018-19/3P%25/?selected=1610612766" data-rank="17">35.1</td><td data-rankings="/nba_stats/rankings/teams/2018-19/FTM/?selected=1610612766" data-rank="9">18.4</td><td data-rankings="/nba_stats/rankings/teams/2018-19/FTA/?selected=1610612766" data-rank="16">23.1</td><td data-rankings="/nba_stats/rankings/teams/2018-19/FT%25/?selected=1610612766" data-rank="6">79.7</td><td data-rankings="/nba_stats/rankings/teams/2018-19/W-L/?selected=1610612766" data-rank="17">39-43</td>
+</tr>
+      
+      <tr data-span="2017-18"><th>2017-18</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2017-18/PTS/?selected=1610612766" data-rank="10">108.2</td><td data-rankings="/nba_stats/rankings/teams/2017-18/OREB/?selected=1610612766" data-rank="10">10.1</td><td data-rankings="/nba_stats/rankings/teams/2017-18/DREB/?selected=1610612766" data-rank="4">35.4</td><td data-rankings="/nba_stats/rankings/teams/2017-18/REB/?selected=1610612766" data-rank="3">45.5</td><td data-rankings="/nba_stats/rankings/teams/2017-18/AST/?selected=1610612766" data-rank="24">21.6</td><td data-rankings="/nba_stats/rankings/teams/2017-18/STL/?selected=1610612766" data-rank="28">6.8</td><td data-rankings="/nba_stats/rankings/teams/2017-18/BLK/?selected=1610612766" data-rank="18">4.5</td><td data-rankings="/nba_stats/rankings/teams/2017-18/TOV/?selected=1610612766" data-rank="3">12.7</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2017-18/+/-/?selected=1610612766" data-rank="17">+0.3</td><td data-rankings="/nba_stats/rankings/teams/2017-18/FGM/?selected=1610612766" data-rank="17">39.0</td><td data-rankings="/nba_stats/rankings/teams/2017-18/FGA/?selected=1610612766" data-rank="11">86.7</td><td data-rankings="/nba_stats/rankings/teams/2017-18/FG%25/?selected=1610612766" data-rank="21">45.0</td><td data-rankings="/nba_stats/rankings/teams/2017-18/3PM/?selected=1610612766" data-rank="19">10.0</td><td data-rankings="/nba_stats/rankings/teams/2017-18/3PA/?selected=1610612766" data-rank="21">27.2</td><td data-rankings="/nba_stats/rankings/teams/2017-18/3P%25/?selected=1610612766" data-rank="8">36.9</td><td data-rankings="/nba_stats/rankings/teams/2017-18/FTM/?selected=1610612766" data-rank="1">20.2</td><td data-rankings="/nba_stats/rankings/teams/2017-18/FTA/?selected=1610612766" data-rank="1">27.0</td><td data-rankings="/nba_stats/rankings/teams/2017-18/FT%25/?selected=1610612766" data-rank="24">74.7</td><td data-rankings="/nba_stats/rankings/teams/2017-18/W-L/?selected=1610612766" data-rank="20">36-46</td>
+</tr>
+      
+      <tr data-span="2016-17"><th>2016-17</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2016-17/PTS/?selected=1610612766" data-rank="16">104.9</td><td data-rankings="/nba_stats/rankings/teams/2016-17/OREB/?selected=1610612766" data-rank="25">8.8</td><td data-rankings="/nba_stats/rankings/teams/2016-17/DREB/?selected=1610612766" data-rank="4">34.8</td><td data-rankings="/nba_stats/rankings/teams/2016-17/REB/?selected=1610612766" data-rank="15">43.6</td><td data-rankings="/nba_stats/rankings/teams/2016-17/AST/?selected=1610612766" data-rank="11">23.1</td><td data-rankings="/nba_stats/rankings/teams/2016-17/STL/?selected=1610612766" data-rank="25">7.0</td><td data-rankings="/nba_stats/rankings/teams/2016-17/BLK/?selected=1610612766" data-rank="14">4.8</td><td data-rankings="/nba_stats/rankings/teams/2016-17/TOV/?selected=1610612766" data-rank="1">11.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2016-17/+/-/?selected=1610612766" data-rank="15">+0.2</td><td data-rankings="/nba_stats/rankings/teams/2016-17/FGM/?selected=1610612766" data-rank="26">37.7</td><td data-rankings="/nba_stats/rankings/teams/2016-17/FGA/?selected=1610612766" data-rank="15">85.4</td><td data-rankings="/nba_stats/rankings/teams/2016-17/FG%25/?selected=1610612766" data-rank="26">44.2</td><td data-rankings="/nba_stats/rankings/teams/2016-17/3PM/?selected=1610612766" data-rank="11">10.0</td><td data-rankings="/nba_stats/rankings/teams/2016-17/3PA/?selected=1610612766" data-rank="9">28.6</td><td data-rankings="/nba_stats/rankings/teams/2016-17/3P%25/?selected=1610612766" data-rank="18">35.1</td><td data-rankings="/nba_stats/rankings/teams/2016-17/FTM/?selected=1610612766" data-rank="4">19.4</td><td data-rankings="/nba_stats/rankings/teams/2016-17/FTA/?selected=1610612766" data-rank="10">23.8</td><td data-rankings="/nba_stats/rankings/teams/2016-17/FT%25/?selected=1610612766" data-rank="1">81.5</td><td data-rankings="/nba_stats/rankings/teams/2016-17/W-L/?selected=1610612766" data-rank="20">36-46</td>
+</tr>
+      
+      <tr data-span="2015-16"><th>2015-16</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2015-16/PTS/?selected=1610612766" data-rank="11">103.4</td><td data-rankings="/nba_stats/rankings/teams/2015-16/OREB/?selected=1610612766" data-rank="28">9.0</td><td data-rankings="/nba_stats/rankings/teams/2015-16/DREB/?selected=1610612766" data-rank="4">35.0</td><td data-rankings="/nba_stats/rankings/teams/2015-16/REB/?selected=1610612766" data-rank="14">43.9</td><td data-rankings="/nba_stats/rankings/teams/2015-16/AST/?selected=1610612766" data-rank="19">21.7</td><td data-rankings="/nba_stats/rankings/teams/2015-16/STL/?selected=1610612766" data-rank="22">7.3</td><td data-rankings="/nba_stats/rankings/teams/2015-16/BLK/?selected=1610612766" data-rank="12">5.3</td><td data-rankings="/nba_stats/rankings/teams/2015-16/TOV/?selected=1610612766" data-rank="1">12.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2015-16/+/-/?selected=1610612766" data-rank="9">+2.7</td><td data-rankings="/nba_stats/rankings/teams/2015-16/FGM/?selected=1610612766" data-rank="24">37.0</td><td data-rankings="/nba_stats/rankings/teams/2015-16/FGA/?selected=1610612766" data-rank="15">84.4</td><td data-rankings="/nba_stats/rankings/teams/2015-16/FG%25/?selected=1610612766" data-rank="24">43.9</td><td data-rankings="/nba_stats/rankings/teams/2015-16/3PM/?selected=1610612766" data-rank="4">10.6</td><td data-rankings="/nba_stats/rankings/teams/2015-16/3PA/?selected=1610612766" data-rank="4">29.4</td><td data-rankings="/nba_stats/rankings/teams/2015-16/3P%25/?selected=1610612766" data-rank="7">36.2</td><td data-rankings="/nba_stats/rankings/teams/2015-16/FTM/?selected=1610612766" data-rank="7">18.7</td><td data-rankings="/nba_stats/rankings/teams/2015-16/FTA/?selected=1610612766" data-rank="11">23.7</td><td data-rankings="/nba_stats/rankings/teams/2015-16/FT%25/?selected=1610612766" data-rank="5">79.0</td><td data-rankings="/nba_stats/rankings/teams/2015-16/W-L/?selected=1610612766" data-rank="7">48-34</td>
+</tr>
+      
+      <tr data-span="2014-15"><th>2014-15</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2014-15/PTS/?selected=1610612766" data-rank="28">94.2</td><td data-rankings="/nba_stats/rankings/teams/2014-15/OREB/?selected=1610612766" data-rank="25">10.0</td><td data-rankings="/nba_stats/rankings/teams/2014-15/DREB/?selected=1610612766" data-rank="6">34.1</td><td data-rankings="/nba_stats/rankings/teams/2014-15/REB/?selected=1610612766" data-rank="10">44.1</td><td data-rankings="/nba_stats/rankings/teams/2014-15/AST/?selected=1610612766" data-rank="27">20.2</td><td data-rankings="/nba_stats/rankings/teams/2014-15/STL/?selected=1610612766" data-rank="30">6.1</td><td data-rankings="/nba_stats/rankings/teams/2014-15/BLK/?selected=1610612766" data-rank="6">5.5</td><td data-rankings="/nba_stats/rankings/teams/2014-15/TOV/?selected=1610612766" data-rank="1">11.9</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2014-15/+/-/?selected=1610612766" data-rank="23">-3.1</td><td data-rankings="/nba_stats/rankings/teams/2014-15/FGM/?selected=1610612766" data-rank="26">35.5</td><td data-rankings="/nba_stats/rankings/teams/2014-15/FGA/?selected=1610612766" data-rank="10">84.5</td><td data-rankings="/nba_stats/rankings/teams/2014-15/FG%25/?selected=1610612766" data-rank="29">42.0</td><td data-rankings="/nba_stats/rankings/teams/2014-15/3PM/?selected=1610612766" data-rank="26">6.1</td><td data-rankings="/nba_stats/rankings/teams/2014-15/3PA/?selected=1610612766" data-rank="24">19.1</td><td data-rankings="/nba_stats/rankings/teams/2014-15/3P%25/?selected=1610612766" data-rank="30">31.8</td><td data-rankings="/nba_stats/rankings/teams/2014-15/FTM/?selected=1610612766" data-rank="13">17.0</td><td data-rankings="/nba_stats/rankings/teams/2014-15/FTA/?selected=1610612766" data-rank="14">22.8</td><td data-rankings="/nba_stats/rankings/teams/2014-15/FT%25/?selected=1610612766" data-rank="19">74.8</td><td data-rankings="/nba_stats/rankings/teams/2014-15/W-L/?selected=1610612766" data-rank="22">33-49</td>
+</tr>
+      
+      <tr data-span="2013-14"><th>2013-14</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2013-14/PTS/?selected=1610612766" data-rank="23">96.9</td><td data-rankings="/nba_stats/rankings/teams/2013-14/OREB/?selected=1610612766" data-rank="25">9.5</td><td data-rankings="/nba_stats/rankings/teams/2013-14/DREB/?selected=1610612766" data-rank="7">33.2</td><td data-rankings="/nba_stats/rankings/teams/2013-14/REB/?selected=1610612766" data-rank="15">42.7</td><td data-rankings="/nba_stats/rankings/teams/2013-14/AST/?selected=1610612766" data-rank="16">21.7</td><td data-rankings="/nba_stats/rankings/teams/2013-14/STL/?selected=1610612766" data-rank="29">6.1</td><td data-rankings="/nba_stats/rankings/teams/2013-14/BLK/?selected=1610612766" data-rank="8">5.1</td><td data-rankings="/nba_stats/rankings/teams/2013-14/TOV/?selected=1610612766" data-rank="1">12.3</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2013-14/+/-/?selected=1610612766" data-rank="16">-0.2</td><td data-rankings="/nba_stats/rankings/teams/2013-14/FGM/?selected=1610612766" data-rank="25">36.3</td><td data-rankings="/nba_stats/rankings/teams/2013-14/FGA/?selected=1610612766" data-rank="21">82.1</td><td data-rankings="/nba_stats/rankings/teams/2013-14/FG%25/?selected=1610612766" data-rank="25">44.2</td><td data-rankings="/nba_stats/rankings/teams/2013-14/3PM/?selected=1610612766" data-rank="25">6.3</td><td data-rankings="/nba_stats/rankings/teams/2013-14/3PA/?selected=1610612766" data-rank="27">17.9</td><td data-rankings="/nba_stats/rankings/teams/2013-14/3P%25/?selected=1610612766" data-rank="23">35.1</td><td data-rankings="/nba_stats/rankings/teams/2013-14/FTM/?selected=1610612766" data-rank="14">18.0</td><td data-rankings="/nba_stats/rankings/teams/2013-14/FTA/?selected=1610612766" data-rank="9">24.4</td><td data-rankings="/nba_stats/rankings/teams/2013-14/FT%25/?selected=1610612766" data-rank="24">73.7</td><td data-rankings="/nba_stats/rankings/teams/2013-14/W-L/?selected=1610612766" data-rank="16">43-39</td>
+</tr>
+      
+      <tr data-span="2012-13"><th>2012-13</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2012-13/PTS/?selected=1610612766" data-rank="26">93.4</td><td data-rankings="/nba_stats/rankings/teams/2012-13/OREB/?selected=1610612766" data-rank="16">11.2</td><td data-rankings="/nba_stats/rankings/teams/2012-13/DREB/?selected=1610612766" data-rank="28">29.1</td><td data-rankings="/nba_stats/rankings/teams/2012-13/REB/?selected=1610612766" data-rank="27">40.3</td><td data-rankings="/nba_stats/rankings/teams/2012-13/AST/?selected=1610612766" data-rank="29">19.4</td><td data-rankings="/nba_stats/rankings/teams/2012-13/STL/?selected=1610612766" data-rank="22">7.2</td><td data-rankings="/nba_stats/rankings/teams/2012-13/BLK/?selected=1610612766" data-rank="6">5.8</td><td data-rankings="/nba_stats/rankings/teams/2012-13/TOV/?selected=1610612766" data-rank="8">14.1</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2012-13/+/-/?selected=1610612766" data-rank="30">-9.2</td><td data-rankings="/nba_stats/rankings/teams/2012-13/FGM/?selected=1610612766" data-rank="30">34.4</td><td data-rankings="/nba_stats/rankings/teams/2012-13/FGA/?selected=1610612766" data-rank="20">81.1</td><td data-rankings="/nba_stats/rankings/teams/2012-13/FG%25/?selected=1610612766" data-rank="30">42.5</td><td data-rankings="/nba_stats/rankings/teams/2012-13/3PM/?selected=1610612766" data-rank="27">5.7</td><td data-rankings="/nba_stats/rankings/teams/2012-13/3PA/?selected=1610612766" data-rank="27">17.1</td><td data-rankings="/nba_stats/rankings/teams/2012-13/3P%25/?selected=1610612766" data-rank="27">33.5</td><td data-rankings="/nba_stats/rankings/teams/2012-13/FTM/?selected=1610612766" data-rank="4">18.9</td><td data-rankings="/nba_stats/rankings/teams/2012-13/FTA/?selected=1610612766" data-rank="5">25.1</td><td data-rankings="/nba_stats/rankings/teams/2012-13/FT%25/?selected=1610612766" data-rank="18">75.0</td><td data-rankings="/nba_stats/rankings/teams/2012-13/W-L/?selected=1610612766" data-rank="29">21-61</td>
+</tr>
+      
+      <tr data-span="2011-12"><th>2011-12</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2011-12/PTS/?selected=1610612766" data-rank="30">87.0</td><td data-rankings="/nba_stats/rankings/teams/2011-12/OREB/?selected=1610612766" data-rank="25">10.3</td><td data-rankings="/nba_stats/rankings/teams/2011-12/DREB/?selected=1610612766" data-rank="28">28.7</td><td data-rankings="/nba_stats/rankings/teams/2011-12/REB/?selected=1610612766" data-rank="29">39.0</td><td data-rankings="/nba_stats/rankings/teams/2011-12/AST/?selected=1610612766" data-rank="18">20.1</td><td data-rankings="/nba_stats/rankings/teams/2011-12/STL/?selected=1610612766" data-rank="29">6.0</td><td data-rankings="/nba_stats/rankings/teams/2011-12/BLK/?selected=1610612766" data-rank="5">5.5</td><td data-rankings="/nba_stats/rankings/teams/2011-12/TOV/?selected=1610612766" data-rank="14">14.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2011-12/+/-/?selected=1610612766" data-rank="30">-13.9</td><td data-rankings="/nba_stats/rankings/teams/2011-12/FGM/?selected=1610612766" data-rank="30">33.2</td><td data-rankings="/nba_stats/rankings/teams/2011-12/FGA/?selected=1610612766" data-rank="23">80.2</td><td data-rankings="/nba_stats/rankings/teams/2011-12/FG%25/?selected=1610612766" data-rank="30">41.4</td><td data-rankings="/nba_stats/rankings/teams/2011-12/3PM/?selected=1610612766" data-rank="29">4.0</td><td data-rankings="/nba_stats/rankings/teams/2011-12/3PA/?selected=1610612766" data-rank="27">13.5</td><td data-rankings="/nba_stats/rankings/teams/2011-12/3P%25/?selected=1610612766" data-rank="30">29.5</td><td data-rankings="/nba_stats/rankings/teams/2011-12/FTM/?selected=1610612766" data-rank="16">16.5</td><td data-rankings="/nba_stats/rankings/teams/2011-12/FTA/?selected=1610612766" data-rank="14">22.2</td><td data-rankings="/nba_stats/rankings/teams/2011-12/FT%25/?selected=1610612766" data-rank="20">74.6</td><td data-rankings="/nba_stats/rankings/teams/2011-12/W-L/?selected=1610612766" data-rank="30">7-59</td>
+</tr>
+      
+      <tr data-span="2010-11"><th>2010-11</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2010-11/PTS/?selected=1610612766" data-rank="29">93.3</td><td data-rankings="/nba_stats/rankings/teams/2010-11/OREB/?selected=1610612766" data-rank="21">10.3</td><td data-rankings="/nba_stats/rankings/teams/2010-11/DREB/?selected=1610612766" data-rank="22">29.8</td><td data-rankings="/nba_stats/rankings/teams/2010-11/REB/?selected=1610612766" data-rank="24">40.1</td><td data-rankings="/nba_stats/rankings/teams/2010-11/AST/?selected=1610612766" data-rank="17">21.1</td><td data-rankings="/nba_stats/rankings/teams/2010-11/STL/?selected=1610612766" data-rank="28">6.4</td><td data-rankings="/nba_stats/rankings/teams/2010-11/BLK/?selected=1610612766" data-rank="8">5.3</td><td data-rankings="/nba_stats/rankings/teams/2010-11/TOV/?selected=1610612766" data-rank="21">14.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2010-11/+/-/?selected=1610612766" data-rank="24">-4.0</td><td data-rankings="/nba_stats/rankings/teams/2010-11/FGM/?selected=1610612766" data-rank="29">35.0</td><td data-rankings="/nba_stats/rankings/teams/2010-11/FGA/?selected=1610612766" data-rank="28">77.6</td><td data-rankings="/nba_stats/rankings/teams/2010-11/FG%25/?selected=1610612766" data-rank="22">45.1</td><td data-rankings="/nba_stats/rankings/teams/2010-11/3PM/?selected=1610612766" data-rank="27">4.8</td><td data-rankings="/nba_stats/rankings/teams/2010-11/3PA/?selected=1610612766" data-rank="26">14.7</td><td data-rankings="/nba_stats/rankings/teams/2010-11/3P%25/?selected=1610612766" data-rank="29">32.7</td><td data-rankings="/nba_stats/rankings/teams/2010-11/FTM/?selected=1610612766" data-rank="13">18.4</td><td data-rankings="/nba_stats/rankings/teams/2010-11/FTA/?selected=1610612766" data-rank="12">24.4</td><td data-rankings="/nba_stats/rankings/teams/2010-11/FT%25/?selected=1610612766" data-rank="21">75.6</td><td data-rankings="/nba_stats/rankings/teams/2010-11/W-L/?selected=1610612766" data-rank="22">34-48</td>
+</tr>
+      
+      <tr data-span="2009-10"><th>2009-10</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2009-10/PTS/?selected=1610612766" data-rank="28">95.3</td><td data-rankings="/nba_stats/rankings/teams/2009-10/OREB/?selected=1610612766" data-rank="21">10.5</td><td data-rankings="/nba_stats/rankings/teams/2009-10/DREB/?selected=1610612766" data-rank="18">30.4</td><td data-rankings="/nba_stats/rankings/teams/2009-10/REB/?selected=1610612766" data-rank="22">40.8</td><td data-rankings="/nba_stats/rankings/teams/2009-10/AST/?selected=1610612766" data-rank="22">20.2</td><td data-rankings="/nba_stats/rankings/teams/2009-10/STL/?selected=1610612766" data-rank="8">7.7</td><td data-rankings="/nba_stats/rankings/teams/2009-10/BLK/?selected=1610612766" data-rank="7">5.4</td><td data-rankings="/nba_stats/rankings/teams/2009-10/TOV/?selected=1610612766" data-rank="28">15.7</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2009-10/+/-/?selected=1610612766" data-rank="15">+1.5</td><td data-rankings="/nba_stats/rankings/teams/2009-10/FGM/?selected=1610612766" data-rank="29">34.9</td><td data-rankings="/nba_stats/rankings/teams/2009-10/FGA/?selected=1610612766" data-rank="29">76.9</td><td data-rankings="/nba_stats/rankings/teams/2009-10/FG%25/?selected=1610612766" data-rank="22">45.3</td><td data-rankings="/nba_stats/rankings/teams/2009-10/3PM/?selected=1610612766" data-rank="22">5.6</td><td data-rankings="/nba_stats/rankings/teams/2009-10/3PA/?selected=1610612766" data-rank="22">16.2</td><td data-rankings="/nba_stats/rankings/teams/2009-10/3P%25/?selected=1610612766" data-rank="19">34.6</td><td data-rankings="/nba_stats/rankings/teams/2009-10/FTM/?selected=1610612766" data-rank="4">20.0</td><td data-rankings="/nba_stats/rankings/teams/2009-10/FTA/?selected=1610612766" data-rank="5">26.6</td><td data-rankings="/nba_stats/rankings/teams/2009-10/FT%25/?selected=1610612766" data-rank="20">75.1</td><td data-rankings="/nba_stats/rankings/teams/2009-10/W-L/?selected=1610612766" data-rank="15">44-38</td>
+</tr>
+      
+      <tr data-span="2008-09"><th>2008-09</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2008-09/PTS/?selected=1610612766" data-rank="30">93.6</td><td data-rankings="/nba_stats/rankings/teams/2008-09/OREB/?selected=1610612766" data-rank="18">10.8</td><td data-rankings="/nba_stats/rankings/teams/2008-09/DREB/?selected=1610612766" data-rank="24">28.9</td><td data-rankings="/nba_stats/rankings/teams/2008-09/REB/?selected=1610612766" data-rank="26">39.7</td><td data-rankings="/nba_stats/rankings/teams/2008-09/AST/?selected=1610612766" data-rank="10">21.2</td><td data-rankings="/nba_stats/rankings/teams/2008-09/STL/?selected=1610612766" data-rank="19">7.1</td><td data-rankings="/nba_stats/rankings/teams/2008-09/BLK/?selected=1610612766" data-rank="14">4.8</td><td data-rankings="/nba_stats/rankings/teams/2008-09/TOV/?selected=1610612766" data-rank="27">15.6</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2008-09/+/-/?selected=1610612766" data-rank="20">-1.3</td><td data-rankings="/nba_stats/rankings/teams/2008-09/FGM/?selected=1610612766" data-rank="29">35.0</td><td data-rankings="/nba_stats/rankings/teams/2008-09/FGA/?selected=1610612766" data-rank="30">76.8</td><td data-rankings="/nba_stats/rankings/teams/2008-09/FG%25/?selected=1610612766" data-rank="18">45.5</td><td data-rankings="/nba_stats/rankings/teams/2008-09/3PM/?selected=1610612766" data-rank="22">6.0</td><td data-rankings="/nba_stats/rankings/teams/2008-09/3PA/?selected=1610612766" data-rank="22">16.3</td><td data-rankings="/nba_stats/rankings/teams/2008-09/3P%25/?selected=1610612766" data-rank="15">36.6</td><td data-rankings="/nba_stats/rankings/teams/2008-09/FTM/?selected=1610612766" data-rank="26">17.7</td><td data-rankings="/nba_stats/rankings/teams/2008-09/FTA/?selected=1610612766" data-rank="18">24.0</td><td data-rankings="/nba_stats/rankings/teams/2008-09/FT%25/?selected=1610612766" data-rank="27">74.0</td><td data-rankings="/nba_stats/rankings/teams/2008-09/W-L/?selected=1610612766" data-rank="19">35-47</td>
+</tr>
+      
+      <tr data-span="2007-08"><th>2007-08</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2007-08/PTS/?selected=1610612766" data-rank="19">97.1</td><td data-rankings="/nba_stats/rankings/teams/2007-08/OREB/?selected=1610612766" data-rank="20">10.9</td><td data-rankings="/nba_stats/rankings/teams/2007-08/DREB/?selected=1610612766" data-rank="22">29.8</td><td data-rankings="/nba_stats/rankings/teams/2007-08/REB/?selected=1610612766" data-rank="26">40.6</td><td data-rankings="/nba_stats/rankings/teams/2007-08/AST/?selected=1610612766" data-rank="16">21.3</td><td data-rankings="/nba_stats/rankings/teams/2007-08/STL/?selected=1610612766" data-rank="12">7.5</td><td data-rankings="/nba_stats/rankings/teams/2007-08/BLK/?selected=1610612766" data-rank="10">4.9</td><td data-rankings="/nba_stats/rankings/teams/2007-08/TOV/?selected=1610612766" data-rank="20">14.7</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2007-08/+/-/?selected=1610612766" data-rank="22">-4.4</td><td data-rankings="/nba_stats/rankings/teams/2007-08/FGM/?selected=1610612766" data-rank="24">36.1</td><td data-rankings="/nba_stats/rankings/teams/2007-08/FGA/?selected=1610612766" data-rank="20">79.9</td><td data-rankings="/nba_stats/rankings/teams/2007-08/FG%25/?selected=1610612766" data-rank="17">45.2</td><td data-rankings="/nba_stats/rankings/teams/2007-08/3PM/?selected=1610612766" data-rank="16">6.5</td><td data-rankings="/nba_stats/rankings/teams/2007-08/3PA/?selected=1610612766" data-rank="16">17.6</td><td data-rankings="/nba_stats/rankings/teams/2007-08/3P%25/?selected=1610612766" data-rank="12">36.7</td><td data-rankings="/nba_stats/rankings/teams/2007-08/FTM/?selected=1610612766" data-rank="18">18.4</td><td data-rankings="/nba_stats/rankings/teams/2007-08/FTA/?selected=1610612766" data-rank="11">25.8</td><td data-rankings="/nba_stats/rankings/teams/2007-08/FT%25/?selected=1610612766" data-rank="29">71.4</td><td data-rankings="/nba_stats/rankings/teams/2007-08/W-L/?selected=1610612766" data-rank="23">32-50</td>
+</tr>
+      
+      <tr data-span="2006-07"><th>2006-07</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2006-07/PTS/?selected=1610612766" data-rank="18">96.9</td><td data-rankings="/nba_stats/rankings/teams/2006-07/OREB/?selected=1610612766" data-rank="15">11.2</td><td data-rankings="/nba_stats/rankings/teams/2006-07/DREB/?selected=1610612766" data-rank="26">28.6</td><td data-rankings="/nba_stats/rankings/teams/2006-07/REB/?selected=1610612766" data-rank="23">39.8</td><td data-rankings="/nba_stats/rankings/teams/2006-07/AST/?selected=1610612766" data-rank="8">22.4</td><td data-rankings="/nba_stats/rankings/teams/2006-07/STL/?selected=1610612766" data-rank="4">7.8</td><td data-rankings="/nba_stats/rankings/teams/2006-07/BLK/?selected=1610612766" data-rank="19">4.5</td><td data-rankings="/nba_stats/rankings/teams/2006-07/TOV/?selected=1610612766" data-rank="13">14.9</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2006-07/+/-/?selected=1610612766" data-rank="25">-3.8</td><td data-rankings="/nba_stats/rankings/teams/2006-07/FGM/?selected=1610612766" data-rank="17">36.1</td><td data-rankings="/nba_stats/rankings/teams/2006-07/FGA/?selected=1610612766" data-rank="10">81.0</td><td data-rankings="/nba_stats/rankings/teams/2006-07/FG%25/?selected=1610612766" data-rank="25">44.6</td><td data-rankings="/nba_stats/rankings/teams/2006-07/3PM/?selected=1610612766" data-rank="21">5.6</td><td data-rankings="/nba_stats/rankings/teams/2006-07/3PA/?selected=1610612766" data-rank="20">15.6</td><td data-rankings="/nba_stats/rankings/teams/2006-07/3P%25/?selected=1610612766" data-rank="12">35.7</td><td data-rankings="/nba_stats/rankings/teams/2006-07/FTM/?selected=1610612766" data-rank="15">19.1</td><td data-rankings="/nba_stats/rankings/teams/2006-07/FTA/?selected=1610612766" data-rank="13">26.0</td><td data-rankings="/nba_stats/rankings/teams/2006-07/FT%25/?selected=1610612766" data-rank="22">73.4</td><td data-rankings="/nba_stats/rankings/teams/2006-07/W-L/?selected=1610612766" data-rank="21">33-49</td>
+</tr>
+      
+      <tr data-span="2005-06"><th>2005-06</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2005-06/PTS/?selected=1610612766" data-rank="18">96.9</td><td data-rankings="/nba_stats/rankings/teams/2005-06/OREB/?selected=1610612766" data-rank="7">12.1</td><td data-rankings="/nba_stats/rankings/teams/2005-06/DREB/?selected=1610612766" data-rank="27">27.7</td><td data-rankings="/nba_stats/rankings/teams/2005-06/REB/?selected=1610612766" data-rank="24">39.8</td><td data-rankings="/nba_stats/rankings/teams/2005-06/AST/?selected=1610612766" data-rank="10">20.9</td><td data-rankings="/nba_stats/rankings/teams/2005-06/STL/?selected=1610612766" data-rank="1">10.0</td><td data-rankings="/nba_stats/rankings/teams/2005-06/BLK/?selected=1610612766" data-rank="18">4.3</td><td data-rankings="/nba_stats/rankings/teams/2005-06/TOV/?selected=1610612766" data-rank="14">14.2</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2005-06/+/-/?selected=1610612766" data-rank="27">-4.0</td><td data-rankings="/nba_stats/rankings/teams/2005-06/FGM/?selected=1610612766" data-rank="14">36.1</td><td data-rankings="/nba_stats/rankings/teams/2005-06/FGA/?selected=1610612766" data-rank="2">83.5</td><td data-rankings="/nba_stats/rankings/teams/2005-06/FG%25/?selected=1610612766" data-rank="28">43.3</td><td data-rankings="/nba_stats/rankings/teams/2005-06/3PM/?selected=1610612766" data-rank="19">5.2</td><td data-rankings="/nba_stats/rankings/teams/2005-06/3PA/?selected=1610612766" data-rank="19">15.4</td><td data-rankings="/nba_stats/rankings/teams/2005-06/3P%25/?selected=1610612766" data-rank="23">33.9</td><td data-rankings="/nba_stats/rankings/teams/2005-06/FTM/?selected=1610612766" data-rank="19">19.4</td><td data-rankings="/nba_stats/rankings/teams/2005-06/FTA/?selected=1610612766" data-rank="12">26.7</td><td data-rankings="/nba_stats/rankings/teams/2005-06/FT%25/?selected=1610612766" data-rank="21">72.9</td><td data-rankings="/nba_stats/rankings/teams/2005-06/W-L/?selected=1610612766" data-rank="27">26-56</td>
+</tr>
+      
+      <tr data-span="2004-05"><th>2004-05</th><td>Charlotte Bobcats</td><td data-rankings="/nba_stats/rankings/teams/2004-05/PTS/?selected=1610612766" data-rank="22">94.3</td><td data-rankings="/nba_stats/rankings/teams/2004-05/OREB/?selected=1610612766" data-rank="4">13.2</td><td data-rankings="/nba_stats/rankings/teams/2004-05/DREB/?selected=1610612766" data-rank="25">28.5</td><td data-rankings="/nba_stats/rankings/teams/2004-05/REB/?selected=1610612766" data-rank="19">41.7</td><td data-rankings="/nba_stats/rankings/teams/2004-05/AST/?selected=1610612766" data-rank="10">21.9</td><td data-rankings="/nba_stats/rankings/teams/2004-05/STL/?selected=1610612766" data-rank="5">8.5</td><td data-rankings="/nba_stats/rankings/teams/2004-05/BLK/?selected=1610612766" data-rank="11">5.4</td><td data-rankings="/nba_stats/rankings/teams/2004-05/TOV/?selected=1610612766" data-rank="18">14.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2004-05/+/-/?selected=1610612766" data-rank="28">-6.0</td><td data-rankings="/nba_stats/rankings/teams/2004-05/FGM/?selected=1610612766" data-rank="13">36.1</td><td data-rankings="/nba_stats/rankings/teams/2004-05/FGA/?selected=1610612766" data-rank="4">83.6</td><td data-rankings="/nba_stats/rankings/teams/2004-05/FG%25/?selected=1610612766" data-rank="25">43.2</td><td data-rankings="/nba_stats/rankings/teams/2004-05/3PM/?selected=1610612766" data-rank="24">3.9</td><td data-rankings="/nba_stats/rankings/teams/2004-05/3PA/?selected=1610612766" data-rank="28">10.7</td><td data-rankings="/nba_stats/rankings/teams/2004-05/3P%25/?selected=1610612766" data-rank="8">36.3</td><td data-rankings="/nba_stats/rankings/teams/2004-05/FTM/?selected=1610612766" data-rank="25">18.1</td><td data-rankings="/nba_stats/rankings/teams/2004-05/FTA/?selected=1610612766" data-rank="17">25.6</td><td data-rankings="/nba_stats/rankings/teams/2004-05/FT%25/?selected=1610612766" data-rank="29">70.9</td><td data-rankings="/nba_stats/rankings/teams/2004-05/W-L/?selected=1610612766" data-rank="28">18-64</td>
+</tr>
+      
+      <tr data-span="2001-02"><th>2001-02</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2001-02/PTS/?selected=1610612766" data-rank="20">93.9</td><td data-rankings="/nba_stats/rankings/teams/2001-02/OREB/?selected=1610612766" data-rank="9">12.9</td><td data-rankings="/nba_stats/rankings/teams/2001-02/DREB/?selected=1610612766" data-rank="12">30.5</td><td data-rankings="/nba_stats/rankings/teams/2001-02/REB/?selected=1610612766" data-rank="6">43.5</td><td data-rankings="/nba_stats/rankings/teams/2001-02/AST/?selected=1610612766" data-rank="18">21.5</td><td data-rankings="/nba_stats/rankings/teams/2001-02/STL/?selected=1610612766" data-rank="12">8.0</td><td data-rankings="/nba_stats/rankings/teams/2001-02/BLK/?selected=1610612766" data-rank="10">5.6</td><td data-rankings="/nba_stats/rankings/teams/2001-02/TOV/?selected=1610612766" data-rank="9">14.0</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2001-02/+/-/?selected=1610612766" data-rank="13">+1.0</td><td data-rankings="/nba_stats/rankings/teams/2001-02/FGM/?selected=1610612766" data-rank="20">35.3</td><td data-rankings="/nba_stats/rankings/teams/2001-02/FGA/?selected=1610612766" data-rank="19">80.2</td><td data-rankings="/nba_stats/rankings/teams/2001-02/FG%25/?selected=1610612766" data-rank="18">44.0</td><td data-rankings="/nba_stats/rankings/teams/2001-02/3PM/?selected=1610612766" data-rank="22">4.2</td><td data-rankings="/nba_stats/rankings/teams/2001-02/3PA/?selected=1610612766" data-rank="23">12.1</td><td data-rankings="/nba_stats/rankings/teams/2001-02/3P%25/?selected=1610612766" data-rank="18">34.8</td><td data-rankings="/nba_stats/rankings/teams/2001-02/FTM/?selected=1610612766" data-rank="8">19.1</td><td data-rankings="/nba_stats/rankings/teams/2001-02/FTA/?selected=1610612766" data-rank="7">25.7</td><td data-rankings="/nba_stats/rankings/teams/2001-02/FT%25/?selected=1610612766" data-rank="18">74.5</td><td data-rankings="/nba_stats/rankings/teams/2001-02/W-L/?selected=1610612766" data-rank="11">44-38</td>
+</tr>
+      
+      <tr data-span="2000-01"><th>2000-01</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/2000-01/PTS/?selected=1610612766" data-rank="24">91.9</td><td data-rankings="/nba_stats/rankings/teams/2000-01/OREB/?selected=1610612766" data-rank="8">12.6</td><td data-rankings="/nba_stats/rankings/teams/2000-01/DREB/?selected=1610612766" data-rank="4">31.8</td><td data-rankings="/nba_stats/rankings/teams/2000-01/REB/?selected=1610612766" data-rank="7">44.4</td><td data-rankings="/nba_stats/rankings/teams/2000-01/AST/?selected=1610612766" data-rank="6">23.2</td><td data-rankings="/nba_stats/rankings/teams/2000-01/STL/?selected=1610612766" data-rank="11">8.1</td><td data-rankings="/nba_stats/rankings/teams/2000-01/BLK/?selected=1610612766" data-rank="11">5.5</td><td data-rankings="/nba_stats/rankings/teams/2000-01/TOV/?selected=1610612766" data-rank="8">14.4</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/2000-01/+/-/?selected=1610612766" data-rank="14">+2.1</td><td data-rankings="/nba_stats/rankings/teams/2000-01/FGM/?selected=1610612766" data-rank="24">34.1</td><td data-rankings="/nba_stats/rankings/teams/2000-01/FGA/?selected=1610612766" data-rank="17">79.3</td><td data-rankings="/nba_stats/rankings/teams/2000-01/FG%25/?selected=1610612766" data-rank="22">43.1</td><td data-rankings="/nba_stats/rankings/teams/2000-01/3PM/?selected=1610612766" data-rank="19">4.1</td><td data-rankings="/nba_stats/rankings/teams/2000-01/3PA/?selected=1610612766" data-rank="20">12.0</td><td data-rankings="/nba_stats/rankings/teams/2000-01/3P%25/?selected=1610612766" data-rank="17">34.6</td><td data-rankings="/nba_stats/rankings/teams/2000-01/FTM/?selected=1610612766" data-rank="8">19.5</td><td data-rankings="/nba_stats/rankings/teams/2000-01/FTA/?selected=1610612766" data-rank="8">26.2</td><td data-rankings="/nba_stats/rankings/teams/2000-01/FT%25/?selected=1610612766" data-rank="18">74.5</td><td data-rankings="/nba_stats/rankings/teams/2000-01/W-L/?selected=1610612766" data-rank="14">46-36</td>
+</tr>
+      
+      <tr data-span="1999-00"><th>1999-00</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1999-00/PTS/?selected=1610612766" data-rank="14">98.4</td><td data-rankings="/nba_stats/rankings/teams/1999-00/OREB/?selected=1610612766" data-rank="27">10.8</td><td data-rankings="/nba_stats/rankings/teams/1999-00/DREB/?selected=1610612766" data-rank="3">32.1</td><td data-rankings="/nba_stats/rankings/teams/1999-00/REB/?selected=1610612766" data-rank="16">42.9</td><td data-rankings="/nba_stats/rankings/teams/1999-00/AST/?selected=1610612766" data-rank="4">24.7</td><td data-rankings="/nba_stats/rankings/teams/1999-00/STL/?selected=1610612766" data-rank="6">8.9</td><td data-rankings="/nba_stats/rankings/teams/1999-00/BLK/?selected=1610612766" data-rank="7">5.9</td><td data-rankings="/nba_stats/rankings/teams/1999-00/TOV/?selected=1610612766" data-rank="9">14.7</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1999-00/+/-/?selected=1610612766" data-rank="9">+2.6</td><td data-rankings="/nba_stats/rankings/teams/1999-00/FGM/?selected=1610612766" data-rank="25">35.8</td><td data-rankings="/nba_stats/rankings/teams/1999-00/FGA/?selected=1610612766" data-rank="22">79.7</td><td data-rankings="/nba_stats/rankings/teams/1999-00/FG%25/?selected=1610612766" data-rank="17">44.9</td><td data-rankings="/nba_stats/rankings/teams/1999-00/3PM/?selected=1610612766" data-rank="20">4.1</td><td data-rankings="/nba_stats/rankings/teams/1999-00/3PA/?selected=1610612766" data-rank="19">12.2</td><td data-rankings="/nba_stats/rankings/teams/1999-00/3P%25/?selected=1610612766" data-rank="18">33.9</td><td data-rankings="/nba_stats/rankings/teams/1999-00/FTM/?selected=1610612766" data-rank="2">22.7</td><td data-rankings="/nba_stats/rankings/teams/1999-00/FTA/?selected=1610612766" data-rank="2">30.0</td><td data-rankings="/nba_stats/rankings/teams/1999-00/FT%25/?selected=1610612766" data-rank="13">75.8</td><td data-rankings="/nba_stats/rankings/teams/1999-00/W-L/?selected=1610612766" data-rank="10">49-33</td>
+</tr>
+      
+      <tr data-span="1998-99"><th>1998-99</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1998-99/PTS/?selected=1610612766" data-rank="11">92.9</td><td data-rankings="/nba_stats/rankings/teams/1998-99/OREB/?selected=1610612766" data-rank="28">9.6</td><td data-rankings="/nba_stats/rankings/teams/1998-99/DREB/?selected=1610612766" data-rank="10">29.9</td><td data-rankings="/nba_stats/rankings/teams/1998-99/REB/?selected=1610612766" data-rank="25">39.5</td><td data-rankings="/nba_stats/rankings/teams/1998-99/AST/?selected=1610612766" data-rank="5">22.2</td><td data-rankings="/nba_stats/rankings/teams/1998-99/STL/?selected=1610612766" data-rank="6">8.9</td><td data-rankings="/nba_stats/rankings/teams/1998-99/BLK/?selected=1610612766" data-rank="16">4.9</td><td data-rankings="/nba_stats/rankings/teams/1998-99/TOV/?selected=1610612766" data-rank="19">15.9</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1998-99/+/-/?selected=1610612766" data-rank="16">-0.1</td><td data-rankings="/nba_stats/rankings/teams/1998-99/FGM/?selected=1610612766" data-rank="20">33.4</td><td data-rankings="/nba_stats/rankings/teams/1998-99/FGA/?selected=1610612766" data-rank="24">74.4</td><td data-rankings="/nba_stats/rankings/teams/1998-99/FG%25/?selected=1610612766" data-rank="7">44.9</td><td data-rankings="/nba_stats/rankings/teams/1998-99/3PM/?selected=1610612766" data-rank="8">5.4</td><td data-rankings="/nba_stats/rankings/teams/1998-99/3PA/?selected=1610612766" data-rank="8">14.7</td><td data-rankings="/nba_stats/rankings/teams/1998-99/3P%25/?selected=1610612766" data-rank="5">36.5</td><td data-rankings="/nba_stats/rankings/teams/1998-99/FTM/?selected=1610612766" data-rank="4">20.7</td><td data-rankings="/nba_stats/rankings/teams/1998-99/FTA/?selected=1610612766" data-rank="7">27.7</td><td data-rankings="/nba_stats/rankings/teams/1998-99/FT%25/?selected=1610612766" data-rank="8">74.7</td><td data-rankings="/nba_stats/rankings/teams/1998-99/W-L/?selected=1610612766" data-rank="16">26-24</td>
+</tr>
+      
+      <tr data-span="1997-98"><th>1997-98</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1997-98/PTS/?selected=1610612766" data-rank="10">96.6</td><td data-rankings="/nba_stats/rankings/teams/1997-98/OREB/?selected=1610612766" data-rank="22">12.0</td><td data-rankings="/nba_stats/rankings/teams/1997-98/DREB/?selected=1610612766" data-rank="14">28.5</td><td data-rankings="/nba_stats/rankings/teams/1997-98/REB/?selected=1610612766" data-rank="21">40.6</td><td data-rankings="/nba_stats/rankings/teams/1997-98/AST/?selected=1610612766" data-rank="8">23.7</td><td data-rankings="/nba_stats/rankings/teams/1997-98/STL/?selected=1610612766" data-rank="11">8.4</td><td data-rankings="/nba_stats/rankings/teams/1997-98/BLK/?selected=1610612766" data-rank="26">3.8</td><td data-rankings="/nba_stats/rankings/teams/1997-98/TOV/?selected=1610612766" data-rank="12">15.2</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1997-98/+/-/?selected=1610612766" data-rank="12">+2.0</td><td data-rankings="/nba_stats/rankings/teams/1997-98/FGM/?selected=1610612766" data-rank="11">36.2</td><td data-rankings="/nba_stats/rankings/teams/1997-98/FGA/?selected=1610612766" data-rank="24">77.4</td><td data-rankings="/nba_stats/rankings/teams/1997-98/FG%25/?selected=1610612766" data-rank="5">46.8</td><td data-rankings="/nba_stats/rankings/teams/1997-98/3PM/?selected=1610612766" data-rank="12">4.2</td><td data-rankings="/nba_stats/rankings/teams/1997-98/3PA/?selected=1610612766" data-rank="19">11.0</td><td data-rankings="/nba_stats/rankings/teams/1997-98/3P%25/?selected=1610612766" data-rank="3">38.3</td><td data-rankings="/nba_stats/rankings/teams/1997-98/FTM/?selected=1610612766" data-rank="11">20.0</td><td data-rankings="/nba_stats/rankings/teams/1997-98/FTA/?selected=1610612766" data-rank="9">26.7</td><td data-rankings="/nba_stats/rankings/teams/1997-98/FT%25/?selected=1610612766" data-rank="10">75.1</td><td data-rankings="/nba_stats/rankings/teams/1997-98/W-L/?selected=1610612766" data-rank="9">51-31</td>
+</tr>
+      
+      <tr data-span="1996-97"><th>1996-97</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1996-97/PTS/?selected=1610612766" data-rank="12">98.9</td><td data-rankings="/nba_stats/rankings/teams/1996-97/OREB/?selected=1610612766" data-rank="26">11.1</td><td data-rankings="/nba_stats/rankings/teams/1996-97/DREB/?selected=1610612766" data-rank="17">28.0</td><td data-rankings="/nba_stats/rankings/teams/1996-97/REB/?selected=1610612766" data-rank="26">39.1</td><td data-rankings="/nba_stats/rankings/teams/1996-97/AST/?selected=1610612766" data-rank="4">24.6</td><td data-rankings="/nba_stats/rankings/teams/1996-97/STL/?selected=1610612766" data-rank="26">7.3</td><td data-rankings="/nba_stats/rankings/teams/1996-97/BLK/?selected=1610612766" data-rank="21">4.3</td><td data-rankings="/nba_stats/rankings/teams/1996-97/TOV/?selected=1610612766" data-rank="5">14.7</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1996-97/+/-/?selected=1610612766" data-rank="11">+1.8</td><td data-rankings="/nba_stats/rankings/teams/1996-97/FGM/?selected=1610612766" data-rank="15">36.4</td><td data-rankings="/nba_stats/rankings/teams/1996-97/FGA/?selected=1610612766" data-rank="21">77.3</td><td data-rankings="/nba_stats/rankings/teams/1996-97/FG%25/?selected=1610612766" data-rank="4">47.1</td><td data-rankings="/nba_stats/rankings/teams/1996-97/3PM/?selected=1610612766" data-rank="5">7.2</td><td data-rankings="/nba_stats/rankings/teams/1996-97/3PA/?selected=1610612766" data-rank="13">16.9</td><td data-rankings="/nba_stats/rankings/teams/1996-97/3P%25/?selected=1610612766" data-rank="1">42.8</td><td data-rankings="/nba_stats/rankings/teams/1996-97/FTM/?selected=1610612766" data-rank="13">18.8</td><td data-rankings="/nba_stats/rankings/teams/1996-97/FTA/?selected=1610612766" data-rank="21">24.2</td><td data-rankings="/nba_stats/rankings/teams/1996-97/FT%25/?selected=1610612766" data-rank="2">77.7</td><td data-rankings="/nba_stats/rankings/teams/1996-97/W-L/?selected=1610612766" data-rank="9">54-28</td>
+</tr>
+      
+      <tr data-span="1995-96"><th>1995-96</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1995-96/PTS/?selected=1610612766" data-rank="8">102.8</td><td data-rankings="/nba_stats/rankings/teams/1995-96/OREB/?selected=1610612766" data-rank="17">12.0</td><td data-rankings="/nba_stats/rankings/teams/1995-96/DREB/?selected=1610612766" data-rank="22">27.5</td><td data-rankings="/nba_stats/rankings/teams/1995-96/REB/?selected=1610612766" data-rank="24">39.5</td><td data-rankings="/nba_stats/rankings/teams/1995-96/AST/?selected=1610612766" data-rank="11">23.3</td><td data-rankings="/nba_stats/rankings/teams/1995-96/STL/?selected=1610612766" data-rank="24">7.1</td><td data-rankings="/nba_stats/rankings/teams/1995-96/BLK/?selected=1610612766" data-rank="29">3.4</td><td data-rankings="/nba_stats/rankings/teams/1995-96/TOV/?selected=1610612766" data-rank="10">15.1</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1995-96/FGM/?selected=1610612766" data-rank="11">37.9</td><td data-rankings="/nba_stats/rankings/teams/1995-96/FGA/?selected=1610612766" data-rank="13">80.7</td><td data-rankings="/nba_stats/rankings/teams/1995-96/FG%25/?selected=1610612766" data-rank="12">47.0</td><td data-rankings="/nba_stats/rankings/teams/1995-96/3PM/?selected=1610612766" data-rank="5">7.1</td><td data-rankings="/nba_stats/rankings/teams/1995-96/3PA/?selected=1610612766" data-rank="7">18.5</td><td data-rankings="/nba_stats/rankings/teams/1995-96/3P%25/?selected=1610612766" data-rank="6">38.4</td><td data-rankings="/nba_stats/rankings/teams/1995-96/FTM/?selected=1610612766" data-rank="12">19.9</td><td data-rankings="/nba_stats/rankings/teams/1995-96/FTA/?selected=1610612766" data-rank="17">25.8</td><td data-rankings="/nba_stats/rankings/teams/1995-96/FT%25/?selected=1610612766" data-rank="3">77.0</td><td data-rankings="/nba_stats/rankings/teams/1995-96/W-L/?selected=1610612766" data-rank="15">41-41</td>
+</tr>
+      
+      <tr data-span="1994-95"><th>1994-95</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1994-95/PTS/?selected=1610612766" data-rank="15">100.6</td><td data-rankings="/nba_stats/rankings/teams/1994-95/OREB/?selected=1610612766" data-rank="27">10.1</td><td data-rankings="/nba_stats/rankings/teams/1994-95/DREB/?selected=1610612766" data-rank="11">29.2</td><td data-rankings="/nba_stats/rankings/teams/1994-95/REB/?selected=1610612766" data-rank="24">39.4</td><td data-rankings="/nba_stats/rankings/teams/1994-95/AST/?selected=1610612766" data-rank="5">25.3</td><td data-rankings="/nba_stats/rankings/teams/1994-95/STL/?selected=1610612766" data-rank="22">7.6</td><td data-rankings="/nba_stats/rankings/teams/1994-95/BLK/?selected=1610612766" data-rank="13">4.9</td><td data-rankings="/nba_stats/rankings/teams/1994-95/TOV/?selected=1610612766" data-rank="4">14.9</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1994-95/FGM/?selected=1610612766" data-rank="18">37.2</td><td data-rankings="/nba_stats/rankings/teams/1994-95/FGA/?selected=1610612766" data-rank="22">78.5</td><td data-rankings="/nba_stats/rankings/teams/1994-95/FG%25/?selected=1610612766" data-rank="10">47.4</td><td data-rankings="/nba_stats/rankings/teams/1994-95/3PM/?selected=1610612766" data-rank="3">6.8</td><td data-rankings="/nba_stats/rankings/teams/1994-95/3PA/?selected=1610612766" data-rank="7">17.2</td><td data-rankings="/nba_stats/rankings/teams/1994-95/3P%25/?selected=1610612766" data-rank="1">39.7</td><td data-rankings="/nba_stats/rankings/teams/1994-95/FTM/?selected=1610612766" data-rank="15">19.4</td><td data-rankings="/nba_stats/rankings/teams/1994-95/FTA/?selected=1610612766" data-rank="22">24.9</td><td data-rankings="/nba_stats/rankings/teams/1994-95/FT%25/?selected=1610612766" data-rank="2">77.7</td><td data-rankings="/nba_stats/rankings/teams/1994-95/W-L/?selected=1610612766" data-rank="8">50-32</td>
+</tr>
+      
+      <tr data-span="1993-94"><th>1993-94</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1993-94/PTS/?selected=1610612766" data-rank="4">106.5</td><td data-rankings="/nba_stats/rankings/teams/1993-94/OREB/?selected=1610612766" data-rank="24">12.4</td><td data-rankings="/nba_stats/rankings/teams/1993-94/DREB/?selected=1610612766" data-rank="6">30.2</td><td data-rankings="/nba_stats/rankings/teams/1993-94/REB/?selected=1610612766" data-rank="15">42.6</td><td data-rankings="/nba_stats/rankings/teams/1993-94/AST/?selected=1610612766" data-rank="2">27.0</td><td data-rankings="/nba_stats/rankings/teams/1993-94/STL/?selected=1610612766" data-rank="13">8.8</td><td data-rankings="/nba_stats/rankings/teams/1993-94/BLK/?selected=1610612766" data-rank="18">4.8</td><td data-rankings="/nba_stats/rankings/teams/1993-94/TOV/?selected=1610612766" data-rank="10">15.4</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1993-94/FGM/?selected=1610612766" data-rank="3">41.2</td><td data-rankings="/nba_stats/rankings/teams/1993-94/FGA/?selected=1610612766" data-rank="6">86.6</td><td data-rankings="/nba_stats/rankings/teams/1993-94/FG%25/?selected=1610612766" data-rank="7">47.6</td><td data-rankings="/nba_stats/rankings/teams/1993-94/3PM/?selected=1610612766" data-rank="5">4.1</td><td data-rankings="/nba_stats/rankings/teams/1993-94/3PA/?selected=1610612766" data-rank="8">11.2</td><td data-rankings="/nba_stats/rankings/teams/1993-94/3P%25/?selected=1610612766" data-rank="2">36.7</td><td data-rankings="/nba_stats/rankings/teams/1993-94/FTM/?selected=1610612766" data-rank="12">19.9</td><td data-rankings="/nba_stats/rankings/teams/1993-94/FTA/?selected=1610612766" data-rank="17">26.0</td><td data-rankings="/nba_stats/rankings/teams/1993-94/FT%25/?selected=1610612766" data-rank="4">76.4</td><td data-rankings="/nba_stats/rankings/teams/1993-94/W-L/?selected=1610612766" data-rank="17">41-41</td>
+</tr>
+      
+      <tr data-span="1992-93"><th>1992-93</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1992-93/PTS/?selected=1610612766" data-rank="2">110.1</td><td data-rankings="/nba_stats/rankings/teams/1992-93/OREB/?selected=1610612766" data-rank="17">13.4</td><td data-rankings="/nba_stats/rankings/teams/1992-93/DREB/?selected=1610612766" data-rank="6">30.6</td><td data-rankings="/nba_stats/rankings/teams/1992-93/REB/?selected=1610612766" data-rank="10">43.9</td><td data-rankings="/nba_stats/rankings/teams/1992-93/AST/?selected=1610612766" data-rank="4">26.4</td><td data-rankings="/nba_stats/rankings/teams/1992-93/STL/?selected=1610612766" data-rank="21">7.8</td><td data-rankings="/nba_stats/rankings/teams/1992-93/BLK/?selected=1610612766" data-rank="8">5.8</td><td data-rankings="/nba_stats/rankings/teams/1992-93/TOV/?selected=1610612766" data-rank="15">16.2</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1992-93/FGM/?selected=1610612766" data-rank="2">42.8</td><td data-rankings="/nba_stats/rankings/teams/1992-93/FGA/?selected=1610612766" data-rank="8">87.9</td><td data-rankings="/nba_stats/rankings/teams/1992-93/FG%25/?selected=1610612766" data-rank="5">48.7</td><td data-rankings="/nba_stats/rankings/teams/1992-93/3PM/?selected=1610612766" data-rank="20">2.1</td><td data-rankings="/nba_stats/rankings/teams/1992-93/3PA/?selected=1610612766" data-rank="22">6.5</td><td data-rankings="/nba_stats/rankings/teams/1992-93/3P%25/?selected=1610612766" data-rank="15">32.6</td><td data-rankings="/nba_stats/rankings/teams/1992-93/FTM/?selected=1610612766" data-rank="7">22.3</td><td data-rankings="/nba_stats/rankings/teams/1992-93/FTA/?selected=1610612766" data-rank="9">29.0</td><td data-rankings="/nba_stats/rankings/teams/1992-93/FT%25/?selected=1610612766" data-rank="5">77.1</td><td data-rankings="/nba_stats/rankings/teams/1992-93/W-L/?selected=1610612766" data-rank="11">44-38</td>
+</tr>
+      
+      <tr data-span="1991-92"><th>1991-92</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1991-92/PTS/?selected=1610612766" data-rank="6">109.5</td><td data-rankings="/nba_stats/rankings/teams/1991-92/OREB/?selected=1610612766" data-rank="14">14.2</td><td data-rankings="/nba_stats/rankings/teams/1991-92/DREB/?selected=1610612766" data-rank="17">28.9</td><td data-rankings="/nba_stats/rankings/teams/1991-92/REB/?selected=1610612766" data-rank="16">43.1</td><td data-rankings="/nba_stats/rankings/teams/1991-92/AST/?selected=1610612766" data-rank="2">27.9</td><td data-rankings="/nba_stats/rankings/teams/1991-92/STL/?selected=1610612766" data-rank="3">10.0</td><td data-rankings="/nba_stats/rankings/teams/1991-92/BLK/?selected=1610612766" data-rank="27">3.8</td><td data-rankings="/nba_stats/rankings/teams/1991-92/TOV/?selected=1610612766" data-rank="14">15.5</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1991-92/FGM/?selected=1610612766" data-rank="3">44.1</td><td data-rankings="/nba_stats/rankings/teams/1991-92/FGA/?selected=1610612766" data-rank="2">92.3</td><td data-rankings="/nba_stats/rankings/teams/1991-92/FG%25/?selected=1610612766" data-rank="8">47.7</td><td data-rankings="/nba_stats/rankings/teams/1991-92/3PM/?selected=1610612766" data-rank="25">1.4</td><td data-rankings="/nba_stats/rankings/teams/1991-92/3PA/?selected=1610612766" data-rank="26">4.5</td><td data-rankings="/nba_stats/rankings/teams/1991-92/3P%25/?selected=1610612766" data-rank="17">31.7</td><td data-rankings="/nba_stats/rankings/teams/1991-92/FTM/?selected=1610612766" data-rank="13">20.0</td><td data-rankings="/nba_stats/rankings/teams/1991-92/FTA/?selected=1610612766" data-rank="14">26.4</td><td data-rankings="/nba_stats/rankings/teams/1991-92/FT%25/?selected=1610612766" data-rank="12">75.5</td><td data-rankings="/nba_stats/rankings/teams/1991-92/W-L/?selected=1610612766" data-rank="20">31-51</td>
+</tr>
+      
+      <tr data-span="1990-91"><th>1990-91</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1990-91/PTS/?selected=1610612766" data-rank="20">102.8</td><td data-rankings="/nba_stats/rankings/teams/1990-91/OREB/?selected=1610612766" data-rank="21">12.5</td><td data-rankings="/nba_stats/rankings/teams/1990-91/DREB/?selected=1610612766" data-rank="24">26.8</td><td data-rankings="/nba_stats/rankings/teams/1990-91/REB/?selected=1610612766" data-rank="27">39.4</td><td data-rankings="/nba_stats/rankings/teams/1990-91/AST/?selected=1610612766" data-rank="15">24.6</td><td data-rankings="/nba_stats/rankings/teams/1990-91/STL/?selected=1610612766" data-rank="7">9.3</td><td data-rankings="/nba_stats/rankings/teams/1990-91/BLK/?selected=1610612766" data-rank="26">3.7</td><td data-rankings="/nba_stats/rankings/teams/1990-91/TOV/?selected=1610612766" data-rank="10">15.7</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1990-91/FGM/?selected=1610612766" data-rank="19">40.1</td><td data-rankings="/nba_stats/rankings/teams/1990-91/FGA/?selected=1610612766" data-rank="16">85.8</td><td data-rankings="/nba_stats/rankings/teams/1990-91/FG%25/?selected=1610612766" data-rank="16">46.7</td><td data-rankings="/nba_stats/rankings/teams/1990-91/3PM/?selected=1610612766" data-rank="21">1.6</td><td data-rankings="/nba_stats/rankings/teams/1990-91/3PA/?selected=1610612766" data-rank="23">5.1</td><td data-rankings="/nba_stats/rankings/teams/1990-91/3P%25/?selected=1610612766" data-rank="18">31.4</td><td data-rankings="/nba_stats/rankings/teams/1990-91/FTM/?selected=1610612766" data-rank="12">21.0</td><td data-rankings="/nba_stats/rankings/teams/1990-91/FTA/?selected=1610612766" data-rank="16">27.0</td><td data-rankings="/nba_stats/rankings/teams/1990-91/FT%25/?selected=1610612766" data-rank="9">77.9</td><td data-rankings="/nba_stats/rankings/teams/1990-91/W-L/?selected=1610612766" data-rank="23">26-56</td>
+</tr>
+      
+      <tr data-span="1989-90"><th>1989-90</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1989-90/PTS/?selected=1610612766" data-rank="25">100.4</td><td data-rankings="/nba_stats/rankings/teams/1989-90/OREB/?selected=1610612766" data-rank="23">11.7</td><td data-rankings="/nba_stats/rankings/teams/1989-90/DREB/?selected=1610612766" data-rank="25">27.0</td><td data-rankings="/nba_stats/rankings/teams/1989-90/REB/?selected=1610612766" data-rank="27">38.7</td><td data-rankings="/nba_stats/rankings/teams/1989-90/AST/?selected=1610612766" data-rank="11">25.4</td><td data-rankings="/nba_stats/rankings/teams/1989-90/STL/?selected=1610612766" data-rank="7">9.5</td><td data-rankings="/nba_stats/rankings/teams/1989-90/BLK/?selected=1610612766" data-rank="27">3.2</td><td data-rankings="/nba_stats/rankings/teams/1989-90/TOV/?selected=1610612766" data-rank="5">15.0</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1989-90/FGM/?selected=1610612766" data-rank="23">39.9</td><td data-rankings="/nba_stats/rankings/teams/1989-90/FGA/?selected=1610612766" data-rank="10">87.6</td><td data-rankings="/nba_stats/rankings/teams/1989-90/FG%25/?selected=1610612766" data-rank="25">45.5</td><td data-rankings="/nba_stats/rankings/teams/1989-90/3PM/?selected=1610612766" data-rank="11">2.5</td><td data-rankings="/nba_stats/rankings/teams/1989-90/3PA/?selected=1610612766" data-rank="12">7.5</td><td data-rankings="/nba_stats/rankings/teams/1989-90/3P%25/?selected=1610612766" data-rank="9">33.6</td><td data-rankings="/nba_stats/rankings/teams/1989-90/FTM/?selected=1610612766" data-rank="26">18.1</td><td data-rankings="/nba_stats/rankings/teams/1989-90/FTA/?selected=1610612766" data-rank="26">24.0</td><td data-rankings="/nba_stats/rankings/teams/1989-90/FT%25/?selected=1610612766" data-rank="15">75.6</td><td data-rankings="/nba_stats/rankings/teams/1989-90/W-L/?selected=1610612766" data-rank="24">19-63</td>
+</tr>
+      
+      <tr data-span="1988-89"><th>1988-89</th><td>Charlotte Hornets</td><td data-rankings="/nba_stats/rankings/teams/1988-89/PTS/?selected=1610612766" data-rank="22">104.5</td><td data-rankings="/nba_stats/rankings/teams/1988-89/OREB/?selected=1610612766" data-rank="15">13.9</td><td data-rankings="/nba_stats/rankings/teams/1988-89/DREB/?selected=1610612766" data-rank="24">26.8</td><td data-rankings="/nba_stats/rankings/teams/1988-89/REB/?selected=1610612766" data-rank="25">40.7</td><td data-rankings="/nba_stats/rankings/teams/1988-89/AST/?selected=1610612766" data-rank="1">28.3</td><td data-rankings="/nba_stats/rankings/teams/1988-89/STL/?selected=1610612766" data-rank="17">8.6</td><td data-rankings="/nba_stats/rankings/teams/1988-89/BLK/?selected=1610612766" data-rank="25">3.2</td><td data-rankings="/nba_stats/rankings/teams/1988-89/TOV/?selected=1610612766" data-rank="8">16.1</td><td>–</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/1988-89/FGM/?selected=1610612766" data-rank="15">41.8</td><td data-rankings="/nba_stats/rankings/teams/1988-89/FGA/?selected=1610612766" data-rank="8">90.6</td><td data-rankings="/nba_stats/rankings/teams/1988-89/FG%25/?selected=1610612766" data-rank="22">46.1</td><td data-rankings="/nba_stats/rankings/teams/1988-89/3PM/?selected=1610612766" data-rank="17">1.6</td><td data-rankings="/nba_stats/rankings/teams/1988-89/3PA/?selected=1610612766" data-rank="17">5.2</td><td data-rankings="/nba_stats/rankings/teams/1988-89/3P%25/?selected=1610612766" data-rank="16">31.2</td><td data-rankings="/nba_stats/rankings/teams/1988-89/FTM/?selected=1610612766" data-rank="24">19.3</td><td data-rankings="/nba_stats/rankings/teams/1988-89/FTA/?selected=1610612766" data-rank="25">25.1</td><td data-rankings="/nba_stats/rankings/teams/1988-89/FT%25/?selected=1610612766" data-rank="16">76.7</td><td data-rankings="/nba_stats/rankings/teams/1988-89/W-L/?selected=1610612766" data-rank="24">20-62</td>
+</tr>
+      
+    </tbody>
+    <tfoot>
+      
+      <tr data-span="last-5"><th>Last 5 games</th><td></td><td data-rankings="/nba_stats/rankings/teams/last-5/PTS/?selected=1610612766" data-rank="7">115.6</td><td data-rankings="/nba_stats/rankings/teams/last-5/OREB/?selected=1610612766" data-rank="27">9.0</td><td data-rankings="/nba_stats/rankings/teams/last-5/DREB/?selected=1610612766" data-rank="7">33.4</td><td data-rankings="/nba_stats/rankings/teams/last-5/REB/?selected=1610612766" data-rank="19">42.4</td><td data-rankings="/nba_stats/rankings/teams/last-5/AST/?selected=1610612766" data-rank="15">26.2</td><td data-rankings="/nba_stats/rankings/teams/last-5/STL/?selected=1610612766" data-rank="30">5.2</td><td data-rankings="/nba_stats/rankings/teams/last-5/BLK/?selected=1610612766" data-rank="20">4.4</td><td data-rankings="/nba_stats/rankings/teams/last-5/TOV/?selected=1610612766" data-rank="9">14.0</td><td data-rankings="/nba_stats/rankings/teams/last-5/DRTG/?selected=1610612766" data-rank="13">113.5</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/last-5/+/-/?selected=1610612766" data-rank="5">+11.8</td><td data-rankings="/nba_stats/rankings/teams/last-5/FGM/?selected=1610612766" data-rank="9">41.0</td><td data-rankings="/nba_stats/rankings/teams/last-5/FGA/?selected=1610612766" data-rank="30">80.0</td><td data-rankings="/nba_stats/rankings/teams/last-5/FG%25/?selected=1610612766" data-rank="2">51.3</td><td data-rankings="/nba_stats/rankings/teams/last-5/3PM/?selected=1610612766" data-rank="3">16.4</td><td data-rankings="/nba_stats/rankings/teams/last-5/3PA/?selected=1610612766" data-rank="19">36.4</td><td data-rankings="/nba_stats/rankings/teams/last-5/3P%25/?selected=1610612766" data-rank="1">45.0</td><td data-rankings="/nba_stats/rankings/teams/last-5/FTM/?selected=1610612766" data-rank="21">17.2</td><td data-rankings="/nba_stats/rankings/teams/last-5/FTA/?selected=1610612766" data-rank="22">21.8</td><td data-rankings="/nba_stats/rankings/teams/last-5/FT%25/?selected=1610612766" data-rank="10">78.9</td><td data-rankings="/nba_stats/rankings/teams/last-5/W-L/?selected=1610612766" data-rank="1">5-0</td>
+</tr>
+      
+      <tr data-span="last-10"><th>Last 10 games</th><td></td><td data-rankings="/nba_stats/rankings/teams/last-10/PTS/?selected=1610612766" data-rank="14">112.2</td><td data-rankings="/nba_stats/rankings/teams/last-10/OREB/?selected=1610612766" data-rank="21">10.9</td><td data-rankings="/nba_stats/rankings/teams/last-10/DREB/?selected=1610612766" data-rank="2">33.5</td><td data-rankings="/nba_stats/rankings/teams/last-10/REB/?selected=1610612766" data-rank="9">44.4</td><td data-rankings="/nba_stats/rankings/teams/last-10/AST/?selected=1610612766" data-rank="22">25.0</td><td data-rankings="/nba_stats/rankings/teams/last-10/STL/?selected=1610612766" data-rank="29">6.5</td><td data-rankings="/nba_stats/rankings/teams/last-10/BLK/?selected=1610612766" data-rank="7">5.5</td><td data-rankings="/nba_stats/rankings/teams/last-10/TOV/?selected=1610612766" data-rank="15">15.0</td><td data-rankings="/nba_stats/rankings/teams/last-10/DRTG/?selected=1610612766" data-rank="4">110.9</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/last-10/+/-/?selected=1610612766" data-rank="4">+10.0</td><td data-rankings="/nba_stats/rankings/teams/last-10/FGM/?selected=1610612766" data-rank="13">39.9</td><td data-rankings="/nba_stats/rankings/teams/last-10/FGA/?selected=1610612766" data-rank="30">82.5</td><td data-rankings="/nba_stats/rankings/teams/last-10/FG%25/?selected=1610612766" data-rank="6">48.4</td><td data-rankings="/nba_stats/rankings/teams/last-10/3PM/?selected=1610612766" data-rank="3">16.3</td><td data-rankings="/nba_stats/rankings/teams/last-10/3PA/?selected=1610612766" data-rank="10">38.8</td><td data-rankings="/nba_stats/rankings/teams/last-10/3P%25/?selected=1610612766" data-rank="2">42.0</td><td data-rankings="/nba_stats/rankings/teams/last-10/FTM/?selected=1610612766" data-rank="27">16.1</td><td data-rankings="/nba_stats/rankings/teams/last-10/FTA/?selected=1610612766" data-rank="29">19.5</td><td data-rankings="/nba_stats/rankings/teams/last-10/FT%25/?selected=1610612766" data-rank="1">82.6</td><td data-rankings="/nba_stats/rankings/teams/last-10/W-L/?selected=1610612766" data-rank="2">9-1</td>
+</tr>
+      
+      <tr data-span="last-20"><th>Last 20 games</th><td></td><td data-rankings="/nba_stats/rankings/teams/last-20/PTS/?selected=1610612766" data-rank="19">109.9</td><td data-rankings="/nba_stats/rankings/teams/last-20/OREB/?selected=1610612766" data-rank="4">13.3</td><td data-rankings="/nba_stats/rankings/teams/last-20/DREB/?selected=1610612766" data-rank="14">31.2</td><td data-rankings="/nba_stats/rankings/teams/last-20/REB/?selected=1610612766" data-rank="8">44.4</td><td data-rankings="/nba_stats/rankings/teams/last-20/AST/?selected=1610612766" data-rank="28">23.9</td><td data-rankings="/nba_stats/rankings/teams/last-20/STL/?selected=1610612766" data-rank="29">6.7</td><td data-rankings="/nba_stats/rankings/teams/last-20/BLK/?selected=1610612766" data-rank="15">4.7</td><td data-rankings="/nba_stats/rankings/teams/last-20/TOV/?selected=1610612766" data-rank="15">15.0</td><td data-rankings="/nba_stats/rankings/teams/last-20/DRTG/?selected=1610612766" data-rank="18">115.1</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/last-20/+/-/?selected=1610612766" data-rank="8">+2.6</td><td data-rankings="/nba_stats/rankings/teams/last-20/FGM/?selected=1610612766" data-rank="26">38.5</td><td data-rankings="/nba_stats/rankings/teams/last-20/FGA/?selected=1610612766" data-rank="26">84.9</td><td data-rankings="/nba_stats/rankings/teams/last-20/FG%25/?selected=1610612766" data-rank="21">45.3</td><td data-rankings="/nba_stats/rankings/teams/last-20/3PM/?selected=1610612766" data-rank="3">15.5</td><td data-rankings="/nba_stats/rankings/teams/last-20/3PA/?selected=1610612766" data-rank="5">41.1</td><td data-rankings="/nba_stats/rankings/teams/last-20/3P%25/?selected=1610612766" data-rank="7">37.7</td><td data-rankings="/nba_stats/rankings/teams/last-20/FTM/?selected=1610612766" data-rank="20">17.5</td><td data-rankings="/nba_stats/rankings/teams/last-20/FTA/?selected=1610612766" data-rank="24">21.4</td><td data-rankings="/nba_stats/rankings/teams/last-20/FT%25/?selected=1610612766" data-rank="4">81.6</td><td data-rankings="/nba_stats/rankings/teams/last-20/W-L/?selected=1610612766" data-rank="16">10-10</td>
+</tr>
+      
+      <tr data-span="career"><th>All-time</th><td></td><td data-rankings="/nba_stats/rankings/teams/career/PTS/?selected=1610612766" data-rank="28">101.4</td><td data-rankings="/nba_stats/rankings/teams/career/OREB/?selected=1610612766" data-rank="28">11.3</td><td data-rankings="/nba_stats/rankings/teams/career/DREB/?selected=1610612766" data-rank="16">30.7</td><td data-rankings="/nba_stats/rankings/teams/career/REB/?selected=1610612766" data-rank="29">42.0</td><td data-rankings="/nba_stats/rankings/teams/career/AST/?selected=1610612766" data-rank="11">23.6</td><td data-rankings="/nba_stats/rankings/teams/career/STL/?selected=1610612766" data-rank="24">7.7</td><td data-rankings="/nba_stats/rankings/teams/career/BLK/?selected=1610612766" data-rank="21">4.8</td><td data-rankings="/nba_stats/rankings/teams/career/TOV/?selected=1610612766" data-rank="4">14.5</td><td>–</td><td>–</td><td data-rankings="/nba_stats/rankings/teams/career/+/-/?selected=1610612766" data-rank="29">-2.3</td><td data-rankings="/nba_stats/rankings/teams/career/FGM/?selected=1610612766" data-rank="28">37.8</td><td data-rankings="/nba_stats/rankings/teams/career/FGA/?selected=1610612766" data-rank="22">83.8</td><td data-rankings="/nba_stats/rankings/teams/career/FG%25/?selected=1610612766" data-rank="29">45.1</td><td data-rankings="/nba_stats/rankings/teams/career/3PM/?selected=1610612766" data-rank="8">7.0</td><td data-rankings="/nba_stats/rankings/teams/career/3PA/?selected=1610612766" data-rank="8">19.8</td><td data-rankings="/nba_stats/rankings/teams/career/3P%25/?selected=1610612766" data-rank="13">35.5</td><td data-rankings="/nba_stats/rankings/teams/career/FTM/?selected=1610612766" data-rank="21">18.7</td><td data-rankings="/nba_stats/rankings/teams/career/FTA/?selected=1610612766" data-rank="21">24.6</td><td data-rankings="/nba_stats/rankings/teams/career/FT%25/?selected=1610612766" data-rank="13">75.9</td><td data-rankings="/nba_stats/rankings/teams/career/W-L/?selected=1610612766" data-rank="27">1251-1658</td>
+</tr>
+      
+    </tfoot>
+  </table>
+</div>
+
+</section>
+<script src="/nba_stats/static/spans.js?v=2480feb9" type="module"></script>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

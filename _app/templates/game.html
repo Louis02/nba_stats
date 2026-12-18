@@ -1,0 +1,83 @@
+{% extends "game_tabs.html" %}
+{% from "compare.html" import bars %}
+{% from "game_card.html" import game_card %}
+{% from "players.html" import player_list %}
+
+{% block tab %}
+{% set box = game.box_score %}
+{% if box %}
+<section class="player-section">
+  <h2>Score by quarter</h2>
+  <div class="seasons">
+    <table>
+      <thead><tr><th>Team</th>{% for period in box.teams[0].periods %}<th>{{ period }}</th>{% endfor %}<th>Total</th></tr></thead>
+      <tbody>
+        {% for team in game.teams %}
+        <tr><th>{{ team.nickname }}</th>{% for score in box.teams[loop.index0].periods.values() %}<td>{{ score }}</td>{% endfor %}<td><strong>{{ box.teams[loop.index0].totals.PTS }}</strong></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+{% for team in game.teams %}
+{% set stats = box.teams[loop.index0] %}
+<section class="player-section">
+  <h2>{{ team.nickname }}</h2>
+  <p class="section-note">Starters first. Each column name sorts the table.</p>
+  <div class="seasons">
+    <table>
+      <thead><tr><th>Player</th>{% for name in stats.totals %}<th>{{ name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for player in stats.players %}
+        <tr{% if player.starter %} class="starter"{% endif %}>
+          <th><a href="{{ url_for('player', player_id=player.id) }}">{{ player.name }}</a></th>
+          {%- for value in player.stats.values() %}<td>{{ value }}</td>{% endfor -%}
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr><th>Team</th>{% for value in stats.totals.values() %}<td>{{ value }}</td>{% endfor %}</tr>
+      </tfoot>
+    </table>
+  </div>
+  {% if stats.did_not_play %}
+  <h3 class="game-subhead">Didn't play</h3>
+  {{ player_list(stats.did_not_play) }}
+  {% endif %}
+</section>
+{% endfor %}
+
+{% else %}
+{% if game.started %}<p class="section-note games-note">The box score can't be reached right now.</p>{% endif %}
+{% if game.predictions %}
+<section class="player-section">
+  <h2>Who is expected to win</h2>
+  {{ bars(game.teams, game.predictions[:1]) }}
+</section>
+{% endif %}
+
+<div class="outs">
+  {% for team in game.teams %}
+  {% set out = game.out[loop.index0] %}
+  <section class="player-section">
+    <h2>{{ team.nickname }}: out</h2>
+    {% if out is none %}<p>The injury report for this game isn't out yet.</p>
+    {% elif out %}{{ player_list(out) }}
+    {% else %}<p>Nobody is out.</p>{% endif %}
+  </section>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if game.meetings %}
+<section class="player-section">
+  <h2>Their games this season</h2>
+  <ul class="games">
+    {% for meeting in game.meetings %}
+    <li><p class="game-subhead">{{ meeting.day.strftime("%a, %b %-d") }}</p>{{ game_card(meeting) }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
