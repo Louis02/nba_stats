@@ -1,0 +1,252 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winning · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/graphs/">‹ All graphs</a>
+  <header class="page-header">
+    <h1>Winning</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="picker" aria-label="Graph to show">
+  
+  <a href="/nba_stats/graphs/offense-defense/">Offense vs. defense</a>
+  
+  <a href="/nba_stats/graphs/net-rating/">Net rating</a>
+  
+  <a href="/nba_stats/graphs/wins/" aria-current="page">Wins vs. net rating</a>
+  
+  <a href="/nba_stats/graphs/close-games/">Close games</a>
+  
+  <a href="/nba_stats/graphs/home-road/">Home vs. road</a>
+  
+  <a href="/nba_stats/graphs/against-winners/">Against good teams</a>
+  
+</nav>
+<section class="graph">
+  <h2>Wins vs. net rating</h2>
+  <p class="section-note">Which teams win more, or less, than their scoring says they should?
+    The two lines inside are the league average.
+    Point at a logo, or tap it, for its numbers. Then click it for the team's page.
+    </p>
+  
+<p class="graph-label">↑ Games won (%)</p>
+<div class="graph-plot">
+  <span class="graph-tick-x" style="--x: 0.00%">-15</span><span class="graph-tick-x" style="--x: 16.67%">-10</span><span class="graph-tick-x" style="--x: 33.33%">-5</span><span class="graph-tick-x" style="--x: 50.00%">0</span><span class="graph-tick-x" style="--x: 66.67%">5</span><span class="graph-tick-x" style="--x: 83.33%">10</span><span class="graph-tick-x" style="--x: 100.00%">15</span>
+  <span class="graph-tick-y" style="--y: 0.00%">0</span><span class="graph-tick-y" style="--y: 11.11%">10</span><span class="graph-tick-y" style="--y: 22.22%">20</span><span class="graph-tick-y" style="--y: 33.33%">30</span><span class="graph-tick-y" style="--y: 44.44%">40</span><span class="graph-tick-y" style="--y: 55.56%">50</span><span class="graph-tick-y" style="--y: 66.67%">60</span><span class="graph-tick-y" style="--y: 77.78%">70</span><span class="graph-tick-y" style="--y: 88.89%">80</span><span class="graph-tick-y" style="--y: 100.00%">90</span>
+  <span class="graph-average-x" style="--x: 49.87%"></span>
+  <span class="graph-average-y" style="--y: 55.38%"></span>
+  <span class="graph-corner">Lucky wins</span><span class="graph-corner">Winning a lot</span><span class="graph-corner">Losing a lot</span><span class="graph-corner">Unlucky losses</span>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612737/" style="--x: 56.67%; --y: 68.33%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Atlanta Hawks</strong><br>Net rating (points ahead per 100 possessions): 2.0<br>Games won (%): 61.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612738/" style="--x: 82.33%; --y: 78.22%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Boston Celtics</strong><br>Net rating (points ahead per 100 possessions): 9.7<br>Games won (%): 70.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612751/" style="--x: 31.33%; --y: 38.44%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Brooklyn Nets</strong><br>Net rating (points ahead per 100 possessions): -5.6<br>Games won (%): 34.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612766/" style="--x: 30.67%; --y: 35.56%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Charlotte Hornets</strong><br>Net rating (points ahead per 100 possessions): -5.8<br>Games won (%): 32.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612741/" style="--x: 36.67%; --y: 47.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Chicago Bulls</strong><br>Net rating (points ahead per 100 possessions): -4.0<br>Games won (%): 42.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612739/" style="--x: 43.00%; --y: 45.22%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Cleveland Cavaliers</strong><br>Net rating (points ahead per 100 possessions): -2.1<br>Games won (%): 40.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612742/" style="--x: 54.00%; --y: 64.11%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Dallas Mavericks</strong><br>Net rating (points ahead per 100 possessions): 1.2<br>Games won (%): 57.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612743/" style="--x: 47.00%; --y: 62.22%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612743/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Denver Nuggets</strong><br>Net rating (points ahead per 100 possessions): -0.9<br>Games won (%): 56.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612765/" style="--x: 62.00%; --y: 64.11%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Detroit Pistons</strong><br>Net rating (points ahead per 100 possessions): 3.6<br>Games won (%): 57.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612744/" style="--x: 48.33%; --y: 59.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Golden State Warriors</strong><br>Net rating (points ahead per 100 possessions): -0.5<br>Games won (%): 53.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612745/" style="--x: 79.00%; --y: 82.33%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Houston Rockets</strong><br>Net rating (points ahead per 100 possessions): 8.7<br>Games won (%): 74.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612754/" style="--x: 50.00%; --y: 45.22%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Indiana Pacers</strong><br>Net rating (points ahead per 100 possessions): 0.0<br>Games won (%): 40.7</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612746/" style="--x: 27.00%; --y: 22.22%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>LA Clippers</strong><br>Net rating (points ahead per 100 possessions): -6.9<br>Games won (%): 20.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612747/" style="--x: 68.67%; --y: 85.44%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Los Angeles Lakers</strong><br>Net rating (points ahead per 100 possessions): 5.6<br>Games won (%): 76.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612763/" style="--x: 74.00%; --y: 75.44%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Memphis Grizzlies</strong><br>Net rating (points ahead per 100 possessions): 7.2<br>Games won (%): 67.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612748/" style="--x: 56.33%; --y: 72.67%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Miami Heat</strong><br>Net rating (points ahead per 100 possessions): 1.9<br>Games won (%): 65.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612749/" style="--x: 14.00%; --y: 19.89%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Milwaukee Bucks</strong><br>Net rating (points ahead per 100 possessions): -10.8<br>Games won (%): 17.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612750/" style="--x: 77.00%; --y: 79.33%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Minnesota Timberwolves</strong><br>Net rating (points ahead per 100 possessions): 8.1<br>Games won (%): 71.4</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612740/" style="--x: 32.33%; --y: 31.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New Orleans Pelicans</strong><br>Net rating (points ahead per 100 possessions): -5.3<br>Games won (%): 28.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612752/" style="--x: 59.67%; --y: 61.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>New York Knicks</strong><br>Net rating (points ahead per 100 possessions): 2.9<br>Games won (%): 55.6</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612760/" style="--x: 59.33%; --y: 59.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Oklahoma City Thunder</strong><br>Net rating (points ahead per 100 possessions): 2.8<br>Games won (%): 53.8</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612753/" style="--x: 51.33%; --y: 57.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Orlando Magic</strong><br>Net rating (points ahead per 100 possessions): 0.4<br>Games won (%): 52.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612755/" style="--x: 46.00%; --y: 75.44%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Philadelphia 76ers</strong><br>Net rating (points ahead per 100 possessions): -1.2<br>Games won (%): 67.9</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612756/" style="--x: 46.67%; --y: 51.33%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Phoenix Suns</strong><br>Net rating (points ahead per 100 possessions): -1.0<br>Games won (%): 46.2</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612757/" style="--x: 60.67%; --y: 65.89%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Portland Trail Blazers</strong><br>Net rating (points ahead per 100 possessions): 3.2<br>Games won (%): 59.3</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612758/" style="--x: 10.67%; --y: 13.33%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Sacramento Kings</strong><br>Net rating (points ahead per 100 possessions): -11.8<br>Games won (%): 12.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612759/" style="--x: 85.00%; --y: 91.22%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>San Antonio Spurs</strong><br>Net rating (points ahead per 100 possessions): 10.5<br>Games won (%): 82.1</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612761/" style="--x: 52.00%; --y: 42.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Toronto Raptors</strong><br>Net rating (points ahead per 100 possessions): 0.6<br>Games won (%): 38.5</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612762/" style="--x: 28.33%; --y: 27.78%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Utah Jazz</strong><br>Net rating (points ahead per 100 possessions): -6.5<br>Games won (%): 25.0</span>
+  </a>
+  
+  <a class="graph-team" href="/nba_stats/team/1610612764/" style="--x: 26.00%; --y: 37.00%">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-details"><strong>Washington Wizards</strong><br>Net rating (points ahead per 100 possessions): -7.2<br>Games won (%): 33.3</span>
+  </a>
+  
+</div>
+<p class="graph-label graph-label-x">Net rating (points ahead per 100 possessions) →</p>
+
+</section>
+<section class="graph-related">
+  <h2>Related graphs</h2>
+  <nav class="picker" aria-label="Related graphs">
+    
+    <a href="/nba_stats/graphs/season-lately/">Season vs. last 10</a>
+    
+  </nav>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

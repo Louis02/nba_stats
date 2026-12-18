@@ -1,0 +1,9 @@
+{# The choice at the top of the Stats tab. Both keep to the season that is shown. #}
+{% macro stats_tabs(rankings) %}
+<nav class="tabs">
+  {% for kind, page, label in [("players", "player_stats", "Player stats"), ("teams", "all_team_stats", "Team stats")] %}
+  {% set season = [rankings.season, rankings.first_seasons[kind]]|max %}
+  <a href="{{ url_for(page) if season == rankings.seasons[0] else url_for('rankings', kind=kind, season=season, stat='PTS') }}"{% if kind == rankings.kind %} aria-current="page"{% endif %}>{{ label }}</a>
+  {% endfor %}
+</nav>
+{% endmacro %}

@@ -1,0 +1,31 @@
+# Runs on GitHub's computers, from the online copy (online_copy.py puts it there): every 15 minutes it
+# renews the scores, the schedule and the game pages, in case the Mac is off.
+name: Scores
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: scores
+jobs:
+  scores:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: _app/requirements.txt
+      - run: pip install -q -r _app/requirements.txt
+      - run: |
+          git config user.name "NBA Stats"
+          git config user.email nba-stats@localhost
+          before=$(git rev-parse HEAD)
+          TZ=$(cat _app/time_zone) python _app/online_copy.py scores
+          # GitHub only puts the site up by itself after the Mac's uploads, so ask for it.
+          if [ "$(git rev-parse HEAD)" != "$before" ]; then gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"; fi
+        env:
+          GH_TOKEN: ${{ github.token }}

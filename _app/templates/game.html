@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "game_card.html" import game_card %}
+{% from "players.html" import player_list %}
+{% set main_tab = "schedule" %}
+{% set away, home = game.teams %}
+{% set box = game.box_score %}
+{% block title %}{{ away.name }} at {{ home.name }}{% endblock %}
+{% block back %}<a class="back" href="{{ url_for('schedule', day=game.day) }}">‹ {{ game.day.strftime("%A, %B %-d") }}</a>{% endblock %}
+
+{# Stats of the two teams next to each other: visitors on the left, the better value in bold. #}
+{% macro side_by_side(rows) %}
+<div class="seasons">
+  <table class="compare">
+    <tr><th>{{ away.name }}</th><td></td><th>{{ home.name }}</th></tr>
+    {% for row in rows %}
+    <tr>
+      {% for value in row["values"] %}
+      {% if loop.index == 2 %}<td class="compare-label">{{ row.label }}</td>{% endif %}
+      <td{% if row.better == loop.index0 %} class="compare-better"{% endif %}>{{ value }}</td>
+      {% endfor %}
+    </tr>
+    {% endfor %}
+  </table>
+</div>
+{% endmacro %}
+
+{% block content %}
+<div class="game-top">
+  {{ game_card(game) }}
+  <p class="section-note game-details">
+    {% if box and not box.finished %}<strong class="game-live">{{ box.status }}</strong> · {% endif %}
+    {% if game.starts %}{{ game.starts.strftime("%a, %b %-d, %-I:%M %p") }}{% endif %}
+    {% if game.arena %} · {{ game.arena }}{% endif %}
+  </p>
+</div>
+
+{% if box %}
+<section class="player-section">
+  <h2>Score by quarter</h2>
+  <div class="seasons">
+    <table>
+      <thead><tr><th>Team</th>{% for period in box.teams[0].periods %}<th>{{ period }}</th>{% endfor %}<th>Total</th></tr></thead>
+      <tbody>
+        {% for team in game.teams %}
+        <tr><th>{{ team.name }}</th>{% for score in box.teams[loop.index0].periods.values() %}<td>{{ score }}</td>{% endfor %}<td><strong>{{ box.teams[loop.index0].totals.PTS }}</strong></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="player-section">
+  <h2>Team stats</h2>
+  {{ side_by_side(box.team_stats) }}
+</section>
+
+{% for team in game.teams %}
+{% set stats = box.teams[loop.index0] %}
+<section class="player-section">
+  <h2>{{ team.name }}</h2>
+  <p class="section-note">Starters first. Click a column to sort.</p>
+  <div class="seasons">
+    <table>
+      <thead><tr><th>Player</th>{% for name in stats.totals %}<th>{{ name }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for player in stats.players %}
+        <tr{% if player.starter %} class="starter"{% endif %}>
+          <th><a href="{{ url_for('player', player_id=player.id) }}">{{ player.name }}</a></th>
+          {%- for value in player.stats.values() %}<td>{{ value }}</td>{% endfor -%}
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr><th>Team</th>{% for value in stats.totals.values() %}<td>{{ value }}</td>{% endfor %}</tr>
+      </tfoot>
+    </table>
+  </div>
+  {% if stats.did_not_play %}
+  <h3 class="game-subhead">Didn't play</h3>
+  {{ player_list(stats.did_not_play) }}
+  {% endif %}
+</section>
+{% endfor %}
+
+{% if not box.finished %}
+{# Gets the latest score every minute while the game is on. Clicking a table stops it, so a sort isn't undone. #}
+<script>window.reloadTimer = setTimeout(() => location.reload(), 60000)</script>
+{% endif %}
+
+{% else %}
+<section class="player-section">
+  <h2>Season averages</h2>
+  {% if game.started %}<p class="section-note">The box score can't be reached right now.</p>{% endif %}
+  {% if game.averages %}{{ side_by_side(game.averages) }}{% else %}<p>No games played yet this season.</p>{% endif %}
+</section>
+
+{% for team in game.teams %}
+{% set out = game.out[loop.index0] %}
+<section class="player-section">
+  <h2>{{ team.name }}: out</h2>
+  {% if out is none %}<p>The injury report for this game isn't out yet.</p>
+  {% elif out %}{{ player_list(out) }}
+  {% else %}<p>Nobody is out.</p>{% endif %}
+</section>
+{% endfor %}
+{% endif %}
+
+{% if game.meetings %}
+<section class="player-section">
+  <h2>Their games this season</h2>
+  <ul class="games">
+    {% for meeting in game.meetings %}
+    <li><p class="game-subhead">{{ meeting.day.strftime("%a, %b %-d") }}</p>{{ game_card(meeting, link=True) }}</li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
