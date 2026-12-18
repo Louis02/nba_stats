@@ -1,0 +1,17 @@
+{% extends "team_tabs.html" %}
+{% from "seasons_table.html" import seasons_table %}
+{% from "spans.html" import averages %}
+
+{% block tab %}
+{{ averages(team, url_for("team_stats", team_id=team.id), "teams", team.id) }}
+
+<section class="player-section">
+  <h2>Every season</h2>
+  <p class="section-note">Regular season, per game. A – means NBA.com has no record of that stat.
+    The all-time row averages the seasons that have it.
+    Double-click (or double-tap) a stat to see how every team ranked that season.
+    <a class="facts-link" href="{{ url_for('team_graphs') }}?view=time&amp;stat=wins&amp;span=seasons&amp;picks={{ team.id }}">See it as a graph</a></p>
+  {{ seasons_table(team, "teams", team.id) }}
+</section>
+<script src="{{ url_for('static', filename='spans.js') }}" type="module"></script>
+{% endblock %}

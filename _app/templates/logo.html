@@ -1,0 +1,6 @@
+{# A team's logo, in the versions made for dark and for light backgrounds. Only the one showing is loaded. #}
+{% macro team_logo(team_id) %}
+{%- for version, background in [("D", "dark"), ("L", "light")] -%}
+<img class="logo-on-{{ background }}" src="https://cdn.nba.com/logos/nba/{{ team_id }}/primary/{{ version }}/logo.svg" alt="" loading="lazy">
+{%- endfor -%}
+{% endmacro %}
