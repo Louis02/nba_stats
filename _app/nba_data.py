@@ -1336,7 +1336,10 @@ def player_page(player_id):
 
     ranks, ranks_status = {}, None
     if seasons:
-        ranks, ranks_status = _player_ranks(player_id, seasons[-1]["season"])
+        latest, ranks, ranks_status = _player_ranks(player_id, seasons[-1]["season"])
+        # The league's table is refreshed more often than a player's own page, so it wins for this season.
+        if latest:
+            seasons[-1]["stats"] = latest
 
     last_game = games.get(str(player_id), {}).get("last_game")
     if last_game:
@@ -1437,17 +1440,19 @@ def _needed_for_rank(averages, stat):
 
 
 def _player_ranks(player_id, season):
-    """A player's place in the league for each average, as {stat: place or None}, plus status.
+    """A player's averages in the league's table for a season, and their place for each, as {stat: place or None},
+    plus status.
 
-    The result is empty if the rankings can't be reached.
+    The averages are None, and the places empty, if the table can't be reached or doesn't have them.
     """
     try:
         averages, status = _averages(season)
     except StatsUnavailable:
-        return {}, None
+        return None, {}, None
     if not averages:
-        return {}, status
-    return {
+        return None, {}, status
+    latest = next((row["stats"] for row in averages if row["id"] == player_id), None)
+    return latest, {
         stat: _rank(averages, stat, *_needed_for_rank(averages, stat))[1].get(player_id)
         for stat in averages[0]["stats"]
     }, status
