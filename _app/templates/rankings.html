@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+{% from "salary.html" import salary_credit %}
+{% from "spans.html" import span_picker %}
+{% from "stats_tabs.html" import stats_tabs %}
+{% set main_tab = "player_stats" %}
+{% set selected = rankings.selected %}
+{% set this_season = rankings.spans|first %}
+{% set one = "player" if rankings.kind == "players" else "team" %}
+{# Shown after the ranked stat, to put it in context. #}
+{% set beside = ["W-L"] if rankings.kind == "teams" else (["MIN"] if rankings.lowest_first else []) + ["Games"] %}
+{% set columns = (rankings.columns + beside)|unique|list %}
+
+{% macro page_of(row) -%}
+{{ url_for("player", player_id=row.id) if rankings.kind == "players" else url_for("team_salaries" if rankings.about_money else "team_stats", team_id=row.id) }}
+{%- endmacro %}
+
+{% block title %}{{ rankings.spans[rankings.span] }} {{ "player" if rankings.kind == "players" else "team" }} rankings: {{ rankings.stat }}{% endblock %}
+{% block source %}{{ super() }}{% if rankings.about_money %}. {{ salary_credit() }}{% endif %}{% endblock %}
+{% block back %}
+{% if selected and selected.has_page %}
+<a class="back" href="{{ page_of(selected) }}">‹ {{ selected.name }}</a>
+{% elif selected %}
+<a class="back" href="{{ url_for('teams') }}">‹ All teams</a>
+{% endif %}
+{% endblock %}
+
+{% block content %}
+{% if not selected %}{{ stats_tabs(rankings) }}{% endif %}
+{% set spans = [] %}
+{% for span, name in rankings.spans.items() -%}
+{%- set _ = spans.append((url_for("rankings", kind=rankings.kind, span=span, stat=rankings.stat, selected=selected.id if selected else none), name)) -%}
+{%- endfor %}
+{{ span_picker(spans, rankings.spans[rankings.span]) }}
+<nav class="picker" aria-label="Stat to rank by">
+  {% for name in rankings.stats %}
+  <a href="{{ url_for('rankings', kind=rankings.kind, span=rankings.span, stat=name, selected=selected.id if selected else none) }}"{% if name == rankings.stat %} aria-current="page"{% endif %}>{{ name }}</a>
+  {% endfor %}
+</nav>
+
+{% if selected %}
+<a class="ranking-summary" href="#row-{{ selected.id }}">
+  <strong>{{ selected.name }}</strong>
+  {% if selected.rank %}is #{{ selected.rank }} of {{ rankings.ranked }} with {{ selected.stats[rankings.stat] }}
+  {%- elif rankings.minimum %}has {{ selected.stats[rankings.stat] }}, but not enough {{ rankings.minimum_of }} for a rank
+  {%- else %}has no record of this stat{% endif %}
+  <span class="ranking-jump">Show in list ↓</span>
+</a>
+{% endif %}
+
+<section class="player-section">
+  <h2>Every {{ one }}</h2>
+  {% if rankings.stat not in rankings.stats %}
+  <p>{% if rankings.about_money and rankings.span != this_season %}Salaries are only available for {{ this_season }}.{% else %}NBA.com has no {{ rankings.stat }} for {{ rankings.spans[rankings.span] }}.{% endif %} Pick another stat or season above.</p>
+  {% else %}
+  <p class="section-note">{% if rankings.about_money %}This season{% else %}{{ "Playoffs" if rankings.playoffs else "Regular season" }}{% if rankings.stat in ("Offense", "Defense", "DRTG") %}, points {{ "scored" if rankings.stat == "Offense" else "allowed" }} per 100 possessions{% elif rankings.stat not in ("Games", "W-L") %}, per game{% endif %}
+    {%- if rankings.last_games %}, over each {{ one }}'s last {{ rankings.last_games }} games this season{% if rankings.stat == "DRTG" %}, estimated from the box scores{% endif %}{% elif rankings.whole_career %}, over all seasons{% endif %}{% endif %}, {{ "lowest" if rankings.lowest_first else "highest" }} first.
+    {% if rankings.minimum %}A rank takes at least {{ rankings.minimum }} {{ rankings.minimum_of }}. {% if not rankings.whole_career %}Everyone else is at the bottom.{% endif %}{% endif %}
+    {% if rankings.stat == "Salary" %}Only players who have played this season, and no two-way contracts.{% endif %}
+    {% if rankings.stat == "Cap room" %}A minus means the team is over the salary cap.{% endif %}
+  </p>
+  <div class="seasons rankings">
+    <table>
+      <thead>
+        <tr><th>Rank</th><th class="ranking-name">{{ one|title }}</th>{% for name in columns %}<th>{{ name }}</th>{% endfor %}{% if rankings.kind == "players" %}<th>Team</th>{% endif %}</tr>
+      </thead>
+      <tbody>
+        {% for row in rankings.rows %}
+        <tr id="row-{{ row.id }}"{% if row == selected %} class="ranking-highlight"{% endif %}>
+          <td>{{ row.rank or "–" }}</td>
+          <td class="ranking-name">{% if row.has_page %}<a href="{{ page_of(row) }}">{{ row.name }}</a>{% else %}{{ row.name }}{% endif %}</td>
+          {% for name in columns %}<td>{% if name == rankings.stat %}<strong>{{ row.stats[name] }}</strong>{% else %}{{ row.stats[name] }}{% endif %}</td>{% endfor %}
+          {% if rankings.kind == "players" %}<td>{{ row.team }}</td>{% endif %}
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</section>
+{% if online %}
+<script>
+  // Seasons that aren't in the copy yet have no page to go to.
+  for (const season of document.querySelectorAll("option:not([value])")) season.remove();
+
+  // The copy has one page per ranking, so the phone points out the chosen player or team itself.
+  const row = document.getElementById("row-" + new URLSearchParams(location.search).get("selected"));
+  row?.classList.add("ranking-highlight");
+  row?.scrollIntoView({ block: "center" });
+
+  // The other stats and seasons point out the same one.
+  if (location.search) {
+    for (const link of document.querySelectorAll(".picker a")) link.search = location.search;
+    for (const season of document.getElementById("span").options) season.value += location.search;
+  }
+</script>
+{% endif %}
+{% endblock %}

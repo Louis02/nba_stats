@@ -1,0 +1,110 @@
+{% extends "team_tabs.html" %}
+{% from "compare.html" import color_style %}
+{% from "logo.html" import team_logo %}
+{% block source %}{{ super() }}. Betting odds and injuries from ESPN{% endblock %}
+
+{# The team itself is always on the left. Between the teams are their scores, or by how much one is expected to win, above a bar
+   that is longer for the winner. #}
+{% macro game_row(game) %}
+<a id="game-{{ game.id }}" class="season-game" href="{{ url_for('game', game_id=game.id) }}">
+  {% for side in game.teams %}
+  {% if loop.index == 2 %}
+  <div class="season-game-middle">
+    {% for team in game.teams %}
+    {% if loop.index == 2 %}
+    <span class="season-game-day">
+      {% if game.finished %}<b>{{ "W" if game.teams[0].won else "L" }}</b>{% endif %}
+      <span{% if game.finished %} class="day-word"{% endif %}>{{ game.day.strftime("%a,") }}</span> {{ game.day.strftime("%b %-d") }}</span>
+    {% endif %}
+    {% if game.finished %}<span class="game-score{% if team.won %} game-won{% endif %}">{{ team.score }}</span>
+    {% else %}
+    {% set ahead = (game.margin or 0) * (1 if loop.first else -1) %}
+    <span class="season-game-by">{% if ahead > 0 %}by {{ "%g"|format(ahead) }}{% endif %}</span>
+    {% endif %}
+    {% endfor %}
+    {% if game.share is not none %}
+    <div class="versus-bar{% if not game.finished %} versus-expected{% endif %}" aria-hidden="true"><i style="width: {{ "%.1f"|format(game.share) }}%"></i><i></i></div>
+    {% endif %}
+    <small>
+      {%- if game.finished %}{{ [game.result if game.result != "Final", game.label]|select|join(" · ") }}
+      {%- else %}
+      {%- set when = "Playing now" if game.started else game.starts.strftime("%-I:%M %p") if game.starts else "Time not set" %}
+      {%- set expected = "" if game.margin is none else "Even" if game.margin == 0 else "Estimate" if game.estimated else "Spread" %}
+      {{- [when, expected, game.label]|select|join(" · ") }}
+      {%- endif %}</small>
+  </div>
+  {% endif %}
+  <div class="season-game-team">{{ team_logo(side.id) }}<span>{{ side.nickname }}</span>
+    {%- if loop.first %}<b{% if game.home %} class="season-game-home"{% endif %}>{{ "Home" if game.home else "Away" }}</b>{% endif %}</div>
+  {% endfor %}
+</a>
+{% endmacro %}
+
+{% block tab %}
+{# Where the two lists don't fit next to each other, only one shows. #}
+<nav class="picker season-switch">
+  <a href="#coming">Coming up</a>
+  <a href="#played">Played</a>
+</nav>
+{# Every game in order, by the opponent's logo. Slides sideways, starting at the next game, and goes to a game below.
+   The other games against the same team are then marked too. #}
+<nav class="season-strip" aria-label="Go to a game">
+  {% for game in team.played|reverse|list + team.coming %}
+  {% set opponent = game.teams[1] %}
+  <a href="#game-{{ game.id }}" data-opponent="{{ opponent.id }}" title="{{ opponent.name }}"{% if not game.finished %} class="season-strip-coming"{% endif %}>
+    {{ team_logo(opponent.id) }}
+    <span>{{ game.day.strftime("%b %-d") }}</span>
+    <b>{{ ("W" if game.teams[0].won else "L") if game.finished else "Home" if game.home else "Away" }}</b>
+  </a>
+  {% endfor %}
+</nav>
+<div class="season-games team-colors" data-showing="{{ "coming" if team.coming else "played" }}" style="{{ color_style(team.colors) }}">
+  <section class="player-section" id="played">
+    <h2>Played ({{ team.played|length }})</h2>
+    <p class="section-note">Newest first. The bigger the win, the longer the winner's bar.</p>
+    {% for game in team.played %}{{ game_row(game) }}{% else %}<p>No games yet.</p>{% endfor %}
+  </section>
+  <section class="player-section" id="coming">
+    <h2>Coming up ({{ team.coming|length }})</h2>
+    {% if team.projected %}
+    <p class="season-projection">Projected record <b>{{ team.projected|join("-") }}</b> <span>{{ team.record|join("-") }} now</span></p>
+    {% endif %}
+    <p class="section-note">How much the favorite should win by. Spread: from the betting sites, about a day before.
+      Estimate: ours, renewed once a day, counting who is hurt and for how long.</p>
+    {% for game in team.coming %}{{ game_row(game) }}{% else %}<p>No more games for now.</p>{% endfor %}
+  </section>
+</div>
+<script type="module">
+  const strip = document.querySelector(".season-strip");
+  const lists = document.querySelector(".season-games");
+  const switches = document.querySelectorAll(".season-switch a");
+  const show = (list) => {
+    lists.dataset.showing = list;
+    for (const link of switches) link.toggleAttribute("aria-current", link.hash === `#${list}`);
+  };
+  const center = (link, behavior) => strip.scrollTo({ left: link.offsetLeft - (strip.clientWidth - link.offsetWidth) / 2, behavior });
+  const pick = (link, behavior) => {
+    show(document.querySelector(link.hash).closest("section").id);
+    for (const other of strip.children) other.classList.toggle("season-strip-same", other.dataset.opponent === link.dataset.opponent);
+    center(link, behavior);
+  };
+
+  // The address remembers what was chosen, for coming back from a game's page.
+  const chosen = location.hash && strip.querySelector(`[href="${location.hash}"]`);
+  show(["#played", "#coming"].includes(location.hash) ? location.hash.slice(1) : lists.dataset.showing);
+  if (chosen) pick(chosen);
+  else center(strip.querySelector(".season-strip-coming") ?? strip.lastElementChild);
+
+  strip.addEventListener("click", (event) => {
+    const link = event.target.closest("a");
+    if (link) pick(link, "smooth");
+  });
+  for (const link of switches) {
+    link.addEventListener("click", (event) => {
+      event.preventDefault();  // Stays where it is, instead of going down to the list.
+      history.replaceState(null, "", link.hash);
+      show(link.hash.slice(1));
+    });
+  }
+</script>
+{% endblock %}
