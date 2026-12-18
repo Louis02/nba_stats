@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% from "logo.html" import team_logo %}
+{% block title %}Teams{% endblock %}
+{% block content %}
+<div class="conferences">
+  {% for conference, divisions in conferences.items() %}
+  <section class="conference conference-{{ conference|lower }}">
+    <h2>{{ conference }}ern Conference</h2>
+    {% for division, teams in divisions.items() %}
+    <h3>{{ division }}</h3>
+    <ul class="teams">
+      {% for team in teams %}
+      <li>
+        <a class="team" href="{{ url_for('team', team_id=team.id) }}">
+          {{ team_logo(team.id) }}
+          <span class="team-name"><span class="team-city">{{ team.city }}</span> {{ team.name }}</span>
+          <span class="team-record">{{ team.wins }}-{{ team.losses }}</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </section>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,1555 @@
+"""Gets stats from NBA.com and keeps a saved copy on this computer.
+
+Every stat in the app comes through this file. Pages never talk to NBA.com directly. Contracts come from
+JJNBA, through cap_sheets.py, because NBA.com doesn't have them.
+
+NBA.com stops answering anyone who asks for too much at once. So pages show the saved copy right
+away while a newer one is fetched, and one request covers the whole league wherever possible.
+"""
+
+import json
+import logging
+import math
+import re
+import time
+import unicodedata
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta
+from functools import partial
+from itertools import groupby
+from pathlib import Path
+from threading import Lock
+
+import requests
+from nba_api.live.nba.endpoints import boxscore
+from nba_api.live.nba.library.http import NBALiveHTTP
+from nba_api.stats.endpoints import (
+    commonplayerinfo,
+    leaguedashplayerstats,
+    leaguedashteamstats,
+    leaguegamefinder,
+    leaguegamelog,
+    leagueleaders,
+    leaguestandingsv3,
+    playercareerstats,
+    playerdashboardbyyearoveryear,
+    playergamelogs,
+    playerindex,
+    teamyearbyyearstats,
+)
+from nba_api.stats.library.parameters import Season
+
+import cap_sheets
+import injury_report
+
+# Not in the app's own folder, so that folder holds only the app's own code.
+SAVED_STATS = Path.home() / "Library/Application Support/NBA Stats/saved_stats"
+# Saved copies in another format are fetched again. Change this when what is saved looks different.
+SAVED_FORMAT = 6
+REFRESH_AFTER_SECONDS = 15 * 60
+LIVE_REFRESH_SECONDS = 60  # For a game being played, whose box score changes by the minute.
+NEVER = math.inf  # For stats that can't change any more, such as a finished game.
+RETRY_AFTER_SECONDS = 5 * 60
+NBA_TIMEOUT_SECONDS = 10
+SCHEDULE_FILE = "https://cdn.nba.com/static/json/staticData/scheduleLeagueV2.json"
+REQUESTS_AT_ONCE = 6
+# How long to wait between requests when saving everything: NBA.com's statistics site blocks anyone
+# who hurries, but its box scores come from another site that doesn't mind.
+STATS_PAUSE_SECONDS = 20
+BOX_SCORE_PAUSE_SECONDS = 2
+SAVE_AGAIN_AFTER_SECONDS = 24 * 60 * 60
+
+# Whether to make do with the saved copies and never ask NBA.com. The online copy is made this way.
+saved_only = False
+
+# How NBA.com marks a game in its schedule.
+NOT_STARTED, FINISHED = 1, 3
+
+# Where NBA.com lists a game's TV and streaming channels: national ones, and each team's local ones.
+# Radio is left out.
+NATIONAL_CHANNELS = ("nationalBroadcasters", "nationalOttBroadcasters")
+LOCAL_CHANNELS = ("TvBroadcasters", "OttBroadcasters")
+# NBA League Pass has every game that isn't on national TV, outside the two teams' home areas.
+# NBA TV is the exception: its games are on League Pass too.
+ALSO_ON_LEAGUE_PASS = ("NBA TV",)
+
+# How NBA.com writes the date of a game, in its schedule and its injury report.
+GAME_DATE = "%m/%d/%Y"
+
+# How the ids of preseason and All-Star games begin. Those don't count as a player's last game.
+EXHIBITION_GAMES = ("001", "003")
+
+# The regular season's games. Preseason, playoffs and the NBA Cup final don't count in averages.
+REGULAR_SEASON_GAMES = "002"
+
+POSITIONS = {"G": "Guard", "F": "Forward", "C": "Center"}
+
+MAIN_STATS = ("PTS", "REB", "AST", "STL", "BLK", "TOV")
+
+# The stats where less is better, so the lowest is ranked first.
+LOWER_IS_BETTER = ("TOV", "Defense")
+
+# The stats to choose from when ranking teams.
+TEAM_RANKINGS = ("W-L", "PTS", "REB", "AST", "STL", "BLK", "TOV", "3P%", "Offense", "Defense", "Payroll", "Cap room")
+
+# The rankings about money. Salaries are only known for this season.
+MONEY = {"players": ("Salary",), "teams": ("Payroll", "Cap room")}
+
+# Which players get a rank, close to the NBA's own rules: those with 70% of a season's games, or for a
+# shooting percentage, with this many shots made per 82 games.
+FULL_SEASON_GAMES = 82
+RANKED_GAMES_SHARE = 0.7
+# Where less is better, hardly playing would win. So those take half of all the minutes in a season.
+GAME_MINUTES = 48
+RANKED_MINUTES_SHARE = 0.5
+RANKED_SHOTS_MADE = {"FG%": ("FG", 300), "3P%": ("3PT", 82), "FT%": ("FT", 125)}
+
+# The first seasons NBA.com has enough stats for to rank by.
+FIRST_SEASONS = {"players": "1951-52", "teams": "1946-47"}
+
+# NBA.com has one table with everyone's averages for each season from this one on. A team's earlier ones come
+# from its own history, which for seasons up to 1953-54 includes teams that have since folded.
+FIRST_TABLE = "1996-97"
+LAST_FOLDED_TEAM = "1953-54"
+FOLDED_TEAMS = range(1610610023, 1610610038)
+
+# What the graphs use from NBA.com's other tables about teams, one request each:
+# (table, how many of the last games it covers, {our name for a stat: its column}). With 0 it covers them all.
+RECENT_GAMES = 10
+TEAM_TABLES = (
+    (
+        "Advanced",
+        0,
+        {
+            "offense": "OFF_RATING",
+            "defense": "DEF_RATING",
+            "net": "NET_RATING",
+            "pace": "PACE",
+            "wins": "W_PCT",
+            "true_shooting": "TS_PCT",
+            "offensive_rebounds": "OREB_PCT",
+            "defensive_rebounds": "DREB_PCT",
+            "all_rebounds": "REB_PCT",
+        },
+    ),
+    (
+        "Four Factors",
+        0,
+        {
+            "shooting": "EFG_PCT",
+            "shooting_allowed": "OPP_EFG_PCT",
+            "turnover_share": "TM_TOV_PCT",
+            "turnovers_forced": "OPP_TOV_PCT",
+            "free_throws": "FTA_RATE",
+            "free_throws_allowed": "OPP_FTA_RATE",
+        },
+    ),
+    (
+        "Misc",
+        0,
+        {
+            "paint_points": "PTS_PAINT",
+            "paint_points_allowed": "OPP_PTS_PAINT",
+            "fast_break_points": "PTS_FB",
+            "fast_break_points_allowed": "OPP_PTS_FB",
+            "second_chance_points": "PTS_2ND_CHANCE",
+            "second_chance_points_allowed": "OPP_PTS_2ND_CHANCE",
+            "turnover_points": "PTS_OFF_TOV",
+            "turnover_points_allowed": "OPP_PTS_OFF_TOV",
+        },
+    ),
+    ("Opponent", 0, {"threes_allowed": "OPP_FG3A", "three_percent_allowed": "OPP_FG3_PCT"}),
+    (
+        "Scoring",
+        0,
+        {
+            "paint_share": "PCT_PTS_PAINT",
+            "three_share": "PCT_PTS_3PT",
+            "mid_range_share": "PCT_PTS_2PT_MR",
+            "assisted_share": "PCT_AST_FGM",
+        },
+    ),
+    (
+        "Advanced",
+        RECENT_GAMES,
+        {"recent_offense": "OFF_RATING", "recent_defense": "DEF_RATING", "recent_net": "NET_RATING"},
+    ),
+)
+# The standings have a team's record in some kinds of games, such as "10-5": {our name: its column}.
+TEAM_RECORDS = {
+    "home_wins": "HOME",
+    "road_wins": "ROAD",
+    "close_wins": "ThreePTSOrLess",
+    "wins_against_winners": "OppOver500",
+}
+
+# What to show for a stat NBA.com doesn't have, such as steals before 1973.
+NO_RECORD = "–"
+
+# What to show when NBA.com gives a code for why someone sat out, but no description.
+REASONS = {
+    "INJURY": "Injury",
+    "GLEAGUE_TWOWAY": "G League - Two-Way",
+    "GLEAGUE_ON_ASSIGNMENT": "G League - On Assignment",
+    "COACH": "Coach's decision",
+    "PERSONAL": "Personal reasons",
+    "REST": "Rest",
+}
+
+
+class StatsUnavailable(Exception):
+    """NBA.com did not answer and there is no saved copy to show instead."""
+
+
+_requests = ThreadPoolExecutor(REQUESTS_AT_ONCE)
+_running = {}  # The requests being made now, so that nothing is asked for twice.
+_tried_at = {}
+_lock = Lock()
+
+
+def _load(name, fetch, refresh_after=REFRESH_AFTER_SECONDS):
+    """Return the stats called `name`, plus status.
+
+    A saved copy is returned right away, and refreshed in the background when it is old.
+    Only stats that were never saved before make the page wait for NBA.com.
+    """
+    tried_at = _tried_at.get(name, 0)  # Looked up first: a request may finish during the next lines.
+    saved = _saved(name)
+    if saved_only:
+        if not saved:
+            raise StatsUnavailable
+        return saved["rows"], {
+            "updated": datetime.fromtimestamp(saved["saved_at"]),
+            "refreshing": False,
+            "stale": False,
+        }
+    if not saved:
+        _refresh(name, fetch).result()
+        saved = _saved(name)
+
+    old = time.time() - saved["saved_at"] > refresh_after
+    # Still old, though NBA.com was asked a moment ago: it isn't answering.
+    just_tried = time.time() - tried_at < min(refresh_after, RETRY_AFTER_SECONDS)
+    stale = old and just_tried and name not in _running
+    if old and not just_tried:
+        _refresh(name, fetch)
+    return saved["rows"], {
+        "updated": datetime.fromtimestamp(saved["saved_at"]),
+        "refreshing": old and not stale,
+        "stale": stale,
+    }
+
+
+def _saved(name):
+    """The saved copy, or None if there is none that this version of the app can use."""
+    file = SAVED_STATS / f"{name}.json"
+    try:
+        saved = json.loads(file.read_text()) if file.exists() else {}
+    except ValueError:  # A damaged file, such as one cut off by a full disk.
+        return None
+    return saved if saved.get("format") == SAVED_FORMAT else None
+
+
+def _refresh(name, fetch):
+    """Start getting new stats, unless that is already happening. Returns the running request."""
+    with _lock:
+        if name not in _running:
+            _running[name] = _requests.submit(_fetch_and_save, name, fetch)
+        return _running[name]
+
+
+def _fetch_and_save(name, fetch):
+    try:
+        fresh = {"format": SAVED_FORMAT, "saved_at": time.time(), "rows": fetch()}
+        SAVED_STATS.mkdir(parents=True, exist_ok=True)
+        unfinished = SAVED_STATS / f"{name}.unfinished"
+        unfinished.write_text(json.dumps(fresh))
+        unfinished.replace(SAVED_STATS / f"{name}.json")
+    except Exception as error:
+        # No answer, an answer in an unexpected form, or a full disk: the page shows what it has.
+        logging.warning("Couldn't get %s: %r", name, error)
+        raise StatsUnavailable from error
+    finally:
+        _tried_at[name] = time.time()
+        with _lock:
+            del _running[name]
+
+
+def _load_season(name, fetch, season):
+    """Load stats that cover one season.
+
+    They stop changing once the season is over. A copy saved before then misses the last games, so
+    the final one is saved separately.
+    """
+    over = season != Season.default
+    return _load(
+        f"{name}_{season}" + ("_final" if over else ""),
+        lambda: fetch(season),
+        refresh_after=NEVER if over else REFRESH_AFTER_SECONDS,
+    )
+
+
+def _combine(*statuses):
+    """One status for a page that uses several stats: as old as the oldest of them."""
+    return {
+        "updated": min(status["updated"] for status in statuses),
+        "refreshing": any(status["refreshing"] for status in statuses),
+        "stale": any(status["stale"] for status in statuses),
+    }
+
+
+def keep_fresh():
+    """Keep the stats that cover the whole league up to date for as long as the app is open."""
+    while True:
+        for load in (
+            _standings,
+            _schedule,
+            _players,
+            _games,
+            _averages,
+            _team_averages,
+            _team_details,
+            _cap_sheets,
+            _newest_injury_report,
+        ):
+            try:
+                load()
+            except StatsUnavailable:
+                pass  # Tried again next time.
+        time.sleep(RETRY_AFTER_SECONDS)
+
+
+def save_everything():
+    """Slowly save the stats of every team, current player, finished game and past season, for the online copy.
+
+    The app itself only asks for those when their page is opened.
+    """
+    save_scores()
+    teams = [row["TeamID"] for row in _standings()[0]]
+    past_seasons = _seasons(FIRST_TABLE)[1:]
+    early_seasons = [season for season in _seasons(FIRST_SEASONS["players"]) if season < FIRST_TABLE]
+    wanted = [
+        # (name, how to get it, when to get it again, how long to wait afterwards)
+        *((f"team_seasons_{id}", partial(_fetch_team_seasons, id), SAVE_AGAIN_AFTER_SECONDS, STATS_PAUSE_SECONDS) for id in teams),
+        *((f"team_plus_minus_{id}", partial(_fetch_team_plus_minus, id), SAVE_AGAIN_AFTER_SECONDS, STATS_PAUSE_SECONDS) for id in teams),
+        *((f"player_{id}", partial(_fetch_player, id), SAVE_AGAIN_AFTER_SECONDS, STATS_PAUSE_SECONDS) for id in _players()[0]),
+        *((f"averages_{season}_final", partial(_fetch_averages, season), NEVER, STATS_PAUSE_SECONDS) for season in past_seasons),
+        *((f"team_table_{season}_final", partial(_fetch_team_averages, season), NEVER, STATS_PAUSE_SECONDS) for season in past_seasons),
+        *((f"early_averages_{season}_final", partial(_fetch_early_averages, season), NEVER, STATS_PAUSE_SECONDS) for season in early_seasons),
+        *((f"team_seasons_{id}", partial(_fetch_team_seasons, id), NEVER, STATS_PAUSE_SECONDS) for id in FOLDED_TEAMS),
+    ]
+    for name, fetch, refresh_after, pause in wanted:
+        saved = _saved(name)
+        if saved and time.time() - saved["saved_at"] < refresh_after:
+            continue
+        try:
+            _refresh(name, fetch).result()
+        except StatsUnavailable:
+            pause = RETRY_AFTER_SECONDS  # NBA.com may be blocking, so leave it alone for a while.
+        time.sleep(pause)
+
+
+def save_scores():
+    """Get the newest schedule, and the box score of every game that has started and isn't saved as final.
+
+    These come from NBA.com's other site, which also answers GitHub's computers when the Mac is off.
+    """
+    _refresh("schedule", _fetch_schedule).result()
+    for game in reversed(_schedule()[0]):  # Games being played first, then the newest.
+        name = _box_score_name(game)
+        if game["status"] == NOT_STARTED or (game["status"] == FINISHED and _saved(name)):
+            continue
+        try:
+            _refresh(name, partial(_fetch_box_score, game["id"])).result()
+        except StatsUnavailable:
+            pass  # Not out yet. Tried again next time.
+        time.sleep(BOX_SCORE_PAUSE_SECONDS)
+
+
+def _seasons(first):
+    """Every season from this one back to `first`, such as "2025-26"."""
+    return [f"{year}-{(year + 1) % 100:02}" for year in range(int(Season.default[:4]), int(first[:4]) - 1, -1)]
+
+
+def _rows(table):
+    """Turn one of NBA.com's tables into a list of {column: value}."""
+    table = table.get_dict()
+    return [dict(zip(table["headers"], row)) for row in table["data"]]
+
+
+def _fetch_standings():
+    return _rows(leaguestandingsv3.LeagueStandingsV3(timeout=NBA_TIMEOUT_SECONDS).standings)
+
+
+def _standings():
+    return _load("standings", _fetch_standings)
+
+
+def teams_by_division():
+    """Return all teams as {conference: {division: [teams, best record first]}}, plus status."""
+    standings, status = _standings()
+
+    conferences = {"West": {}, "East": {}}
+    for row in sorted(standings, key=lambda row: (row["Division"], row["DivisionRank"])):
+        division = conferences[row["Conference"]].setdefault(row["Division"], [])
+        division.append(
+            {
+                "id": row["TeamID"],
+                "city": row["TeamCity"],
+                "name": row["TeamName"],
+                "wins": row["WINS"],
+                "losses": row["LOSSES"],
+            }
+        )
+    return conferences, status
+
+
+def _fetch_schedule():
+    """Every game this season, oldest first, keeping only what the app uses."""
+    # From NBA.com's other site, which answers GitHub's computers too. Its statistics site has the same file.
+    answer = requests.get(SCHEDULE_FILE, headers=NBALiveHTTP.headers, timeout=NBA_TIMEOUT_SECONDS)
+    answer.raise_for_status()
+    schedule = answer.json()["leagueSchedule"]
+    sides = ("home", "away")
+    games = [
+        {
+            "id": game["gameId"],
+            "date": day["gameDate"][:10],
+            "starts": game["gameDateTimeUTC"],
+            "time_known": game["gameStatusText"].strip() != "TBD",
+            "status": game["gameStatus"],
+            "result": game["gameStatusText"].strip(),  # Such as "Final/OT", once the game is over.
+            "label": game["gameLabel"],  # Such as "Preseason". Empty for an ordinary game.
+            "arena": ", ".join(filter(None, (game["arenaName"], game["arenaCity"]))),
+            "scores": {str(game[f"{side}Team"]["teamId"]): game[f"{side}Team"]["score"] for side in sides},
+            "teams": {
+                str(game[f"{side}Team"]["teamId"]): f"{game[f'{side}Team']['teamCity']} {game[f'{side}Team']['teamName']}"
+                for side in sides
+            },
+            # The same channel can be listed twice, as TV and as streaming.
+            "national": list(
+                dict.fromkeys(channel["broadcasterDisplay"] for kind in NATIONAL_CHANNELS for channel in game["broadcasters"][kind])
+            ),
+            "local": {
+                str(game[f"{side}Team"]["teamId"]): list(
+                    dict.fromkeys(
+                        channel["broadcasterDisplay"] for kind in LOCAL_CHANNELS for channel in game["broadcasters"][side + kind]
+                    )
+                )
+                for side in sides
+            },
+        }
+        for day in schedule["gameDates"]
+        for game in day["games"]
+        if game["postponedStatus"] == "N"
+        # A later playoff game has no teams until they are decided.
+        and game["homeTeam"]["teamId"]
+        and game["awayTeam"]["teamId"]
+    ]
+    return sorted(games, key=lambda game: game["starts"])
+
+
+def _schedule():
+    return _load("schedule", _fetch_schedule)
+
+
+def schedule_page(day=None):
+    """Return one day's games, today's unless another day is given, plus status."""
+    schedule, schedule_status = _schedule()
+    standings, standings_status = _standings()
+    have_pages = {str(row["TeamID"]) for row in standings}
+
+    day = day or date.today()
+    game_days = [datetime.strptime(game["date"], GAME_DATE).date() for game in schedule] or [day]
+    first, last = min(game_days), max(game_days)
+    return {
+        "day": day,
+        "is_today": day == date.today(),
+        "first": first,
+        "last": last,
+        # From outside the season, these go to its nearest day.
+        "previous": min(day - timedelta(days=1), last) if day > first else None,
+        "next": max(day + timedelta(days=1), first) if day < last else None,
+        "games": [_summary(game, have_pages) for game in schedule if game["date"] == day.strftime(GAME_DATE)],
+    }, _combine(schedule_status, standings_status)
+
+
+def _summary(game, have_pages):
+    """What the schedule shows of a game, and the top of the game's own page: who, when, the score,
+    and where to watch it. `have_pages` are the ids of the teams with a page."""
+    return {
+        "id": game["id"],
+        "day": datetime.strptime(game["date"], GAME_DATE).date(),
+        "starts": datetime.fromisoformat(game["starts"]).astimezone() if game["time_known"] else None,
+        "started": game["status"] != NOT_STARTED,
+        "finished": game["status"] == FINISHED,
+        "result": game["result"],
+        "label": game["label"],
+        "national": game["national"],
+        "league_pass": all(channel in ALSO_ON_LEAGUE_PASS for channel in game["national"]),
+        "teams": [
+            {
+                "id": team_id,
+                "name": name,
+                "score": game["scores"][team_id],
+                "won": game["status"] == FINISHED and game["scores"][team_id] == max(game["scores"].values()),
+                "has_page": team_id in have_pages,
+                "local": game["local"][team_id],
+            }
+            for team_id, name in reversed(game["teams"].items())  # The visitors come first.
+        ],
+    }
+
+
+def game_page(game_id):
+    """Return a game this season: where to watch it, and its box score once it has started, or
+    before then a preview of the two teams. Plus status.
+
+    Returns None if there is no such game.
+    """
+    schedule, schedule_status = _schedule()
+    game = next((game for game in schedule if game["id"] == game_id), None)
+    if not game:
+        return None
+    standings, standings_status = _standings()
+    have_pages = {str(row["TeamID"]) for row in standings}
+    statuses = [schedule_status, standings_status]
+    page = _summary(game, have_pages) | {
+        "arena": game["arena"],
+        "box_score": None,
+        # The teams' other games against each other this season.
+        "meetings": [
+            _summary(other, have_pages)
+            for other in schedule
+            if other["teams"].keys() == game["teams"].keys() and other["id"] != game_id
+        ],
+    }
+    team_ids = [team["id"] for team in page["teams"]]
+
+    # The schedule can be a few minutes behind, so a game past its tip-off time may have started.
+    tipped_off = page["starts"] and page["starts"] <= datetime.now().astimezone()
+    if page["started"] or tipped_off:
+        try:
+            box_score, status = _game_box_score(game)
+            page["box_score"] = {
+                "status": box_score["status"],
+                "finished": box_score["finished"],
+                "teams": [_box_score_team(box_score["teams"][team_id], team_id, game) for team_id in team_ids],
+                "team_stats": _side_by_side(
+                    [_team_game_stats(box_score["teams"][team_id]["statistics"]) for team_id in team_ids]
+                ),
+            }
+            statuses.append(status)
+        except StatsUnavailable:
+            pass  # Not out yet, or NBA.com isn't answering: the page shows the preview.
+
+    if not page["box_score"]:
+        averages, averages_status = _team_averages()
+        averages = {str(team["id"]): team["stats"] for team in averages}
+        page["averages"] = _side_by_side([averages[team_id] for team_id in team_ids]) if set(team_ids) <= averages.keys() else []
+        statuses.append(averages_status)
+        page["out"] = []
+        for team_id in team_ids:
+            players, status = _next_game_players(int(team_id), game)
+            page["out"].append(players[1] if players else None)  # None until the team reports.
+            statuses.append(status)
+    return page, _combine(*filter(None, statuses))
+
+
+def _box_score_team(team, team_id, game):
+    """One team's part of a box score: its score by quarter, the players who played, the team's
+    totals, and who didn't play and why."""
+    available, out = _last_game_players(int(team_id), game)[0]
+    notes = {player["id"]: player["note"] for player in available + out if "note" in player}
+    return {
+        # After the 4th quarter come overtimes: OT, 2OT and so on.
+        "periods": {
+            f"Q{row['period']}" if row["period"] <= 4 else "OT" if row["period"] == 5 else f"{row['period'] - 4}OT": row["score"]
+            for row in team["periods"]
+        },
+        "players": [
+            _player(player["personId"], player["name"], player["jerseyNum"])
+            | {"starter": player["starter"] == "1", "stats": _game_stats(_box_score_row(player["statistics"]))}
+            for player in team["players"]
+            if player["played"] == "1"
+        ],
+        "totals": _game_stats(_box_score_row(team["statistics"])),
+        "did_not_play": [
+            _player(player["personId"], player["name"], player["jerseyNum"])
+            | {"note": notes[player["personId"]].removeprefix("Didn't play: ")}
+            for player in team["players"]
+            if player["played"] != "1" and player["personId"] in notes
+        ],
+    }
+
+
+def _box_score_row(stats):
+    """A player's or team's numbers in a game's box score, named as in NBA.com's game logs, for
+    _game_stats."""
+    minutes, seconds = re.fullmatch(r"PT(\d+)M(\d+)\.\d+S", stats["minutes"]).groups()
+    return {
+        "PTS": stats["points"],
+        "REB": stats["reboundsTotal"],
+        "AST": stats["assists"],
+        "STL": stats["steals"],
+        "BLK": stats["blocks"],
+        # A team also has turnovers that are no player's, such as a shot-clock violation.
+        "TOV": stats.get("turnoversTotal", stats["turnovers"]),
+        # A team's is the score's margin.
+        "PLUS_MINUS": stats["plusMinusPoints"] if "plusMinusPoints" in stats else stats["points"] - stats["pointsAgainst"],
+        "MIN": int(minutes),
+        "MIN_SEC": f"{int(minutes)}:{seconds}",
+        "FGM": stats["fieldGoalsMade"],
+        "FGA": stats["fieldGoalsAttempted"],
+        "FG3M": stats["threePointersMade"],
+        "FG3A": stats["threePointersAttempted"],
+        "FTM": stats["freeThrowsMade"],
+        "FTA": stats["freeThrowsAttempted"],
+        "PF": stats["foulsPersonal"],
+    }
+
+
+def _team_game_stats(stats):
+    """A team's stats in one game, beyond its players' box score, labelled and in the order the
+    page shows them."""
+    return {
+        "FG%": f"{stats['fieldGoalsPercentage'] * 100:.1f}",
+        "3P%": f"{stats['threePointersPercentage'] * 100:.1f}",
+        "FT%": f"{stats['freeThrowsPercentage'] * 100:.1f}",
+        "REB": stats["reboundsTotal"],
+        "Offensive REB": stats["reboundsOffensive"],
+        "AST": stats["assists"],
+        "STL": stats["steals"],
+        "BLK": stats["blocks"],
+        "TOV": stats["turnoversTotal"],
+        "Points in the paint": stats["pointsInThePaint"],
+        "Second-chance points": stats["pointsSecondChance"],
+        "Fast-break points": stats["pointsFastBreak"],
+        "Points off turnovers": stats["pointsFromTurnovers"],
+        "Bench points": stats["benchPoints"],
+        "Biggest lead": stats["biggestLead"],
+    }
+
+
+def _side_by_side(teams):
+    """Two teams' stats as rows of {label, both values, which of them is better}, to compare.
+
+    `better` is 0 or 1, or None when they are level or a value is missing.
+    """
+    rows = []
+    for label in teams[0]:
+        values = [team[label] for team in teams]
+        numbers = [_number(label, value) for value in values]
+        better = None
+        if None not in numbers and numbers[0] != numbers[1]:
+            better = numbers.index((min if label in LOWER_IS_BETTER else max)(numbers))
+        rows.append({"label": label, "values": values, "better": better})
+    return rows
+
+
+def _team_games(team_id):
+    """A team's games this season, oldest first, plus status."""
+    schedule, status = _schedule()
+    return [game for game in schedule if str(team_id) in game["teams"]], status
+
+
+def _fetch_box_score(game_id):
+    """The box score of a game that has started: how it stands, and each team's quarters, totals
+    and everyone listed to play, as {team id: those}."""
+    game = boxscore.BoxScore(game_id, timeout=NBA_TIMEOUT_SECONDS).get_dict()["game"]
+    return {
+        "status": game["gameStatusText"].strip(),  # Such as "Q3 5:21", "Half" or "Final".
+        "finished": game["gameStatus"] == FINISHED,
+        "teams": {
+            str(game[side]["teamId"]): {key: game[side][key] for key in ("periods", "statistics", "players")}
+            for side in ("homeTeam", "awayTeam")
+        },
+    }
+
+
+def _game_box_score(game):
+    """A game's box score, plus status. While the game is on, it is kept up to the minute."""
+    finished = game["status"] == FINISHED
+    return _load(
+        _box_score_name(game),
+        lambda: _fetch_box_score(game["id"]),
+        refresh_after=NEVER if finished else LIVE_REFRESH_SECONDS,
+    )
+
+
+def _box_score_name(game):
+    """A box score is saved for good once its game is over."""
+    return f"game_{game['id']}" + ("_final" if game["status"] == FINISHED else "")
+
+
+def _fetch_players():
+    """Who every player in the league is, as {player id: details}."""
+    index = playerindex.PlayerIndex(timeout=NBA_TIMEOUT_SECONDS)
+    return {
+        str(row["PERSON_ID"]): {
+            "id": row["PERSON_ID"],
+            "name": f"{row['PLAYER_FIRST_NAME']} {row['PLAYER_LAST_NAME']}".strip(),
+            "number": row["JERSEY_NUMBER"],
+            "position": "-".join(POSITIONS[letter] for letter in row["POSITION"] or "" if letter in POSITIONS),
+            "team_id": row["TEAM_ID"],
+            "team": " ".join(filter(None, (row["TEAM_CITY"], row["TEAM_NAME"]))),
+        }
+        for row in _rows(index.player_index)
+    }
+
+
+def _players():
+    return _load("players", _fetch_players)
+
+
+def team_page(team_id):
+    """Return who can play and who is out for a team's next game, best players first, plus status.
+
+    Uses the last game instead until the NBA's injury report covers the next one.
+    Returns None if there is no such team.
+    """
+    games, schedule_status = _team_games(team_id)
+    if not games:
+        return None
+
+    next_game = next((game for game in games if game["status"] == NOT_STARTED), None)
+    last_game = next((game for game in reversed(games) if game["status"] != NOT_STARTED), None)
+
+    season_games, games_status = _games()
+    statuses = [schedule_status, games_status]
+    players = None
+    if next_game:
+        players, status = _next_game_players(team_id, next_game)
+        statuses.append(status)
+    game = next_game if players else last_game
+    if not players and last_game:
+        players, status = _last_game_players(team_id, last_game)
+        statuses.append(status)
+
+    def box_score(player):
+        return season_games.get(str(player["id"]), {}).get("box_score", -math.inf)
+
+    available, out = (sorted(group, key=box_score, reverse=True) for group in players or ([], []))
+    return {
+        "id": team_id,
+        "name": games[-1]["teams"][str(team_id)],
+        "next_game": _describe_game(team_id, next_game),
+        "last_game": _describe_game(team_id, last_game),
+        "showing_next_game": game is next_game,
+        "available": available,
+        "out": out,
+    }, _combine(*filter(None, statuses))
+
+
+def _fetch_team_seasons(team_id):
+    """A team's averages for every season it has played, oldest first, and for all of them together."""
+    history = teamyearbyyearstats.TeamYearByYearStats(
+        team_id, per_mode_simple="PerGame", timeout=NBA_TIMEOUT_SECONDS
+    )
+    seasons = [row for row in _rows(history.team_stats) if row["GP"]]
+    return {
+        "seasons": [
+            {
+                "season": row["YEAR"],
+                "team": f"{row['TEAM_CITY']} {row['TEAM_NAME']}",
+                "stats": _team_stats([row]),
+            }
+            for row in seasons
+        ],
+        "all_time": _team_stats(seasons),
+    }
+
+
+def _team_seasons(team_id, refresh_after=REFRESH_AFTER_SECONDS):
+    return _load(f"team_seasons_{team_id}", lambda: _fetch_team_seasons(team_id), refresh_after)
+
+
+def _fetch_team_plus_minus(team_id):
+    """A team's average +/- for every season NBA.com has it for, and for all of them together.
+
+    NBA.com's team history leaves it out, so this comes from the team's games.
+    """
+    games = leaguegamefinder.LeagueGameFinder(
+        team_id_nullable=team_id, season_type_nullable="Regular Season", timeout=NBA_TIMEOUT_SECONDS
+    )
+    tracked = [game for game in _rows(games.league_game_finder_results) if game["PLUS_MINUS"] is not None]
+    tracked.sort(key=lambda game: game["SEASON_ID"])
+
+    def average(games):
+        return _plus_minus(sum(game["PLUS_MINUS"] for game in games) / len(games) if games else None)
+
+    return {
+        "seasons": {
+            # Season 2026-27 has the id 22026.
+            f"{season_id[1:]}-{(int(season_id[1:]) + 1) % 100:02}": average(list(games))
+            for season_id, games in groupby(tracked, key=lambda game: game["SEASON_ID"])
+        },
+        "all_time": average(tracked),
+    }
+
+
+def _fetch_team_averages(season):
+    """Every team's averages in a season, and how many points it scored and allowed per 100 possessions."""
+    advanced = leaguedashteamstats.LeagueDashTeamStats(
+        season=season, measure_type_detailed_defense="Advanced", per_mode_detailed="PerGame", timeout=NBA_TIMEOUT_SECONDS
+    )
+    ratings = {
+        row["TEAM_ID"]: {"Offense": row["OFF_RATING"], "Defense": row["DEF_RATING"]}
+        for row in _rows(advanced.league_dash_team_stats)
+    }
+    averages = leaguedashteamstats.LeagueDashTeamStats(
+        season=season, per_mode_detailed="PerGame", timeout=NBA_TIMEOUT_SECONDS
+    )
+    return [
+        {
+            "id": row["TEAM_ID"],
+            "name": row["TEAM_NAME"],
+            "stats": _team_stats([row | {"WINS": row["W"], "LOSSES": row["L"]}])
+            | {"+/-": _plus_minus(row["PLUS_MINUS"])},
+            "ratings": ratings[row["TEAM_ID"]],
+        }
+        for row in _rows(averages.league_dash_team_stats)
+    ]
+
+
+def _team_averages(season=Season.default):
+    if season >= FIRST_TABLE:
+        return _load_season("team_table", _fetch_team_averages, season)
+
+    standings, _ = _standings()
+    team_ids = [row["TeamID"] for row in standings]
+    if season <= LAST_FOLDED_TEAM:
+        team_ids += FOLDED_TEAMS
+    # These seasons can't change any more, so any saved copy will do.
+    with ThreadPoolExecutor(REQUESTS_AT_ONCE) as loading:
+        histories = list(loading.map(lambda team_id: _team_seasons(team_id, NEVER), team_ids))
+    averages = [
+        {"id": team_id, "name": row["team"], "stats": row["stats"]}
+        for team_id, (history, _) in zip(team_ids, histories)
+        for row in history["seasons"]
+        if row["season"] == season
+    ]
+    return averages, _combine(*(status for _, status in histories))
+
+
+def _fetch_team_details(season):
+    """Every team's numbers from TEAM_TABLES in a season, as {team id: {name: number}}. Shares are out of 100."""
+    details = {}
+    for table, last_games, columns in TEAM_TABLES:
+        answer = leaguedashteamstats.LeagueDashTeamStats(
+            season=season,
+            measure_type_detailed_defense=table,
+            last_n_games=last_games,
+            per_mode_detailed="PerGame",
+            timeout=NBA_TIMEOUT_SECONDS,
+        )
+        for row in _rows(answer.league_dash_team_stats):
+            details.setdefault(str(row["TEAM_ID"]), {}).update(
+                {
+                    name: round(row[column] * 100, 1) if "PCT" in column or column.endswith("_RATE") else row[column]
+                    for name, column in columns.items()
+                }
+            )
+    return details
+
+
+def _team_details(season=Season.default):
+    return _load_season("team_details", _fetch_team_details, season)
+
+
+def team_numbers():
+    """Return every team's numbers this season for the graphs, plus status.
+
+    A number is None while a team hasn't played such a game yet.
+    """
+    averages, averages_status = _team_averages()
+    details, details_status = _team_details()
+    standings, standings_status = _standings()
+    records = {
+        row["TeamID"]: {name: _share_won(row[column]) for name, column in TEAM_RECORDS.items()} for row in standings
+    }
+    teams = [
+        {
+            "id": team["id"],
+            "name": team["name"],
+            "threes": float(team["stats"]["3PT"].split("-")[1]),
+            "three_percent": float(team["stats"]["3P%"]),
+            "free_throw_percent": float(team["stats"]["FT%"]),
+            "assists": float(team["stats"]["AST"]),
+            "turnovers": float(team["stats"]["TOV"]),
+            "steals": float(team["stats"]["STL"]),
+            "blocks": float(team["stats"]["BLK"]),
+            **details[str(team["id"])],
+            **records[team["id"]],
+        }
+        for team in averages
+        if str(team["id"]) in details
+    ]
+    for team in teams:
+        for name in ("offense", "defense", "net"):
+            team[f"{name}_change"] = round(team[f"recent_{name}"] - team[name], 1)
+    return teams, _combine(averages_status, details_status, standings_status)
+
+
+def _share_won(record):
+    """How much of a record such as "10-5" is wins, out of 100."""
+    wins, losses = map(int, record.split("-"))
+    return round(wins / (wins + losses) * 100, 1) if wins + losses else None
+
+
+def team_stats_page(team_id):
+    """Return a team's averages for every season and for its whole history, plus status.
+
+    Returns None if there is no such team.
+    """
+    games, schedule_status = _team_games(team_id)
+    if not games:
+        return None
+
+    with ThreadPoolExecutor() as loading:  # Both at once, so a first visit waits half as long.
+        history = loading.submit(_team_seasons, team_id)
+        plus_minus = loading.submit(
+            _load, f"team_plus_minus_{team_id}", lambda: _fetch_team_plus_minus(team_id)
+        )
+    history, history_status = history.result()
+    plus_minus, plus_minus_status = plus_minus.result()
+    for row in history["seasons"]:
+        row["stats"]["+/-"] = plus_minus["seasons"].get(row["season"], NO_RECORD)
+    history["all_time"]["+/-"] = plus_minus["all_time"]
+    return history | {
+        "id": team_id,
+        "name": games[-1]["teams"][str(team_id)],
+    }, _combine(schedule_status, history_status, plus_minus_status)
+
+
+def team_salaries_page(team_id):
+    """Return this season's salaries of a team's players, biggest first, and the league's limits, plus status.
+
+    `rest` is what the team pays on top of those. Returns None if there is no such team.
+    """
+    games, schedule_status = _team_games(team_id)
+    if not games:
+        return None
+
+    sheets, sheets_status = _cap_sheets()
+    team = sheets["teams"][str(team_id)]
+    paid = [player | {"salary": player["years"][0]["salary"]} for player in team["players"] if player["years"]]
+    return team | {
+        "id": team_id,
+        "name": games[-1]["teams"][str(team_id)],
+        "paid": sorted(paid, key=lambda player: player["salary"], reverse=True),
+        "two_way": [player for player in team["players"] if player["two_way"]],
+        "rest": max(team["payroll"] - team["active"], 0),
+        "limits": sheets["limits"],
+    }, _combine(schedule_status, sheets_status)
+
+
+def _describe_game(team_id, game):
+    if not game:
+        return None
+    return {
+        "id": game["id"],
+        "opponent": next(name for id, name in game["teams"].items() if id != str(team_id)),
+        "starts": datetime.fromisoformat(game["starts"]).astimezone(),
+        "finished": game["status"] == FINISHED,
+    }
+
+
+def _newest_injury_report():
+    now = datetime.now().astimezone()
+    return _load("injury_report", lambda: injury_report.fetch(now, NBA_TIMEOUT_SECONDS))
+
+
+def _injury_report(team_id, game):
+    """Return a team's injury report for a game as {name key: row}, plus status.
+
+    Uses the newest report, or for a game that has started, the one out at tip-off.
+    The result is empty if the team reported that nobody is hurt, and None if it hasn't reported
+    or the report can't be reached.
+    """
+    try:
+        if game["status"] == NOT_STARTED:
+            report, status = _newest_injury_report()
+        else:
+            tip_off = datetime.fromisoformat(game["starts"])
+            report, status = _load(
+                f"injury_report_{game['id']}",
+                lambda: injury_report.fetch(tip_off, NBA_TIMEOUT_SECONDS),
+                refresh_after=NEVER,
+            )
+    except StatsUnavailable:
+        return None, None
+
+    # A team that hasn't reported has a row without a player. One with nobody to list has no row,
+    # so its opponent's rows are what shows that the report covers the game.
+    rows = [
+        row
+        for row in report
+        if row["date"] == game["date"] and row["team"] in game["teams"].values()
+    ]
+    listed = [row for row in rows if row["team"] == game["teams"][str(team_id)]]
+    if not rows or not all(row["player"] for row in listed):
+        return None, status
+    return {_name_key(row["player"]): row for row in listed}, status
+
+
+def _next_game_players(team_id, game):
+    """Split the roster into (available, out), or None if the team hasn't reported yet. Plus status."""
+    listed, status = _injury_report(team_id, game)
+    if listed is None:
+        return None, status
+
+    players, players_status = _players()
+    roster = [player for player in players.values() if player["team_id"] == team_id]
+    available, out = [], []
+    for player in roster:
+        row = listed.get(_name_key(player["name"]), {"status": "Available"})
+        shown = _player(player["id"], player["name"], player["number"])
+        if row["status"] == "Out":
+            out.append(shown | {"note": _reason(row["reason"])})
+        elif row["status"] == "Available":
+            available.append(shown)
+        else:
+            available.append(shown | {"note": f"{row['status']}: {_reason(row['reason'])}"})
+    return (available, out), _combine(status, players_status)
+
+
+def _last_game_players(team_id, game):
+    """Split everyone listed for a game into (available, out), plus status."""
+    finished = game["status"] == FINISHED
+    box_score, status = _game_box_score(game)
+    available, out = [], []
+    for player in box_score["teams"][str(team_id)]["players"]:
+        shown = _player(player["personId"], player["name"], player["jerseyNum"])
+        why = player.get("notPlayingReason")
+        if why or player["status"] == "INACTIVE":
+            code = (why or "").partition("_")[2]
+            reason = player.get("notPlayingDescription") or REASONS.get(code)
+            if not reason:
+                listed, _ = _injury_report(team_id, game)
+                reason = (listed or {}).get(_name_key(player["name"]), {}).get("reason", "")
+            out.append(shown | {"note": _reason(reason)})
+        elif player["played"] == "0" and finished:
+            available.append(shown | {"note": "Didn't play: Coach's decision"})
+        else:
+            available.append(shown)
+    return (available, out), None if finished else status
+
+
+def _fetch_player(player_id):
+    """Who a player is, and their averages for every season, oldest first, and for their whole career.
+
+    None if there is no such player.
+    """
+    with ThreadPoolExecutor() as loading:  # All at once, so a first visit waits a third as long.
+        info = loading.submit(commonplayerinfo.CommonPlayerInfo, player_id, timeout=NBA_TIMEOUT_SECONDS)
+        career = loading.submit(
+            playercareerstats.PlayerCareerStats,
+            player_id,
+            per_mode36="PerGame",
+            timeout=NBA_TIMEOUT_SECONDS,
+        )
+        years = loading.submit(
+            playerdashboardbyyearoveryear.PlayerDashboardByYearOverYear,
+            player_id,
+            per_mode_detailed="PerGame",
+            timeout=NBA_TIMEOUT_SECONDS,
+        )
+    info = _rows(info.result().common_player_info)
+    if not info:
+        return None
+    info = info[0]
+    career = career.result()
+    seasons = _rows(career.season_totals_regular_season)
+    totals = _rows(career.career_totals_regular_season)
+    if seasons:
+        _add_plus_minus(years.result(), seasons, totals)
+    # A retired player keeps the last team they played for.
+    active = info["ROSTERSTATUS"] == "Active"
+    return {
+        "name": info["DISPLAY_FIRST_LAST"],
+        "number": info["JERSEY"] if active else None,
+        "position": info["POSITION"] or "",
+        "team_id": info["TEAM_ID"] if active else None,
+        "team": " ".join(filter(None, (info["TEAM_CITY"], info["TEAM_NAME"]))) if active else "",
+        "born": (info["BIRTHDATE"] or "")[:10],
+        "height": info["HEIGHT"],
+        "weight": info["WEIGHT"],
+        "country": info["COUNTRY"],
+        "before_nba": info["SCHOOL"] or info["LAST_AFFILIATION"],
+        # "Undrafted" in every part when nobody picked them.
+        "draft": [info["DRAFT_YEAR"], info["DRAFT_ROUND"], info["DRAFT_NUMBER"]],
+        "seasons": [
+            {
+                "season": row["SEASON_ID"],
+                # A player who changed teams mid-season has a row per team, then a total.
+                "team": "Total" if row["TEAM_ABBREVIATION"] == "TOT" else row["TEAM_ABBREVIATION"],
+                "stats": _average_stats(row),
+            }
+            for row in seasons
+        ],
+        "career": [_average_stats(row) for row in totals],
+    }
+
+
+def _cap_sheets():
+    """Every team's payroll and contracts, and the league's limits."""
+    return _load("payrolls", lambda: cap_sheets.fetch(NBA_TIMEOUT_SECONDS), SAVE_AGAIN_AFTER_SECONDS)
+
+
+def _contracts():
+    """Every player's contract, as {player id: contract}. Empty if they can't be reached."""
+    try:
+        sheets, _ = _cap_sheets()
+    except StatsUnavailable:  # Pages still show everything else.
+        return {}
+    return {player["id"]: player for team in sheets["teams"].values() for player in team["players"]}
+
+
+def _add_plus_minus(years, seasons, totals):
+    """Fill in the +/- of a player's seasons and career, which NBA.com keeps in another table."""
+    plus_minus = {
+        (row["GROUP_VALUE"], row["TEAM_ABBREVIATION"]): row["PLUS_MINUS"]
+        for row in _rows(years.by_year_player_dashboard)
+    }
+    for row in seasons:
+        row["PLUS_MINUS"] = plus_minus.get((row["SEASON_ID"], row["TEAM_ABBREVIATION"]))
+
+    # One row per season: the last one, which is the total when there were several teams.
+    whole = {row["SEASON_ID"]: row for row in seasons if row["PLUS_MINUS"] is not None}.values()
+    games = sum(row["GP"] for row in whole)
+    for row in totals:
+        row["PLUS_MINUS"] = sum(row["PLUS_MINUS"] * row["GP"] for row in whole) / games if games else None
+
+
+def _fetch_games(season):
+    """Each player's last game and average box score in a season, as {player id: both}."""
+    logs = playergamelogs.PlayerGameLogs(season_nullable=season, timeout=NBA_TIMEOUT_SECONDS)
+    played = {}
+    for game in _rows(logs.player_game_logs):
+        # Old seasons have the odd row that isn't from any game.
+        if game["MIN"] and game["GAME_ID"] and not game["GAME_ID"].startswith(EXHIBITION_GAMES):
+            played.setdefault(str(game["PLAYER_ID"]), []).append(game)
+
+    players = {}
+    for player_id, games in played.items():
+        last = max(games, key=lambda game: game["GAME_DATE"])
+        scores = [_box_score(game) for game in games if game["GAME_ID"].startswith(REGULAR_SEASON_GAMES)]
+        players[player_id] = {
+            "last_game": {
+                "date": last["GAME_DATE"],
+                "matchup": last["MATCHUP"],
+                "won": last["WL"] == "W",
+                "stats": _game_stats(last),
+            }
+        }
+        if scores:
+            players[player_id]["box_score"] = sum(scores) / len(scores)
+    return players
+
+
+def _games(season=Season.default):
+    return _load_season("games", _fetch_games, season)
+
+
+def _fetch_averages(season):
+    """Every player's averages in a season."""
+    averages = leaguedashplayerstats.LeagueDashPlayerStats(
+        season=season, per_mode_detailed="PerGame", timeout=NBA_TIMEOUT_SECONDS
+    )
+    return [
+        {
+            "id": row["PLAYER_ID"],
+            "name": row["PLAYER_NAME"],
+            "team": row["TEAM_ABBREVIATION"],
+            "stats": _average_stats(row),
+        }
+        for row in _rows(averages.league_dash_player_stats)
+    ]
+
+
+def _fetch_early_averages(season):
+    """Every player's averages in a season before FIRST_TABLE.
+
+    They come from NBA.com's list of scoring leaders, which lacks some players who changed teams. Those are
+    found in the list of every player's games, and their averages come from their own careers.
+    """
+    leaders = leagueleaders.LeagueLeaders(
+        season=season, per_mode48="Totals", season_type_all_star="Regular Season", timeout=NBA_TIMEOUT_SECONDS
+    )
+    averages = [
+        {"id": row["PLAYER_ID"], "name": row["PLAYER"], "team": row["TEAM"], "stats": _average_stats(_per_game(row))}
+        for row in _rows(leaders.league_leaders)
+    ]
+    if not averages:
+        return []
+
+    logs = leaguegamelog.LeagueGameLog(
+        season=season, player_or_team_abbreviation="P", season_type_all_star="Regular Season", timeout=NBA_TIMEOUT_SECONDS
+    )
+    names = {row["PLAYER_ID"]: row["PLAYER_NAME"] for row in _rows(logs.league_game_log)}
+    missing = names.keys() - {row["id"] for row in averages}
+
+    def career(player_id):
+        seasons = playercareerstats.PlayerCareerStats(player_id, per_mode36="PerGame", timeout=NBA_TIMEOUT_SECONDS)
+        return player_id, [row for row in _rows(seasons.season_totals_regular_season) if row["SEASON_ID"] == season]
+
+    with ThreadPoolExecutor(REQUESTS_AT_ONCE) as loading:
+        for player_id, teams in loading.map(career, missing):
+            if teams:  # One row per team, then a total if there were several.
+                team = [row["TEAM_ABBREVIATION"] for row in teams if row["TEAM_ABBREVIATION"] != "TOT"][-1]
+                stats = _average_stats(teams[-1] | {"PLUS_MINUS": None})
+                averages.append({"id": player_id, "name": names[player_id], "team": team, "stats": stats})
+    return averages
+
+
+def _per_game(totals):
+    """A player's averages from their totals in a season, as NBA.com rounds them."""
+    averages = {"GP": totals["GP"], "PLUS_MINUS": None}
+    for name in (*MAIN_STATS, "MIN", "FGM", "FGA", "FG3M", "FG3A", "FTM", "FTA"):
+        total = totals[name]
+        averages[name] = None if total is None else math.floor(total / totals["GP"] * 10 + 0.5) / 10
+    for shot in ("FG", "FG3", "FT"):
+        averages[f"{shot}_PCT"] = totals[f"{shot}_PCT"] if totals[f"{shot}A"] else None
+    return averages
+
+
+def _averages(season=Season.default):
+    if season < FIRST_TABLE:
+        return _load_season("early_averages", _fetch_early_averages, season)
+    return _load_season("averages", _fetch_averages, season)
+
+
+def _box_score(game):
+    """One number for a whole box score: the widely used "Game Score" formula.
+
+    It adds up the good (points, rebounds, assists, steals, blocks) and takes away the bad
+    (missed shots, fouls, turnovers).
+    """
+    game = {name: value or 0 for name, value in game.items()}  # Old seasons don't have every stat.
+    return (
+        game["PTS"]
+        + 0.4 * game["FGM"]
+        - 0.7 * game["FGA"]
+        - 0.4 * (game["FTA"] - game["FTM"])
+        + 0.7 * game["OREB"]
+        + 0.3 * game["DREB"]
+        + game["STL"]
+        + 0.7 * game["AST"]
+        + 0.7 * game["BLK"]
+        - 0.4 * game["PF"]
+        - game["TOV"]
+    )
+
+
+def _main_stats(row):
+    return {name: NO_RECORD if row[name] is None else row[name] for name in MAIN_STATS}
+
+
+def _plus_minus(average):
+    """How much a team outscored its opponent by, per game. For a player, while they were playing."""
+    return NO_RECORD if average is None else f"{average:+z.1f}"
+
+
+def _game_stats(row):
+    """One game's box score, labelled and in the order the page shows it.
+
+    Old seasons are missing some stats, and have only whole minutes.
+    """
+    shots = {label: (row[f"{shot}M"], row[f"{shot}A"]) for label, shot in (("FG", "FG"), ("3PT", "FG3"), ("FT", "FT"))}
+    return {
+        **_main_stats(row),
+        "+/-": NO_RECORD if row["PLUS_MINUS"] is None else f"{row['PLUS_MINUS']:+.0f}",
+        "MIN": row.get("MIN_SEC") or f"{row['MIN']:.0f}",
+        **{label: "-".join(str(count) for count in counts if count is not None) or NO_RECORD for label, counts in shots.items()},
+        "PF": NO_RECORD if row["PF"] is None else row["PF"],
+    }
+
+
+def _average_stats(row):
+    """Per-game averages, labelled and in the order the page shows them."""
+    return {
+        **_main_stats(row),
+        "+/-": _plus_minus(row["PLUS_MINUS"]),
+        "MIN": NO_RECORD if row["MIN"] is None else row["MIN"],
+        **_shooting_stats(row),
+        "Games": row["GP"],
+    }
+
+
+def _shooting_stats(row):
+    """Average shots made and attempted, and how many went in."""
+    stats = {}
+    for label, percent_label, shot in (("FG", "FG%", "FG"), ("3PT", "3P%", "FG3"), ("FT", "FT%", "FT")):
+        counts = [row[f"{shot}M"], row[f"{shot}A"]]
+        stats[label] = "-".join(f"{count:.1f}" for count in counts if count is not None) or NO_RECORD
+        percent = row[f"{shot}_PCT"]
+        stats[percent_label] = NO_RECORD if percent is None else f"{percent * 100:.1f}"
+    return stats
+
+
+def _team_stats(seasons):
+    """A team's per-game averages over one or more seasons, in the order the page shows them.
+
+    Each stat is averaged over the seasons NBA.com has it for. Where it has no attempts for a
+    season, it says 0%.
+    """
+
+    def average(column, seasons, weights=("GP",)):
+        counted = [season for season in seasons if season[column]]
+        if not counted:
+            return None
+        shares = [math.prod(season[weight] for weight in weights) for season in counted]
+        return sum(season[column] * share for season, share in zip(counted, shares)) / sum(shares)
+
+    main = {name: average(name, seasons) for name in MAIN_STATS}
+    shooting = {}
+    for shot in ("FG", "FG3", "FT"):
+        tracked = [season for season in seasons if season[f"{shot}_PCT"]]
+        shooting[f"{shot}M"] = average(f"{shot}M", tracked or seasons)
+        shooting[f"{shot}A"] = average(f"{shot}A", tracked)
+        shooting[f"{shot}_PCT"] = average(f"{shot}_PCT", tracked, ("GP", f"{shot}A"))
+    return {
+        **{name: NO_RECORD if value is None else f"{value:.1f}" for name, value in main.items()},
+        "+/-": NO_RECORD,  # Not in the team history. Filled in where NBA.com has it.
+        **_shooting_stats(shooting),
+        "W-L": f"{sum(row['WINS'] for row in seasons)}-{sum(row['LOSSES'] for row in seasons)}",
+    }
+
+
+def player_page(player_id):
+    """Return who a player is, their last game, season averages, league ranks and past seasons, plus status.
+
+    Every player who ever played has one. Returns None if there is no such player.
+    """
+    player, player_status = _load(f"player_{player_id}", lambda: _fetch_player(player_id))
+    if not player:
+        return None
+    seasons = player["seasons"]
+
+    games, games_status = _games()
+    if str(player_id) not in games and seasons:
+        try:
+            games, _ = _games(seasons[-1]["season"])
+        except StatsUnavailable:
+            pass  # The page still shows everything but their last game.
+
+    ranks, ranks_status = {}, None
+    if seasons:
+        latest, ranks, ranks_status = _player_ranks(player_id, seasons[-1]["season"])
+        # The league's table is refreshed more often than a player's own page, so it wins for this season.
+        if latest:
+            seasons[-1]["stats"] = latest
+
+    last_game = games.get(str(player_id), {}).get("last_game")
+    if last_game:
+        last_game["date"] = datetime.fromisoformat(last_game["date"])
+    # Each stretch with one team, oldest first. Seasons with two teams also have a "Total" row.
+    teams = [
+        {"team": team, "first": stretch[0]["season"], "last": stretch[-1]["season"]}
+        for team, stretch in groupby((row for row in seasons if row["team"] != "Total"), key=lambda row: row["team"])
+        for stretch in [list(stretch)]
+    ]
+    return player | {
+        "id": player_id,
+        "facts": _facts(player, len({row["season"] for row in seasons})),
+        "teams": teams,
+        "ranks": ranks,
+        "contract": _contracts().get(player_id),
+        "last_game": last_game,
+    }, _combine(*filter(None, (player_status, games_status, ranks_status)))
+
+
+def _facts(player, season_count):
+    """What to know about a player, as {label: text}, leaving out what NBA.com has no record of."""
+    born = date.fromisoformat(player["born"]) if player["born"] else None
+    today = date.today()
+    feet, _, inches = (player["height"] or "").partition("-")
+    year, draft_round, pick = player["draft"]
+    facts = {
+        "Age": born and f"{today.year - born.year - ((today.month, today.day) < (born.month, born.day))}"
+        f" (born {born.strftime('%b %-d, %Y')})",
+        "Height": inches and f"{feet}′{inches}″",
+        "Weight": player["weight"] and f"{player['weight']} lbs",
+        "Position": player["position"],
+        "From": player["country"],
+        "Before the NBA": player["before_nba"],
+        # The earliest drafts have no record of the round and pick.
+        "Draft": "Undrafted" if year == "Undrafted" else year and ", ".join(
+            filter(None, (year, draft_round and f"round {draft_round}", pick and f"pick {pick}"))
+        ),
+        "NBA seasons": season_count or "None yet",
+    }
+    return {label: text for label, text in facts.items() if text}
+
+
+def _number(stat, value):
+    """The number a shown average is ranked by, or None if there is no record of it.
+
+    Shots count by how many were made, and a team's results by the share of games it won.
+    """
+    if value == NO_RECORD:
+        return None
+    if stat == "W-L":
+        won, lost = map(int, value.split("-"))
+        return won / (won + lost)
+    return float(re.match(r"[+-]?[\d.]+", str(value).replace("$", ""))[0])
+
+
+def _season_total(player, stat):
+    """How many games or minutes a player played, or shots they made, in a season."""
+    games = player["stats"]["Games"]
+    return games if stat == "Games" else games * _number(stat, player["stats"][stat])
+
+
+def _rank(averages, stat, minimum=0, minimum_of=None):
+    """Order players or teams by one average, best first, and say what place each is in.
+
+    Returns them in order, and {id: place}. Those without a record of the stat, or with less than
+    `minimum` of something, come last without a place. Those who are level share one.
+    """
+    numbers = {row["id"]: _number(stat, row["stats"][stat]) for row in averages}
+
+    def qualifies(row):
+        return numbers[row["id"]] is not None and (not minimum or _season_total(row, minimum_of) >= minimum)
+
+    direction = 1 if stat in LOWER_IS_BETTER else -1
+    ordered = sorted(
+        averages, key=lambda row: (not qualifies(row), direction * (numbers[row["id"]] or 0))
+    )
+    first_places = {}
+    places = {
+        row["id"]: first_places.setdefault(numbers[row["id"]], place)
+        for place, row in enumerate(ordered, start=1)
+        if qualifies(row)
+    }
+    return ordered, places
+
+
+def _needed_for_rank(averages, stat):
+    """What a player needs for a rank, as _rank takes it: how many games, minutes, or shots made."""
+    season_games = max(player["stats"]["Games"] for player in averages)
+    if stat in ("Games", "Salary"):
+        return 0, None
+    if stat in RANKED_SHOTS_MADE:
+        shot, shots_made = RANKED_SHOTS_MADE[stat]
+        return math.ceil(shots_made * season_games / FULL_SEASON_GAMES), shot
+    if stat in LOWER_IS_BETTER:
+        return math.ceil(RANKED_MINUTES_SHARE * GAME_MINUTES * season_games), "MIN"
+    return math.ceil(RANKED_GAMES_SHARE * season_games), "Games"
+
+
+def _player_ranks(player_id, season):
+    """A player's averages in the league's table for a season, and their place for each, as {stat: place or None},
+    plus status.
+
+    The averages are None, and the places empty, if the table can't be reached or doesn't have them.
+    """
+    try:
+        averages, status = _averages(season)
+    except StatsUnavailable:
+        return None, {}, None
+    if not averages:
+        return None, {}, status
+    latest = next((row["stats"] for row in averages if row["id"] == player_id), None)
+    return latest, {
+        stat: _rank(averages, stat, *_needed_for_rank(averages, stat))[1].get(player_id)
+        for stat in averages[0]["stats"]
+    }, status
+
+
+def _add_salaries(averages):
+    """Fill in this season's salaries in the players' averages."""
+    contracts = _contracts()
+    for player in averages:
+        years = contracts.get(player["id"], {}).get("years")
+        if years:
+            player["stats"]["Salary"] = _millions(years[0]["salary"])
+
+
+def _add_payrolls(averages):
+    """Fill in this season's payrolls in the teams' averages."""
+    try:
+        sheets, _ = _cap_sheets()
+    except StatsUnavailable:  # The rankings still show everything else.
+        return
+    for team in averages:
+        sheet = sheets["teams"][str(team["id"])]
+        team["stats"]["Payroll"] = _millions(sheet["payroll"])
+        team["stats"]["Cap room"] = _millions(sheets["limits"]["Salary Cap"] - sheet["cap_payroll"])
+
+
+def _millions(dollars):
+    return f"{'-' if dollars < 0 else ''}${abs(dollars) / 1_000_000:.2f}M"
+
+
+def rankings_page(kind, season, stat, selected_id=None):
+    """Return all "players" or "teams" in a season ranked by one average, plus status.
+
+    `selected_id` is the player or team to point out. Returns None if there is no such stat or season.
+    """
+    if season not in _seasons(FIRST_SEASONS[kind]):
+        return None
+    averages, status = (_averages if kind == "players" else _team_averages)(season)
+    extra = MONEY[kind] if kind == "players" else ("Offense", "Defense", *MONEY[kind])
+    for row in averages:
+        row["stats"] |= dict.fromkeys(extra, NO_RECORD) | row.get("ratings", {})
+    if season == Season.default:
+        (_add_salaries if kind == "players" else _add_payrolls)(averages)
+    if not averages or stat not in averages[0]["stats"]:
+        return None
+
+    if kind == "players":
+        have_pages, known_status = {row["id"] for row in averages}, status  # Every player has a page.
+        minimum, minimum_of = _needed_for_rank(averages, stat)
+    else:
+        known, known_status = _standings()
+        have_pages = {row["TeamID"] for row in known}
+        minimum, minimum_of = 0, None
+
+    recorded = [
+        name for name in averages[0]["stats"] if any(row["stats"][name] != NO_RECORD for row in averages)
+    ]
+    if kind == "teams":  # A team's page also links to the rankings of its other stats.
+        others = () if stat in TEAM_RANKINGS else (stat,)
+        recorded = [name for name in TEAM_RANKINGS + others if name in recorded]
+    ordered, places = _rank(averages, stat, minimum, minimum_of)
+    rows = [
+        row | {"rank": places.get(row["id"]), "has_page": row["id"] in have_pages} for row in ordered
+    ]
+    return {
+        "kind": kind,
+        "season": season,
+        "seasons": _seasons(FIRST_SEASONS[kind]),
+        "first_seasons": FIRST_SEASONS,
+        "stat": stat,
+        "about_money": stat in MONEY[kind],
+        # The other stats to choose from: early seasons don't have all of them.
+        "stats": recorded,
+        "rows": rows,
+        "ranked": len(places),
+        "lowest_first": stat in LOWER_IS_BETTER,
+        "minimum": minimum,
+        "minimum_of": {"Games": "games", "MIN": "minutes"}.get(minimum_of, f"{minimum_of} made"),
+        "selected": next((row for row in rows if row["id"] == selected_id), None),
+    }, _combine(status, known_status)
+
+
+def _player(id, name, number):
+    return {"id": id, "name": name, "number": number}
+
+
+def _reason(text):
+    """Tidy the NBA's wording for why someone is out."""
+    text = text.removeprefix("Injury/Illness - ").strip(" -")
+    return {"NWT": "Not with team"}.get(text, text) or "No reason given"
+
+
+def _name_key(name):
+    """Make names match across NBA.com, which writes both "Luka Dončić" and "Doncic, Luka".
+
+    The order of the words is ignored, because Yang Hansen's family name comes first.
+    """
+    plain = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()
+    words = re.sub("[^a-z ]", "", plain.replace(",", " ")).split()
+    return " ".join(sorted(words))

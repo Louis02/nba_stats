@@ -1,0 +1,12 @@
+{% extends "team_tabs.html" %}
+{% from "seasons_table.html" import seasons_table %}
+
+{% block tab %}
+<section class="player-section">
+  <h2>Every season</h2>
+  <p class="section-note">Regular season, per game. A – means NBA.com has no record of that stat.
+    The all-time row averages the seasons that have it.
+    Double-click (or double-tap) a stat to see how every team ranked that season.</p>
+  {{ seasons_table(team.seasons, [team.all_time], "All-time", "teams", team.id) }}
+</section>
+{% endblock %}

@@ -1,0 +1,306 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Winning · NBA Stats</title>
+  <meta name="theme-color" content="">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="/nba_stats/static/style.css">
+  <script src="/nba_stats/static/theme.js"></script>
+  <script src="/nba_stats/static/tables.js" defer></script>
+  <script src="/nba_stats/static/touch.js" defer></script>
+  
+  <link rel="manifest" href="/nba_stats/static/manifest.json">
+  <link rel="apple-touch-icon" href="/nba_stats/static/icon.png">
+  <meta name="apple-mobile-web-app-title" content="NBA Stats">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+  <a class="back" href="/nba_stats/graphs/">‹ All graphs</a>
+  <header class="page-header">
+    <h1>Winning</h1>
+    <button class="theme-toggle" aria-label="Switch between dark and light"></button>
+    
+    
+    <p class="status" id="updated">&nbsp;</p>
+    <script>fetch("/nba_stats/static/updated.txt").then((file) => file.text()).then((text) => { updated.textContent = text })</script>
+    
+  </header>
+  
+  
+<nav class="tabs main-tabs">
+  
+  <a href="/nba_stats/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 7.5-8 9-4.5-1.500-8-4-8-9V6z"/></svg>
+    Teams</a>
+  
+  <a href="/nba_stats/schedule/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 11h16M8 3v5M16 3v5"/></svg>
+    Schedule</a>
+  
+  <a href="/nba_stats/players/">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h.5M4 12h.5M4 18h.5"/></svg>
+    Stats</a>
+  
+  <a href="/nba_stats/graphs/" aria-current="page">
+    <svg class="tab-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-8M12 20V4M19 20v-12"/></svg>
+    Graphs</a>
+  
+</nav>
+
+  <main>
+
+<nav class="picker" aria-label="Graph to show">
+  
+  <a href="/nba_stats/graphs/offense-defense/">Offense vs. defense</a>
+  
+  <a href="/nba_stats/graphs/net-rating/">Net rating</a>
+  
+  <a href="/nba_stats/graphs/wins/">Wins vs. net rating</a>
+  
+  <a href="/nba_stats/graphs/close-games/">Close games</a>
+  
+  <a href="/nba_stats/graphs/home-road/">Home vs. road</a>
+  
+  <a href="/nba_stats/graphs/against-winners/" aria-current="page">Against good teams</a>
+  
+</nav>
+<section class="graph">
+  <h2>Against good teams</h2>
+  <p class="section-note">Games won against teams with a winning record. Bars start at the league average.
+    Click a team for its page.
+    </p>
+  
+<div class="graph-bars">
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612747/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612747/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612747/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Los Angeles Lakers</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 50.00%"></span></span>
+    <span class="graph-bar-value">77%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612737/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612737/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612737/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Atlanta Hawks</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 41.09%"></span></span>
+    <span class="graph-bar-value">71%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612759/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612759/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612759/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">San Antonio Spurs</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 39.11%"></span></span>
+    <span class="graph-bar-value">69%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612745/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612745/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612745/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Houston Rockets</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 35.57%"></span></span>
+    <span class="graph-bar-value">67%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612750/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612750/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612750/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Minnesota Timberwolves</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 35.57%"></span></span>
+    <span class="graph-bar-value">67%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612765/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612765/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612765/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Detroit Pistons</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 23.69%"></span></span>
+    <span class="graph-bar-value">58%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612763/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612763/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612763/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Memphis Grizzlies</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 20.72%"></span></span>
+    <span class="graph-bar-value">56%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612752/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612752/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612752/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">New York Knicks</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 18.32%"></span></span>
+    <span class="graph-bar-value">54%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612748/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612748/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612748/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Miami Heat</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 16.62%"></span></span>
+    <span class="graph-bar-value">53%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612738/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612738/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612738/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Boston Celtics</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 11.95%"></span></span>
+    <span class="graph-bar-value">50%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612742/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612742/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612742/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Dallas Mavericks</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 11.95%"></span></span>
+    <span class="graph-bar-value">50%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612755/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612755/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612755/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Philadelphia 76ers</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 11.95%"></span></span>
+    <span class="graph-bar-value">50%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612754/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612754/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612754/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Indiana Pacers</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 7.85%"></span></span>
+    <span class="graph-bar-value">47%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612760/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612760/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612760/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Oklahoma City Thunder</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 7.28%"></span></span>
+    <span class="graph-bar-value">47%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612753/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612753/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612753/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Orlando Magic</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 1.91%"></span></span>
+    <span class="graph-bar-value">43%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612757/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612757/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612757/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Portland Trail Blazers</span>
+    <span class="graph-bar-track"><span class="graph-bar-ahead" style="width: 0.78%"></span></span>
+    <span class="graph-bar-value">42%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612743/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612743/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612743/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Denver Nuggets</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 4.31%"></span></span>
+    <span class="graph-bar-value">38%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612744/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612744/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612744/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Golden State Warriors</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 4.31%"></span></span>
+    <span class="graph-bar-value">38%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612741/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612741/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612741/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Chicago Bulls</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 5.73%"></span></span>
+    <span class="graph-bar-value">38%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612739/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612739/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612739/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Cleveland Cavaliers</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 8.84%"></span></span>
+    <span class="graph-bar-value">35%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612756/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612756/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612756/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Phoenix Suns</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 21.00%"></span></span>
+    <span class="graph-bar-value">27%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612761/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612761/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612761/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Toronto Raptors</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 23.41%"></span></span>
+    <span class="graph-bar-value">25%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612766/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612766/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612766/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Charlotte Hornets</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 26.10%"></span></span>
+    <span class="graph-bar-value">23%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612764/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612764/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612764/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Washington Wizards</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 27.37%"></span></span>
+    <span class="graph-bar-value">22%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612762/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612762/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612762/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Utah Jazz</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 31.90%"></span></span>
+    <span class="graph-bar-value">19%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612749/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612749/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612749/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Milwaukee Bucks</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 33.03%"></span></span>
+    <span class="graph-bar-value">18%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612740/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612740/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612740/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">New Orleans Pelicans</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 33.88%"></span></span>
+    <span class="graph-bar-value">18%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612758/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612758/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612758/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Sacramento Kings</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 33.88%"></span></span>
+    <span class="graph-bar-value">18%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612751/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612751/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612751/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">Brooklyn Nets</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 38.54%"></span></span>
+    <span class="graph-bar-value">14%</span>
+  </a>
+  
+  <a class="graph-bar" href="/nba_stats/team/1610612746/">
+    <img class="logo-on-dark" src="https://cdn.nba.com/logos/nba/1610612746/primary/D/logo.svg" alt="" loading="lazy"><img class="logo-on-light" src="https://cdn.nba.com/logos/nba/1610612746/primary/L/logo.svg" alt="" loading="lazy">
+    <span class="graph-bar-name">LA Clippers</span>
+    <span class="graph-bar-track"><span class="graph-bar-behind" style="width: 42.08%"></span></span>
+    <span class="graph-bar-value">12%</span>
+  </a>
+  
+</div>
+
+</section>
+<section class="graph-related">
+  <h2>Related graphs</h2>
+  <nav class="picker" aria-label="Related graphs">
+    
+    <a href="/nba_stats/graphs/best-defenses/">Best defenses</a>
+    
+    <a href="/nba_stats/graphs/shooting-battle/">Own vs. opponent shooting</a>
+    
+  </nav>
+</section>
+
+</main>
+  <footer>Stats from NBA.com</footer>
+  
+</body>
+</html>

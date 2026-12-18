@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% from "tabs.html" import tabs %}
+{% block title %}{{ player.name }}{% endblock %}
+{% block back %}
+{% if player.team_id %}
+<a class="back" href="{{ url_for('team', team_id=player.team_id) }}">‹ {{ player.team }}</a>
+{% else %}
+<a class="back" href="{{ url_for('teams') }}">‹ All teams</a>
+{% endif %}
+{% endblock %}
+
+{# With a season, each tile links to that season's rankings and shows the player's place in them. #}
+{% macro stat_tiles(stats, season=None) %}
+<dl class="stats">
+  {% for name, value in stats.items() %}
+  <div class="stat">
+    <dt>{% if season %}<a href="{{ url_for('rankings', kind='players', season=season, stat=name, selected=player.id) }}">{{ name }}</a>{% else %}{{ name }}{% endif %}</dt>
+    <dd>{{ value }}</dd>
+    {% if season and player.ranks and value != "–" %}
+    {% set rank = player.ranks[name] %}
+    <dd class="stat-rank{% if not rank %} stat-unranked{% endif %}">{{ "#%d"|format(rank) if rank else "Unranked" }}</dd>
+    {% endif %}
+  </div>
+  {% endfor %}
+</dl>
+{% endmacro %}
+
+{% block content %}
+<div class="player-summary">
+  <img src="https://cdn.nba.com/headshots/nba/latest/260x190/{{ player.id }}.png" alt="">
+  <p>
+    <strong>{{ player.team or "No team" }}</strong>
+    {% if player.number %}#{{ player.number }}{% endif %}
+    <span class="player-position">{{ player.position }}</span>
+  </p>
+</div>
+{{ tabs([("player", "Profile"), ("player_seasons", "Stats")], request.endpoint, player_id=player.id) }}
+{% block tab %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,61 @@
+# NBA Stats
+
+A personal NBA stats app. It runs on your Mac and opens in your browser.
+
+**Start:** double-click `Start NBA Stats.command` once. The Mac then keeps the app running, also after a restart.
+**Stop:** double-click `Stop NBA Stats.command`. It stays off until you start it again.
+**On your phone:** open the link shown by Start in Safari, on the same Wi-Fi, and add it to the Home Screen.
+The Mac has to be on and awake. Start keeps it awake while it is plugged in and its lid is open.
+
+## How it's organized
+
+| File | Job |
+|---|---|
+| `nba_data.py` | Gets stats from NBA.com and saves a copy (pages show it right away, and it is refreshed when over 15 minutes old) |
+| `injury_report.py` | Reads the NBA's official injury report (a PDF) for `nba_data.py` |
+| `cap_sheets.py` | Reads every team's salaries and contracts from JJNBA's web pages for `nba_data.py` |
+| `team_graphs.py` | The list of team graphs, in groups, and where everything goes on them |
+| `app.py` | One short function per page |
+| `online_copy.py` | Puts a copy of every page online (GitHub Pages) every 15 minutes while the app runs, so a phone can open it when the Mac is off. The code and saved stats go along, so that GitHub renews the scores, schedule and game pages by itself (`online_scores.yml`) while the Mac is off |
+| `templates/` | What each page shows; every page builds on `base.html`, the team page's tabs (Players, Stats and Salary cap) on `team_tabs.html`, and the player page's tabs (Profile and Stats) on `player_tabs.html`. `players.html` shows players as cards, on team and game pages. `schedule.html` shows one day's games (each a card from `game_card.html`, with where to watch it), `game.html` one game's box score, or before tip-off a preview, `rankings.html` ranks players or teams by one stat, which is the Stats tab, `stats_tabs.html` is the choice between the two, `graphs.html` shows the groups of team graphs, and `graph.html` one graph with the others in its group and related ones |
+| `static/style.css` | All colors (a dark and a light set at the top), spacing and layout |
+| `static/tables.js` | Sorts any stats table when a column header is clicked, highlights a clicked row, and opens a season's rankings when a stat is double-clicked or double-tapped |
+| `static/theme.js` | Dark by default, and the button that switches to light and remembers it |
+| `static/touch.js` | What a phone needs instead of a mouse: tapping teams on a graph, showing the chosen stat, and getting the latest when the app is reopened |
+| `static/manifest.json` | Makes the Home Screen icon open like an app, on the Teams page |
+| `static/icon.png` | The app's icon on an iPhone's Home Screen |
+| `tests/` | Checks the app with real NBA.com answers saved in `tests/samples/`, without going online |
+
+The app's folder is `~/NBA_stats`, and saved stats and the tools the app runs on are in
+`~/Library/Application Support/NBA Stats/`. Keep both off the Desktop and out of Documents: iCloud moves
+files there off the Mac when its disk is full, and has damaged the app's history. The "Start NBA Stats"
+icon on the Desktop is only a shortcut.
+
+Contracts and payrolls come from JJNBA, once a day. It may be reused for free when credited (CC BY 4.0), so keep the
+credit from `salary.html` on every page that shows them. Don't switch to Basketball-Reference, ShamSports or Spotrac,
+which don't want apps to use their pages without permission or payment.
+
+NBA.com blocks anyone who asks too fast. Use one request for the whole league where there is one,
+and always go through `_load` in `nba_data.py`. When what is saved changes, raise `SAVED_FORMAT` there,
+or if it's only one kind of stats, save it under a new name, so that the rest isn't fetched again.
+
+The online copy is made by following links from the first page, using saved stats only. So every page needs a link
+to it, with its choices in the address's path: what follows a `?` is only seen by scripts there. Templates can check
+`online` where the copy must differ. `save_everything` in `nba_data.py` slowly saves what nobody has opened yet;
+add new kinds of stats there. The copy is in `online_copy`, next to the saved stats folder, and nothing is uploaded
+until that folder is a git repository connected to GitHub.
+
+To add a graph: add it to a group in `team_graphs.py`. If it needs a new stat, add that to `TEAM_TABLES` or
+`TEAM_RECORDS` in `nba_data.py`, or for an average, to `team_numbers`.
+
+To add a page: add its stats to `nba_data.py`, a page function to `app.py`, and a template that
+extends `base.html`. The main tabs come with `base.html`. Phone-only styles are at the end of `style.css`.
+
+The running app notices changed files and restarts itself, so never start a second copy on its port. Only a change
+to `requirements.txt` or `Start NBA Stats.command` needs Start to be double-clicked again. If the app doesn't
+answer, the reason is in `app.log`, next to the saved stats folder.
+
+After any change, run the tests from this folder, and add one for anything new or fixed:
+`~/"Library/Application Support/NBA Stats/venv/bin/python" -m unittest`
+
+The app has to run at home, because NBA.com blocks cloud servers.

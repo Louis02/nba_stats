@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% set main_tab = "graphs" %}
+{% block title %}{{ season }} team graphs{% endblock %}
+
+{% block content %}
+<div class="graph-groups">
+  {% for group in groups %}
+  <a class="graph-group" href="{{ url_for('graph', name=group.graphs|first) }}">
+    <h2>{{ group.title }}</h2>
+    <p>{{ group.note }}</p>
+    <p class="graph-group-list">{{ group.graphs.values()|map(attribute="title")|join(" · ") }}</p>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}
