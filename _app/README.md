@@ -14,14 +14,15 @@ The Mac has to be on and awake. Start keeps it awake while it is plugged in and 
 | `nba_data.py` | Gets stats from NBA.com and saves a copy (pages show it right away, and it is refreshed when over 15 minutes old) |
 | `injury_report.py` | Reads the NBA's official injury report (a PDF) for `nba_data.py` |
 | `cap_sheets.py` | Reads every team's salaries and contracts from JJNBA's web pages for `nba_data.py` |
-| `team_graphs.py` | The list of team graphs, in groups, and where everything goes on them |
+| `graphs.py` | The ready-made graphs of players and teams, in groups, and the stats that can be put on a graph |
 | `app.py` | One short function per page |
 | `online_copy.py` | Puts a copy of every page online (GitHub Pages) every 15 minutes while the app runs, so a phone can open it when the Mac is off. The code and saved stats go along, so that GitHub renews the scores, schedule and game pages by itself (`online_scores.yml`) while the Mac is off, and keeps at it for as long as games are on |
-| `templates/` | What each page shows; every page builds on `base.html`, the team page's tabs (Players, Stats and Salary cap) on `team_tabs.html`, and the player page's tabs (Profile and Stats) on `player_tabs.html`. `teams.html` is the first page: the standings by conference, division or for the whole league. `players.html` shows players as cards, on team and game pages. `schedule.html` shows one day's games (each a card from `game_card.html`, with where to watch it), `game.html` one game's box score, or before tip-off a preview, `rankings.html` ranks players or teams by one stat, which is the Stats tab, `stats_tabs.html` is the choice between the two, `graphs.html` shows the groups of team graphs, and `graph.html` one graph with the others in its group and related ones |
+| `templates/` | What each page shows; every page builds on `base.html`, the team page's tabs (Players, Stats and Salary cap) on `team_tabs.html`, and the player page's tabs (Profile and Stats) on `player_tabs.html`. `teams.html` is the first page: the standings by conference, division or for the whole league. `players.html` shows players as cards, on team and game pages. `schedule.html` shows one day's games (each a card from `game_card.html`, with where to watch it), `game.html` one game's box score, or before tip-off a preview, `rankings.html` ranks players or teams by one stat, which is the Stats tab, `stats_tabs.html` is the choice between the two, and `graphs.html` is the Graphs tab, for players and for teams |
 | `static/style.css` | All colors (a dark and a light set at the top), spacing and layout |
 | `static/tables.js` | Sorts any stats table when a column header is clicked, highlights a clicked row, and opens a season's rankings when a stat is double-clicked or double-tapped |
+| `static/graphs.js` | Draws the graphs, from the numbers it gets as JSON files (`/graphs/players/2026-27.json` for a season, `/graphs/players/games/points.json` for a stat game by game, `seasons` for one season by season) |
 | `static/theme.js` | Dark by default, and the button that switches to light and remembers it |
-| `static/touch.js` | What a phone needs instead of a mouse: tapping teams on a graph, showing the chosen stat, and getting the latest when the app is reopened |
+| `static/touch.js` | What a phone needs instead of a mouse: showing the chosen stat, and getting the latest when the app is reopened |
 | `static/manifest.json` | Makes the Home Screen icon open like an app, on the Teams page |
 | `static/icon.png` | The app's icon on an iPhone's Home Screen |
 | `tests/` | Checks the app with real NBA.com answers saved in `tests/samples/`, without going online |
@@ -46,8 +47,11 @@ add new kinds of stats there. A player whose own stats aren't saved yet gets a s
 tables (`_player_from_tables`). The copy is in `online_copy`, next to the saved stats folder, and nothing is uploaded
 until that folder is a git repository connected to GitHub.
 
-To add a graph: add it to a group in `team_graphs.py`. If it needs a new stat, add that to `TEAM_TABLES` or
-`TEAM_RECORDS` in `nba_data.py`, or for an average, to `team_numbers`.
+To add a graph: add it to a group in `graphs.py`, as one of its four kinds: two stats against each other (`_map`),
+a ranking (`_rank`), over time (`_time`), or side by side. If it needs a new stat, describe that in `STATS` there, and
+get it from NBA.com's tables in `PLAYER_TABLES` or `TEAM_TABLES` in `nba_data.py`, or work it out in
+`_player_graph_numbers` or `_team_graph_numbers`. A stat for each game comes from the saved box scores, through
+`_game_numbers`. Each ready-made graph has its own address, so the Back button and shared links work.
 
 Every stats table shows `MAIN_STATS` first, then the `DEFENSE_STATS`, both in `nba_data.py`. Those come from
 NBA.com's other tables ("Advanced", "Misc"), which `_joined` adds to the main one; a box score works out its own.

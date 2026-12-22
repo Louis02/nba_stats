@@ -30,7 +30,7 @@ MAC_COPY, SCORES_COPY = "Newest stats", "Newest scores"  # How each kind of uplo
 MAC_COPY_FRESH_SECONDS = 2 * COPY_EVERY_SECONDS
 
 # A link to another page or file of the app, or a choice in a list of pages: which kind, the path, and what follows it.
-LINK = re.compile(r' (href|src|data-rankings|value)="(/[^"?#]*)([^"]*)"')
+LINK = re.compile(r' (href|src|data-rankings|data-games|data-seasons|value)="(/[^"?#]*)([^"]*)"')
 
 
 def keep_online():
@@ -70,7 +70,11 @@ def make(folder, address, only=None):
         return unquote(unescape(link)).removeprefix(start)
 
     def file_of(path):
-        return folder / path[1:] if path.startswith("/static/") else folder / path[1:] / "index.html"
+        return folder / path[1:] if is_file(path) else folder / path[1:] / "index.html"
+
+    def is_file(path):
+        """Whether a path is a file by itself, such as a picture or the numbers for the graphs, and not a page."""
+        return path.startswith("/static/") or path.endswith(".json")
 
     pages = {} if only else {"/404": browser.get("/404", base_url=address).text}  # Shown by GitHub for a missing page.
     waiting = list(only or ["/"])
@@ -98,6 +102,8 @@ def make(folder, address, only=None):
             return link[0]
         if path not in pages and not file_of(path).exists():
             return ""
+        if is_file(path):
+            return link[0]
         return f' {kind}="{target.rstrip("/")}/{rest}"'
 
     for path, page in pages.items():

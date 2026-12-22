@@ -16,6 +16,9 @@
   --east-text: #7fb0ff;
   --ahead: #5a9ae6;
   --behind: #e08548;
+  --pick-1: #338ced;
+  --pick-2: #e76624;
+  --pick-3: #00a888;
   --switch: #262b35;
   --switch-on: #414958;
   --bar: rgb(22 25 32 / 88%);
@@ -38,6 +41,9 @@
   --east-text: #1d428a;
   --ahead: #2a6fbb;
   --behind: #c2571a;
+  --pick-1: #257de0;
+  --pick-2: #f47230;
+  --pick-3: #00b894;
   --switch: #e1e2e8;
   --switch-on: #ffffff;
   --bar: rgb(255 255 255 / 88%);
@@ -279,7 +285,7 @@ a.game-team:hover .game-name { text-decoration: underline; }
 /* A stat that opens its rankings when double-clicked. */
 .seasons [data-rankings]:hover { text-decoration: underline; }
 
-/* Rankings page, and the choice of graph */
+/* Rankings page, and the kinds of graph */
 .picker { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
 .picker a { padding: 8px 14px; border-radius: var(--radius); background: var(--card); font-weight: 650; }
 .picker a:hover { box-shadow: 0 0 0 2px var(--accent); }
@@ -292,50 +298,101 @@ a.game-team:hover .game-name { text-decoration: underline; }
 .ranking-highlight { scroll-margin-top: 40vh; }
 .seasons tr.ranking-highlight > * { background: var(--highlight); }
 
-/* Graphs page: a card for each group of graphs */
-.graph-groups { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr)); }
-.graph-group { padding: 14px 16px; border-radius: var(--radius); background: var(--card); }
-.graph-group:hover { box-shadow: 0 0 0 2px var(--accent); }
-.graph-group h2 { font-size: 20px; }
-.graph-group-list { margin-top: 8px; color: var(--muted); font-size: 13px; }
+/* Graphs page: the choices, who is pointed out, the graph, and the ready-made graphs */
+.graph-controls { display: flex; flex-wrap: wrap; align-items: end; gap: 10px 8px; margin-bottom: 12px; }
+.graph-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.graph-choices label { display: grid; gap: 3px; min-width: 0; }
+.graph-choices [hidden], .graph-choices label[hidden] { display: none; }
+.graph-choices label span { padding-left: 2px; color: var(--muted); font-size: 12px; font-weight: 650; }
+.graph-choices select { max-width: 250px; height: 38px; padding: 0 10px; border: 0; border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; font-weight: 650; }
+.graph-choices select:hover { box-shadow: 0 0 0 2px var(--accent); }
+.graph-choices select:disabled { opacity: 0.5; }
 
-/* One graph. --x and --y are how far along the graph something sits. */
-.graph { padding: 16px; border-radius: var(--radius); background: var(--card); }
+.graph-picks { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.graph-search { position: relative; }
+.graph-search input { width: 250px; height: 38px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); color: inherit; font: inherit; }
+#graph-found { position: absolute; z-index: 6; top: calc(100% + 4px); left: 0; width: max-content; min-width: 100%; max-width: 88vw; padding: 4px; border-radius: var(--radius); background: var(--card); box-shadow: 0 6px 24px rgb(0 0 0 / 35%); }
+#graph-found button { display: block; width: 100%; padding: 9px 10px; border: 0; border-radius: 6px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+#graph-found button:is(:hover, :focus-visible) { background: var(--row-highlight); }
+#graph-found p { padding: 9px 10px; }
+#graph-found small, .graph-bar small { color: var(--muted); }
+#graph-picked { display: flex; flex-wrap: wrap; gap: 6px; }
+.graph-pick { display: flex; align-items: center; gap: 7px; min-height: 34px; padding: 0 12px; border: 0; border-radius: 17px; background: var(--card); color: inherit; font: inherit; font-size: 14px; font-weight: 650; cursor: pointer; }
+.graph-pick i, .graph-card i, .graph-duel i { display: inline-block; flex: none; width: 11px; height: 11px; border-radius: 50%; }
+.graph-pick-suggested { background: none; box-shadow: inset 0 0 0 1px var(--line); font-weight: 400; cursor: default; }
+
+.graph { padding: 16px; border-radius: var(--radius); background: var(--card); scroll-margin-top: 12px; }
 .graph h2 { margin-bottom: 10px; font-size: 20px; }
-.graph-label { margin-bottom: 14px; font-size: 13px; font-weight: 650; }
-.graph-label-x { margin: 30px 0 0; text-align: right; }
-.graph-plot { position: relative; height: 420px; margin: 0 12px 0 28px; }
-.graph-plot > span { position: absolute; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+/* As tall as a graph from the start, so that nothing below jumps when it appears. */
+.graph-canvas { position: relative; min-height: 420px; }
+.graph-loading .graph-canvas { opacity: 0.5; }
+.graph-canvas svg { display: block; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.graph-canvas text { fill: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+.graph-canvas .graph-axis { fill: var(--text); font-size: 13px; font-weight: 650; }
+.graph-grid { stroke: var(--line); stroke-width: 1; opacity: 0.55; }
+.graph-average { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 6 4; }
+.graph-corner { font-style: italic; }
+.graph-dot { fill: var(--muted); fill-opacity: 0.6; stroke: var(--card); stroke-width: 1.5; }
+.graph-face { fill: var(--switch-on); }
+.graph-ring { fill: none; stroke: var(--card); stroke-width: 2; }
+.graph-ring[style] { stroke-width: 4; }
+/* An outline in the background's color keeps a name readable on top of dots and lines. */
+.graph-canvas .graph-name { fill: var(--text); font-weight: 650; paint-order: stroke; stroke: var(--card); stroke-width: 3px; }
+.graph-dot.graph-marked { fill: var(--text); fill-opacity: 1; r: 8px; }
+.graph-mark.graph-marked { filter: brightness(1.25); }
+.graph-line { fill: none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.graph-line-other { stroke: var(--muted); stroke-width: 1; opacity: 0.3; }
+.graph-end { stroke: var(--card); stroke-width: 2; }
+.graph-guide { stroke: var(--muted); }
 
-/* The numbers along the edges, and lines for the league average. */
-.graph-tick-x { top: 100%; left: var(--x); padding-top: 8px; transform: translateX(-50%); }
-.graph-tick-y { right: 100%; bottom: var(--y); padding-right: 8px; transform: translateY(50%); }
-.graph-plot::before { position: absolute; inset: 0; border: 1px solid var(--line); content: ""; }
-.graph-average-x { top: 0; bottom: 0; left: var(--x); border-left: 1px solid var(--muted); }
-.graph-average-y { right: 0; bottom: var(--y); left: 0; border-top: 1px solid var(--muted); }
+.graph-card { position: absolute; z-index: 3; width: max-content; max-width: min(320px, 100%); padding: 9px 13px; border-radius: var(--radius); background: var(--text); color: var(--page); font-size: 13px; pointer-events: none; }
+.graph-card[data-open] { pointer-events: auto; }
+.graph-card strong { font-size: 14px; }
+.graph-card small { display: block; padding-left: 16px; opacity: 0.8; }
+.graph-card i { margin-right: 5px; }
+.graph-card-more { display: flex; gap: 14px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--muted); }
+.graph-card-more > * { padding: 4px 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
 
-.graph-corner { top: 6px; left: 8px; max-width: 40%; }
-.graph-corner:nth-child(even of .graph-corner) { right: 8px; left: auto; text-align: right; }
-.graph-corner:nth-child(n + 3 of .graph-corner) { top: auto; bottom: 6px; }
-
-.graph-team img { position: absolute; bottom: var(--y); left: var(--x); width: 28px; height: 28px; transform: translate(-50%, 50%); }
-.graph-team:is(:hover, :focus-visible, .graph-team-open) img { z-index: 1; width: 44px; height: 44px; }
-/* Shifted by as much as the team is along the graph, so it never sticks out at the sides. */
-.graph-details { display: none; position: absolute; z-index: 2; bottom: calc(var(--y) + 32px); left: var(--x); width: max-content; max-width: 100%; padding: 8px 12px; border-radius: var(--radius); background: var(--text); color: var(--page); font-size: 13px; pointer-events: none; transform: translateX(calc(-1 * var(--x))); }
-.graph-team:is(:hover, :focus-visible, .graph-team-open) .graph-details { display: block; }
+.graph-button { display: block; margin: 14px auto 0; padding: 10px 18px; border: 0; border-radius: var(--radius); background: var(--switch); color: var(--text); font: inherit; font-weight: 650; cursor: pointer; }
+.graph-empty { padding: 60px 16px 0; text-align: center; }
+.graph-table { margin-top: 14px; }
+.graph-table summary { color: var(--accent); font-weight: 650; cursor: pointer; }
+.graph-table .seasons { max-height: 460px; margin-top: 8px; overflow: auto; }
 
 .graph-bars { display: grid; gap: 2px; }
-.graph-bar { display: flex; align-items: center; gap: 8px; padding: 1px 4px; border-radius: 4px; font-size: 13px; }
+.graph-bar { display: flex; align-items: center; gap: 8px; min-height: 30px; padding: 1px 4px; border-radius: 4px; font-size: 14px; }
 .graph-bar:hover { background: var(--row-highlight); }
-.graph-bar img { width: 20px; height: 20px; }
-.graph-bar-name { display: none; width: 160px; }
-.graph-bar-track { position: relative; flex: 1; height: 12px; }
-.graph-bar-track::before { position: absolute; inset: -4px auto -4px 50%; border-left: 1px solid var(--line); content: ""; }
+.graph-bar-picked { font-weight: 700; }
+.graph-bar-place { width: 26px; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; text-align: right; }
+.graph-bar-picture { flex: none; width: 36px; height: 26px; }
+.graph-bar-picture img { width: 100%; height: 100%; object-fit: contain; }
+.graph-bar-name { flex: none; overflow: hidden; width: 210px; text-overflow: ellipsis; white-space: nowrap; }
+.graph-bar-track { position: relative; flex: 1; height: 14px; }
+.graph-bar-track::before { position: absolute; inset: -8px auto -8px 0; border-left: 1px solid var(--line); content: ""; }
+.graph-bar-both::before { left: 50%; }
 .graph-bar-track span { position: absolute; top: 0; bottom: 0; }
-.graph-bar-ahead { left: 50%; border-radius: 0 4px 4px 0; background: var(--ahead); }
+.graph-bar-ahead { left: 0; border-radius: 0 4px 4px 0; background: var(--ahead); }
+.graph-bar-both .graph-bar-ahead { left: 50%; }
 .graph-bar-behind { right: 50%; border-radius: 4px 0 0 4px; background: var(--behind); }
-.graph-bar-value { width: 48px; text-align: right; font-variant-numeric: tabular-nums; }
-.graph-related h2 { margin: 24px 0 10px; font-size: 20px; }
+.graph-bar-value { width: 62px; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Side by side: a line for each stat, with a dot for each player or team */
+.graph-duel-row { display: grid; grid-template-columns: 190px 1fr auto; align-items: center; gap: 6px 18px; min-height: 42px; }
+.graph-duel-row + .graph-duel-row { border-top: 1px solid var(--page); }
+.graph-duel-track { position: relative; height: 6px; margin: 0 9px; border-radius: 3px; background: var(--switch); }
+/* The line halfway: better than half of everyone. */
+.graph-duel-track::before { position: absolute; inset: -5px auto -5px 50%; border-left: 1px solid var(--muted); content: ""; }
+.graph-duel-track i { position: absolute; top: 50%; width: 16px; height: 16px; border: 2px solid var(--card); transform: translate(-50%, -50%); }
+.graph-duel-values { display: flex; }
+.graph-duel-values > * { display: flex; align-items: center; gap: 6px; width: 84px; font-variant-numeric: tabular-nums; }
+
+.graph-ideas { margin: 28px 0 10px; font-size: 20px; }
+.graph-groups { display: grid; gap: var(--gap); grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.graph-group { padding: 14px 16px; border-radius: var(--radius); background: var(--card); }
+.graph-group h3 { font-size: 17px; }
+.graph-group p { margin-bottom: 6px; color: var(--muted); font-size: 13px; }
+.graph-group a { display: block; padding: 6px 0; color: var(--accent); font-weight: 600; }
+.graph-group a:hover { text-decoration: underline; }
 
 /* West on the left, East on the right. Short rows, so all 30 teams fit on the screen. */
 @media (min-width: 640px) {
@@ -352,11 +409,6 @@ a.game-team:hover .game-name { text-decoration: underline; }
   /* Names stay on one line, so every team's box is the same height. */
   .team-name { font-size: 14px; white-space: nowrap; }
   .team img { width: 30px; height: 30px; }
-  .graph-bar-name { display: block; }
-  /* As tall as fits on the screen with the rest of the page. */
-  .graph-plot { height: max(420px, 100vh - 400px); }
-  .graph-team img { width: 38px; height: 38px; }
-  .graph-team:is(:hover, :focus-visible, .graph-team-open) img { width: 56px; height: 56px; }
 }
 
 /* Wide enough to show each division as a row of five cards, in order. */
@@ -443,14 +495,31 @@ a.game-team:hover .game-name { text-decoration: underline; }
   .seasons { overscroll-behavior-x: contain; }
 
   .graph { padding: 14px 12px; }
-  .graph-plot { height: 400px; margin: 0 8px 0 26px; }
-  .graph-bar { min-height: 32px; }
-  .graph-bar img { width: 26px; height: 26px; }
+  .graph-choices { display: grid; flex: 1 0 100%; grid-template-columns: 1fr 1fr; }
+  .graph-picks { flex: 1 0 100%; }
+  .graph-choices select { width: 100%; max-width: none; height: 44px; }
+  /* All four kinds of graph fit next to each other. */
+  #graph-views { gap: 5px; }
+  #graph-views a { padding: 10px 9px; font-size: 14px; }
+  .graph-search { flex: 1 0 100%; }
+  .graph-search input { width: 100%; height: 44px; font-size: 16px; }
+  .graph-pick { min-height: 40px; }
+  /* The name goes above its bar. */
+  .graph-bar { display: grid; grid-template-columns: 22px 36px 1fr auto; gap: 0 8px; padding: 4px 0; }
+  .graph-bar > * { grid-row: 1; }
+  .graph-bar > :is(.graph-bar-place, .graph-bar-picture) { grid-row: 1 / 3; }
+  .graph-bar-name { width: auto; }
+  .graph-bar-track { grid-row: 2; grid-column: 3 / 5; height: 10px; }
+  .graph-bar-track::before { inset-block: -2px; }
+  .graph-duel-row { grid-template-columns: 1fr auto; padding: 10px 0; }
+  .graph-duel-track { grid-row: 2; grid-column: 1 / 3; margin-bottom: 5px; }
+  .graph-duel-values > * { width: auto; margin-left: 14px; font-size: 14px; }
+  .graph-group a { padding: 10px 0; }
 }
 
 /* A touch screen keeps the last thing tapped "pointed at", so only show a press while it lasts. */
 @media (hover: none) {
-  :is(.team, .player, .stat, .graph-group, .picker a, .day-picker :is(a, input, select), .ranking-summary):hover { box-shadow: none; }
+  :is(.team, .player, .stat, .picker a, .day-picker :is(a, input, select), .ranking-summary):hover { box-shadow: none; }
   a.game:hover { box-shadow: none; }
-  :is(.team, .player, .stat:has(a), a.game, a.game-team, .graph-bar, .graph-group, .ranking-summary):active { opacity: 0.5; }
+  :is(.team, .player, .stat:has(a), a.game, a.game-team, .graph-bar, .graph-group a, .ranking-summary):active { opacity: 0.5; }
 }

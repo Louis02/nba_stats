@@ -11,12 +11,13 @@ import json
 import logging
 import math
 import re
+import statistics
 import time
 import unicodedata
 from concurrent.futures import ThreadPoolExecutor, wait
 from datetime import date, datetime, timedelta
 from functools import lru_cache, partial
-from itertools import groupby
+from itertools import groupby, takewhile
 from pathlib import Path
 from threading import Lock
 
@@ -87,6 +88,9 @@ GAME_DATE = "%m/%d/%Y"
 # How the ids of preseason and All-Star games begin. Those don't count as a player's last game.
 EXHIBITION_GAMES = ("001", "003")
 
+# The regular season's games. Preseason, playoffs and the NBA Cup final don't count in averages.
+REGULAR_SEASON_GAMES = "002"
+
 POSITIONS = {"G": "Guard", "F": "Forward", "C": "Center"}
 
 MAIN_STATS = ("PTS", "OREB", "DREB", "REB", "AST", "STL", "BLK", "TOV")
@@ -127,7 +131,44 @@ FIRST_TABLE = "1996-97"
 LAST_FOLDED_TEAM = "1953-54"
 FOLDED_TEAMS = range(1610610023, 1610610038)
 
-# What the graphs use from NBA.com's other tables about teams, one request each:
+# The names the graphs use for the stats every table shows: {our name: how the table shows it}.
+GRAPH_STATS = {
+    "points": "PTS",
+    "rebounds": "REB",
+    "offensive_boards": "OREB",
+    "defensive_boards": "DREB",
+    "assists": "AST",
+    "steals": "STL",
+    "blocks": "BLK",
+    "turnovers": "TOV",
+    "plus_minus": "+/-",
+    "minutes": "MIN",
+    "games": "Games",
+    "defense": "DRTG",
+    "paint_points_allowed": "OPP PAINT",
+    "shots_made": "FGM",
+    "shots": "FGA",
+    "shot_percent": "FG%",
+    "threes_made": "3PM",
+    "threes": "3PA",
+    "three_percent": "3P%",
+    "free_throws_made": "FTM",
+    "free_throw_tries": "FTA",
+    "free_throw_percent": "FT%",
+}
+# What an accuracy is out of. Without any tries there is none, and over several games each counts by its tries.
+TRIES = {"shot_percent": "shots", "three_percent": "threes", "free_throw_percent": "free_throw_tries"}
+# Which stat's rule for a rank (see _needed_for_rank) goes for the stats only graphs have. The others take
+# RANKED_GAMES_SHARE of the games. None is for facts that don't depend on playing.
+GRAPH_RANKS_LIKE = {
+    "true_shooting": "FG%",
+    "shooting": "FG%",
+    **dict.fromkeys(("games", "age", "experience", "height", "salary", "draft_pick", "points_high", "double_doubles")),
+}
+# How many different seasons' or games' worth of numbers are kept ready for the graphs.
+GRAPHS_IN_MEMORY = 8
+
+# What the graphs use from NBA.com's other tables, one request each:
 # (table, how many of the last games it covers, {our name for a stat: its column}). With 0 it covers them all.
 RECENT_GAMES = 10
 TEAM_TABLES = (
@@ -187,6 +228,47 @@ TEAM_TABLES = (
         "Advanced",
         RECENT_GAMES,
         {"recent_offense": "OFF_RATING", "recent_defense": "DEF_RATING", "recent_net": "NET_RATING"},
+    ),
+)
+# The same for players. What they did in their last games comes from the box scores.
+PLAYER_TABLES = (
+    (
+        "Advanced",
+        0,
+        {
+            "age": "AGE",
+            "offense": "OFF_RATING",
+            "defense": "DEF_RATING",
+            "net": "NET_RATING",
+            "usage": "USG_PCT",
+            "true_shooting": "TS_PCT",
+            "shooting": "EFG_PCT",
+            "assist_share": "AST_PCT",
+            "offensive_rebounds": "OREB_PCT",
+            "defensive_rebounds": "DREB_PCT",
+            "all_rebounds": "REB_PCT",
+        },
+    ),
+    (
+        "Misc",
+        0,
+        {
+            "paint_points": "PTS_PAINT",
+            "fast_break_points": "PTS_FB",
+            "second_chance_points": "PTS_2ND_CHANCE",
+            "turnover_points": "PTS_OFF_TOV",
+            "fouls_drawn": "PFD",
+        },
+    ),
+    (
+        "Scoring",
+        0,
+        {
+            "paint_share": "PCT_PTS_PAINT",
+            "three_share": "PCT_PTS_3PT",
+            "mid_range_share": "PCT_PTS_2PT_MR",
+            "assisted_share": "PCT_AST_FGM",
+        },
     ),
 )
 # The standings have a team's record in some kinds of games, such as "10-5": {our name: its column}.
@@ -304,17 +386,21 @@ def _fetch_and_save(name, fetch):
             del _running[name]
 
 
-def _load_season(name, fetch, season):
-    """Load stats that cover one season.
+def _season_copy(name, season):
+    """What the saved copy of stats that cover one season is called.
 
     They stop changing once the season is over. A copy saved before then misses the last games, so
     the final one is saved separately.
     """
-    over = season != Season.default
+    return f"{name}_{season}" + ("" if season == Season.default else "_final")
+
+
+def _load_season(name, fetch, season):
+    """Load stats that cover one season."""
     return _load(
-        f"{name}_{season}" + ("_final" if over else ""),
+        _season_copy(name, season),
         lambda: fetch(season),
-        refresh_after=NEVER if over else REFRESH_AFTER_SECONDS,
+        refresh_after=REFRESH_AFTER_SECONDS if season == Season.default else NEVER,
     )
 
 
@@ -344,7 +430,8 @@ def refresh_league():
         _games,
         _averages,
         _team_averages,
-        _team_details,
+        partial(_details, "players"),
+        partial(_details, "teams"),
         _cap_sheets,
         _newest_injury_report,
     ):
@@ -359,6 +446,11 @@ def keep_fresh():
     """Keep the stats that cover the whole league up to date for as long as the app is open."""
     while True:
         refresh_league()
+        try:
+            for kind in DETAILS:  # Going through every season takes a moment, so have it ready for the graphs.
+                graph_seasons(kind, "points")
+        except StatsUnavailable:
+            pass
         pause(RETRY_AFTER_SECONDS)
 
 
@@ -381,6 +473,11 @@ def save_everything():
         *((f"team_seasons_{id}", partial(_fetch_team_seasons, id), SAVE_AGAIN_AFTER_SECONDS, STATS_PAUSE_SECONDS) for id in teams),
         *((f"team_plus_minus_{id}", partial(_fetch_team_plus_minus, id), SAVE_AGAIN_AFTER_SECONDS, STATS_PAUSE_SECONDS) for id in teams),
         *((f"player_{id}", partial(_fetch_player, id), SAVE_PLAYER_AGAIN_AFTER_SECONDS, STATS_PAUSE_SECONDS) for id in _players()[0]),
+        *(
+            (_season_copy(DETAILS[kind][0], season), partial(_fetch_details, kind, season), NEVER, STATS_PAUSE_SECONDS)
+            for season in past_seasons
+            for kind in DETAILS
+        ),
         *((f"early_averages_{season}_final", partial(_fetch_early_averages, season), NEVER, STATS_PAUSE_SECONDS) for season in early_seasons),
         *((f"team_seasons_{id}", partial(_fetch_team_seasons, id), NEVER, STATS_PAUSE_SECONDS) for id in FOLDED_TEAMS),
     ]
@@ -629,8 +726,8 @@ def _box_score_team(team, team_id, game, opponent):
     """One team's part of a box score: its score by quarter, the players who played, the team's
     totals, and who didn't play and why."""
     available, out = _last_game_players(int(team_id), game)[0]
-    # How often the other team had the ball per minute of the game, which has five players a side.
-    minutes = int(re.match(r"PT(\d+)M", team["statistics"]["minutes"])[1]) / 5
+    # How often the other team had the ball per minute of the game.
+    minutes = _team_minutes(team)
     defended = _possessions(opponent["statistics"]) / minutes if minutes else 0
     notes = {player["id"]: player["note"] for player in available + out if "note" in player}
     return {
@@ -653,6 +750,11 @@ def _box_score_team(team, team_id, game, opponent):
             if player["played"] != "1" and player["personId"] in notes
         ],
     }
+
+
+def _team_minutes(team):
+    """How long a game in a box score lasted so far. A team's minutes count each of its five players on the floor."""
+    return int(re.match(r"PT(\d+)M", team["statistics"]["minutes"])[1]) / 5
 
 
 def _box_score_row(stats, defended):
@@ -694,11 +796,13 @@ def _box_score_row(stats, defended):
 
 def _possessions(stats):
     """About how often a team had the ball in a game: its shots, trips to the line and turnovers, less the
-    misses it got back."""
+    misses it got back. Only some of the rebounds that no player got follow a miss that counts here: with this
+    share of them, a season's games add up to NBA.com's own ratings."""
     return (
         stats["fieldGoalsAttempted"]
         + 0.44 * stats["freeThrowsAttempted"]
         - stats["reboundsOffensive"]
+        - 0.3 * stats["reboundsTeamOffensive"]
         + stats["turnoversTotal"]
     )
 
@@ -928,63 +1032,41 @@ def _team_averages(season=Season.default):
     return averages, _combine(*(status for _, status in histories))
 
 
-def _fetch_team_details(season):
-    """Every team's numbers from TEAM_TABLES in a season, as {team id: {name: number}}. Shares are out of 100."""
+# Where each kind's other tables come from: (what they are saved as, the tables, how to ask for one, the column with
+# the id).
+DETAILS = {
+    "players": ("player_details", PLAYER_TABLES, leaguedashplayerstats.LeagueDashPlayerStats, "PLAYER_ID"),
+    "teams": ("team_details", TEAM_TABLES, leaguedashteamstats.LeagueDashTeamStats, "TEAM_ID"),
+}
+
+
+def _fetch_details(kind, season):
+    """The numbers of all "players" or "teams" from their other tables in a season, as {id: {name: number}}.
+    Shares are out of 100."""
+    _, tables, ask, id_column = DETAILS[kind]
     details = {}
-    for table, last_games, columns in TEAM_TABLES:
-        answer = leaguedashteamstats.LeagueDashTeamStats(
+    for table, last_games, columns in tables:
+        answer = ask(
             season=season,
             measure_type_detailed_defense=table,
             last_n_games=last_games,
             per_mode_detailed="PerGame",
             timeout=NBA_TIMEOUT_SECONDS,
         )
-        for row in _rows(answer.league_dash_team_stats):
-            details.setdefault(str(row["TEAM_ID"]), {}).update(
+        for row in _rows(answer.data_sets[0]):
+            details.setdefault(str(row[id_column]), {}).update(
                 {
-                    name: round(row[column] * 100, 1) if "PCT" in column or column.endswith("_RATE") else row[column]
+                    name: round(row[column] * 100, 1)
+                    if row[column] is not None and ("PCT" in column or column.endswith("_RATE"))
+                    else row[column]
                     for name, column in columns.items()
                 }
             )
     return details
 
 
-def _team_details(season=Season.default):
-    return _load_season("team_details", _fetch_team_details, season)
-
-
-def team_numbers():
-    """Return every team's numbers this season for the graphs, plus status.
-
-    A number is None while a team hasn't played such a game yet.
-    """
-    averages, averages_status = _team_averages()
-    details, details_status = _team_details()
-    standings, standings_status = _standings()
-    records = {
-        row["TeamID"]: {name: _share_won(row[column]) for name, column in TEAM_RECORDS.items()} for row in standings
-    }
-    teams = [
-        {
-            "id": team["id"],
-            "name": team["name"],
-            "threes": float(team["stats"]["3PA"]),
-            "three_percent": float(team["stats"]["3P%"]),
-            "free_throw_percent": float(team["stats"]["FT%"]),
-            "assists": float(team["stats"]["AST"]),
-            "turnovers": float(team["stats"]["TOV"]),
-            "steals": float(team["stats"]["STL"]),
-            "blocks": float(team["stats"]["BLK"]),
-            **details[str(team["id"])],
-            **records[team["id"]],
-        }
-        for team in averages
-        if str(team["id"]) in details
-    ]
-    for team in teams:
-        for name in ("offense", "defense", "net"):
-            team[f"{name}_change"] = round(team[f"recent_{name}"] - team[name], 1)
-    return teams, _combine(averages_status, details_status, standings_status)
+def _details(kind, season=Season.default):
+    return _load_season(DETAILS[kind][0], partial(_fetch_details, kind), season)
 
 
 def _share_won(record):
@@ -1256,7 +1338,7 @@ def _add_from_years(years, column, seasons, totals, weight):
 
 
 def _fetch_games(season):
-    """Each player's last game in a season, as {player id: {"last_game": it}}."""
+    """Each player's last game and average box score in a season, as {player id: both}."""
     logs = _joined(
         lambda measure: playergamelogs.PlayerGameLogs(
             season_nullable=season, measure_type_player_game_logs_nullable=measure, timeout=NBA_TIMEOUT_SECONDS
@@ -1272,6 +1354,7 @@ def _fetch_games(season):
     players = {}
     for player_id, games in played.items():
         last = max(games, key=lambda game: game["GAME_DATE"])
+        scores = [_box_score(game) for game in games if game["GAME_ID"].startswith(REGULAR_SEASON_GAMES)]
         players[player_id] = {
             "last_game": {
                 "date": last["GAME_DATE"],
@@ -1280,6 +1363,8 @@ def _fetch_games(season):
                 "stats": _game_stats(last),
             }
         }
+        if scores:
+            players[player_id]["box_score"] = sum(scores) / len(scores)
     return players
 
 
@@ -1356,6 +1441,28 @@ def _averages(season=Season.default):
     if season < FIRST_TABLE:
         return _load_season("early_averages", _fetch_early_averages, season)
     return _load_season("averages", _fetch_averages, season)
+
+
+def _box_score(game):
+    """One number for a whole box score: the widely used "Game Score" formula.
+
+    It adds up the good (points, rebounds, assists, steals, blocks) and takes away the bad
+    (missed shots, fouls, turnovers).
+    """
+    game = {name: value or 0 for name, value in game.items()}  # Old seasons don't have every stat.
+    return (
+        game["PTS"]
+        + 0.4 * game["FGM"]
+        - 0.7 * game["FGA"]
+        - 0.4 * (game["FTA"] - game["FTM"])
+        + 0.7 * game["OREB"]
+        + 0.3 * game["DREB"]
+        + game["STL"]
+        + 0.7 * game["AST"]
+        + 0.7 * game["BLK"]
+        - 0.4 * game["PF"]
+        - game["TOV"]
+    )
 
 
 def _main_stats(row):
@@ -1684,6 +1791,333 @@ def rankings_page(kind, season, stat, selected_id=None):
         "minimum_of": MINIMUMS.get(minimum_of),
         "selected": next((row for row in rows if row["id"] == selected_id), None),
     }, _combine(status, known_status)
+
+
+def _graph_numbers(stats):
+    """The numbers the graphs use from a table's row: a season's averages, or one game. None where there is no record."""
+    numbers = {name: _number(label, stats[label]) if label in stats else None for name, label in GRAPH_STATS.items()}
+    for accuracy, tries in TRIES.items():
+        if not numbers[tries]:
+            numbers[accuracy] = None
+    points, shots, free_throws = numbers["points"], numbers["shots"], numbers["free_throw_tries"]
+    # Both are close to NBA.com's, which has them only from FIRST_TABLE on. Before 1979 there were no 3s.
+    if shots and free_throws is not None:
+        numbers["true_shooting"] = min(100 * points / (2 * (shots + 0.44 * free_throws)), 150)
+        numbers["shooting"] = 100 * (numbers["shots_made"] + 0.5 * (numbers["threes_made"] or 0)) / shots
+    return numbers
+
+
+def _player_graph_numbers(season):
+    """Every player's row for the graphs in a season, and how much of something a rank takes for each stat."""
+    averages, status = _averages(season)
+    statuses = [status]
+    now = season == Season.default
+    details = {}
+    if now or _saved(_season_copy(DETAILS["players"][0], season)):
+        try:
+            details, status = _details("players", season)
+            statuses.append(status)
+        except StatsUnavailable:
+            pass  # The graphs do without them.
+    games = {}
+    if not now and season >= FIRST_TABLE and _saved(_season_copy("games", season)):
+        games, _ = _games(season)
+    players, contracts, lately = (_players()[0], _contracts(), _lately()) if now else ({}, {}, {})
+
+    rows = []
+    for row in averages:
+        numbers = _graph_numbers(row["stats"])
+        if numbers["minutes"]:
+            for name in ("points", "rebounds", "assists"):
+                if numbers[name] is not None:
+                    numbers[f"{name}_36"] = 36 * numbers[name] / numbers["minutes"]
+        numbers["game_score"] = games.get(str(row["id"]), {}).get("box_score")
+        player = players.get(str(row["id"]))
+        if player:
+            feet, _, inches = (player["height"] or "").partition("-")
+            pick = player["draft"][2]
+            numbers |= {
+                "experience": int(season[:4]) - int(player["first_season"][:4]) + 1,
+                "height": 12 * int(feet) + int(inches) if inches else None,
+                "draft_pick": int(pick) if pick.isdigit() and int(pick) else None,
+            }
+        years = contracts.get(row["id"], {}).get("years")
+        if years:
+            numbers["salary"] = years[0]["salary"] / 1_000_000
+        numbers |= details.get(str(row["id"]), {}) | lately.get(row["id"], {})
+        rows.append({"id": row["id"], "name": row["name"], "team": row["team"], "position": player["position"] if player else "", "numbers": numbers})
+
+    our_names = {label: name for name, label in GRAPH_STATS.items()}
+    minimums = {}
+    for name in dict.fromkeys(name for row in rows for name in row["numbers"]):
+        label = GRAPH_RANKS_LIKE.get(name, GRAPH_STATS.get(name, "PTS"))
+        if label:
+            minimum, of = _needed_for_rank(averages, label)
+            minimums[name] = [minimum, our_names[of]]
+    return rows, minimums, _combine(*statuses)
+
+
+def _team_graph_numbers(season):
+    """Every team's row for the graphs in a season. A number is None while a team hasn't played such a game yet."""
+    averages, status = _team_averages(season)
+    statuses = [status]
+    now = season == Season.default
+    details, records, sheets = {}, {}, None
+    if now or _saved(_season_copy(DETAILS["teams"][0], season)):
+        try:
+            details, status = _details("teams", season)
+            statuses.append(status)
+        except StatsUnavailable:
+            pass  # The graphs do without them.
+    if now:
+        standings, status = _standings()
+        statuses.append(status)
+        records = {row["TeamID"]: {name: _share_won(row[column]) for name, column in TEAM_RECORDS.items()} for row in standings}
+        try:
+            sheets, _ = _cap_sheets()
+        except StatsUnavailable:
+            pass
+
+    rows = []
+    for team in averages:
+        numbers = _graph_numbers(team["stats"]) | {"wins": 100 * _number("W-L", team["stats"]["W-L"])}
+        ratings = team.get("ratings", {})
+        if None not in (ratings.get("Offense"), ratings.get("Defense")):
+            numbers |= {"offense": ratings["Offense"], "net": ratings["Offense"] - ratings["Defense"]}
+        numbers |= details.get(str(team["id"]), {}) | records.get(team["id"], {})
+        for name in ("offense", "defense", "net"):
+            if numbers.get(f"recent_{name}") is not None:
+                numbers[f"{name}_change"] = numbers[f"recent_{name}"] - numbers[name]
+        if sheets:
+            numbers["payroll"] = sheets["teams"][str(team["id"])]["payroll"] / 1_000_000
+        rows.append({"id": team["id"], "name": team["name"], "team": "", "position": "", "numbers": numbers})
+    return rows, {}, _combine(*statuses)
+
+
+def graph_numbers(kind, season):
+    """Return the numbers of all "players" or "teams" in a season for the graphs, plus status.
+
+    To keep it small, `stats` has the names once, and each row has its values in that order after its id, name, team
+    and position. `minimums` is what a rank takes: {stat: [how much, of which stat]}. Returns None if there is no such
+    season.
+    """
+    if season not in _seasons(FIRST_SEASONS[kind]):
+        return None
+    rows, minimums, status = (_player_graph_numbers if kind == "players" else _team_graph_numbers)(season)
+    stats = [
+        name
+        for name in dict.fromkeys(name for row in rows for name in row["numbers"])
+        if any(row["numbers"].get(name) is not None for row in rows)
+    ]
+    return {
+        "season": season,
+        "stats": stats,
+        "minimums": {name: minimum for name, minimum in minimums.items() if name in stats and minimum[0]},
+        "rows": [
+            [row["id"], row["name"], row["team"], row["position"], *(_short(row["numbers"].get(name)) for name in stats)]
+            for row in rows
+        ],
+    }, status
+
+
+def graph_status(kind):
+    """The status of this season's graph_numbers."""
+    try:
+        _, details_status = _details(kind)
+    except StatsUnavailable:
+        details_status = None
+    _, status = (_averages if kind == "players" else _team_averages)()
+    return _combine(*filter(None, (status, details_status)))
+
+
+def _short(number):
+    return None if number is None else round(number, 2)
+
+
+@lru_cache(None)
+def _game_numbers(game_id):
+    """The numbers of both teams (the home team first) and their players in a finished game, for the graphs:
+    for each team its own, and {player id: theirs}. Values are in the order of GAME_STATS.
+
+    Kept from then on, because a finished game doesn't change and the graphs go through a whole season of them.
+    """
+    saved = _saved(f"game_{game_id}_final")
+    if not saved:
+        raise StatsUnavailable
+    teams = list(saved["rows"]["teams"].values())
+    sides = []
+    for team, opponent in (teams, reversed(teams)):
+        minutes = _team_minutes(team)
+        ours, theirs = (_possessions(side["statistics"]) / minutes for side in (team, opponent))
+
+        def numbers(stats):
+            row = _box_score_row(stats, theirs)
+            return _graph_numbers(_game_stats(row)) | {"minutes": row["MIN"], "game_score": _box_score(row)}
+
+        of_team = numbers(team["statistics"])
+        of_team["offense"] = 100 * of_team["points"] / (ours * minutes)
+        of_team["net"] = of_team["offense"] - of_team["defense"]
+        of_team["pace"] = 48 * (ours + theirs) / 2
+        played = {player["personId"]: numbers(player["statistics"]) for player in team["players"] if player["played"] == "1"}
+        sides.append(
+            (
+                _in_order(of_team),
+                {id: _in_order(player) for id, player in played.items()},
+            )
+        )
+    return sides
+
+
+# The stats there are for each game, and those only a team has.
+GAME_STATS = tuple(name for name in GRAPH_STATS if name not in ("games", "paint_points_allowed")) + ("true_shooting", "shooting", "game_score")
+TEAM_GAME_STATS = ("offense", "net", "pace")
+
+
+def _in_order(numbers):
+    return tuple(_short(numbers.get(name)) for name in GAME_STATS + TEAM_GAME_STATS)
+
+
+def _finished_games():
+    """The regular-season games so far whose box score is saved, oldest first, with their numbers."""
+    for game in _schedule()[0]:
+        if game["status"] == FINISHED and game["id"].startswith(REGULAR_SEASON_GAMES):
+            try:
+                yield game, _game_numbers(game["id"])
+            except StatsUnavailable:
+                pass  # The graphs do without it.
+
+
+def _lately():
+    """What the season's games say about each player that averages don't: the last ones, and how much they differ."""
+    column = {name: place for place, name in enumerate(GAME_STATS)}
+    games = {}
+    for _, sides in _finished_games():
+        for _, players in sides:
+            for id, numbers in players.items():
+                games.setdefault(id, []).append(numbers)
+    lately = {}
+    for id, played in games.items():
+        points, scores = ([game[column[name]] for game in played] for name in ("points", "game_score"))
+        tens = [
+            sum((game[column[name]] or 0) >= 10 for name in ("points", "rebounds", "assists", "steals", "blocks"))
+            for game in played
+        ]
+        lately[id] = {
+            "game_score": statistics.mean(scores),
+            "points_high": max(points),
+            "double_doubles": sum(count >= 2 for count in tens),
+        }
+        if len(played) > RECENT_GAMES:  # Otherwise the last games are the whole season.
+            recent = {"points": statistics.mean(points[-RECENT_GAMES:]), "game_score": statistics.mean(scores[-RECENT_GAMES:])}
+            lately[id] |= {
+                "recent_points": recent["points"],
+                "recent_game_score": recent["game_score"],
+                "points_change": recent["points"] - statistics.mean(points),
+                "game_score_change": recent["game_score"] - statistics.mean(scores),
+                "points_spread": statistics.pstdev(points),
+            }
+    return lately
+
+
+def _game_stats_of(kind):
+    """The stats of each game that a graph can follow."""
+    if kind == "players":
+        return GAME_STATS
+    return tuple(name for name in GAME_STATS if name not in ("minutes", "game_score")) + TEAM_GAME_STATS
+
+
+def graph_games(kind, stat):
+    """Return one stat of every player or team in each game this season, for the graphs.
+
+    `teams` is {id: name}. `games` has each game's date, teams (home first) and scores. `rows` is {id: values}, a flat list with for each game
+    twice its place in `games`, plus one for the away team, and the value, and if `weighted` how much it counts in an
+    average over several games. Returns None if there is no such stat.
+    """
+    if stat not in _game_stats_of(kind):
+        return None
+    names = GAME_STATS + TEAM_GAME_STATS
+    column = names.index(stat)
+    weight = names.index(TRIES.get(stat, "shots" if stat in ("true_shooting", "shooting") else "minutes"))
+    weighted = stat in TRIES or stat in ("true_shooting", "shooting", "defense")
+    games, rows, teams = [], {}, {}
+    for game, sides in _finished_games():
+        teams |= game["teams"]
+        for side, (team, (of_team, players)) in enumerate(zip(game["teams"], sides)):
+            for id, numbers in players.items() if kind == "players" else [(team, of_team)]:
+                if numbers[column] is not None:
+                    rows.setdefault(str(id), []).extend(
+                        (2 * len(games) + side, numbers[column], *([numbers[weight]] if weighted else []))
+                    )
+        day = datetime.strptime(game["date"], GAME_DATE).date().isoformat()
+        games.append([day, *map(int, game["teams"]), *game["scores"].values()])
+    return {"teams": teams, "games": games, "weighted": weighted, "rows": rows}
+
+
+def _saved_averages(kind, season):
+    """The saved copies that a season's averages come from."""
+    if kind == "players":
+        return [_season_copy("averages" if season >= FIRST_TABLE else "early_averages", season)]
+    if season >= FIRST_TABLE:
+        return [_season_copy("team_table", season)]
+    team_ids = [row["TeamID"] for row in _standings()[0]]
+    return [f"team_seasons_{id}" for id in (*team_ids, *(FOLDED_TEAMS if season <= LAST_FOLDED_TEAM else ()))]
+
+
+def graph_seasons(kind, stat):
+    """Return one stat of every player or team in each past season, for the graphs.
+
+    `rows` is {id: values}, a flat list with for each season the year it began and the value. This season isn't in it,
+    because it still changes: it is in graph_numbers. Returns None if there is no such stat.
+    """
+    names, stats = _past_numbers(kind, _past_changed_at(kind))
+    if stat not in stats:
+        return None
+    rows = stats[stat]
+    return {"names": {id: names[id] for id in rows}, "rows": rows}
+
+
+def graph_choices(kind):
+    """What there is to choose from: the `seasons` that are saved, newest first, so that no graph has to wait for one,
+    and the names of the stats with a `history` of this season's "games", and of the "seasons"."""
+    changed_at = _past_changed_at(kind)
+    return {
+        "seasons": [Season.default, *_past_seasons(kind, changed_at)],
+        "history": {"games": _game_stats_of(kind), "seasons": tuple(_past_numbers(kind, changed_at)[1])},
+    }
+
+
+def _past_changed_at(kind):
+    """When the saved copies of the past seasons changed. What is worked out from them is kept until this differs."""
+    return tuple(
+        file.stat().st_mtime_ns
+        for season in _seasons(FIRST_SEASONS[kind])[1:]
+        for name in (*_saved_averages(kind, season), _season_copy(DETAILS[kind][0], season))
+        if (file := SAVED_STATS / f"{name}.json").exists()
+    )
+
+
+@lru_cache(GRAPHS_IN_MEMORY)
+def _past_seasons(kind, changed_at):
+    """The past seasons whose averages are saved, newest first."""
+    return [season for season in _seasons(FIRST_SEASONS[kind])[1:] if all(map(_saved, _saved_averages(kind, season)))]
+
+
+@lru_cache(GRAPHS_IN_MEMORY)
+def _past_numbers(kind, changed_at):
+    """Every name in the past seasons, as {id: name}, and every stat, as {stat: {id: values}}.
+
+    """
+    names, stats = {}, {}
+    # Back to the first gap in what is saved, because a career with a hole in it would look wrong.
+    every, saved = _seasons(FIRST_SEASONS[kind])[1:], _past_seasons(kind, changed_at)
+    for season in reversed(list(takewhile(lambda season: season in saved, every))):
+        numbers, _ = graph_numbers(kind, season)
+        for id, name, _, _, *values in numbers["rows"]:
+            names[str(id)] = name
+            for stat, value in zip(numbers["stats"], values):
+                if value is not None:
+                    stats.setdefault(stat, {}).setdefault(str(id), []).extend((int(season[:4]), value))
+    return names, stats
 
 
 def _player(id, name, number):

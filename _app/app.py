@@ -7,9 +7,9 @@ from threading import Thread
 from flask import Flask, abort, render_template, request
 from werkzeug.serving import is_running_from_reloader
 
+import graphs
 import nba_data
 import online_copy
-import team_graphs
 
 PORT = 8230
 
@@ -111,18 +111,43 @@ def all_team_stats():
 
 
 @app.route("/graphs")
-def graphs():
-    return render_template("graphs.html", season=nba_data.Season.default, groups=team_graphs.GROUPS)
+def player_graphs():
+    return graphs_page("players")
 
 
-@app.route("/graphs/<name>")
-def graph(name):
-    if name not in team_graphs.GRAPHS:
-        abort(404)
-    teams, status = nba_data.team_numbers()
+@app.route("/graphs/teams")
+def team_graphs():
+    return graphs_page("teams")
+
+
+def graphs_page(kind):
+    # The choices are in what follows the ? in the address, which static/graphs.js reads.
     return render_template(
-        "graph.html", name=name, graphs=team_graphs.GRAPHS, graph=team_graphs.draw(name, teams), status=status
+        "graphs.html",
+        kind=kind,
+        views=graphs.VIEWS,
+        stats=graphs.stats_of(kind),
+        groups=graphs.GROUPS[kind],
+        for_script=graphs.for_script(kind),
+        status=nba_data.graph_status(kind),
+        **nba_data.graph_choices(kind),
     )
+
+
+@app.route("/graphs/<any(players, teams):kind>/<season>.json")
+def graph_numbers(kind, season):
+    page = nba_data.graph_numbers(kind, season)
+    if not page:
+        abort(404)
+    return page[0]
+
+
+@app.route("/graphs/<any(players, teams):kind>/<any(games, seasons):span>/<stat>.json")
+def graph_history(kind, span, stat):
+    numbers = (nba_data.graph_games if span == "games" else nba_data.graph_seasons)(kind, stat)
+    if not numbers:
+        abort(404)
+    return numbers
 
 
 @app.route("/rankings/<any(players, teams):kind>/<season>/<path:stat>")  # A path, because of the slash in "+/-".
