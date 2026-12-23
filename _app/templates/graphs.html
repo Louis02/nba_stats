@@ -36,15 +36,15 @@
   {% call choice("x", "Across", "map") %}{{ stat_options() }}{% endcall %}
   {% call choice("stat", "Stat", "rank time") %}{{ stat_options() }}{% endcall %}
   {% call choice("span", "When", "time") %}
-    <option value="games">This season, by game</option>
+    <option value="games">This season</option>
     <option value="seasons">Every season</option>
     {% if kind == "players" %}<option value="career">Careers, lined up</option>{% endif %}
   {% endcall %}
   {% call choice("smooth", "Each point is", "time-games") %}
     <option value="1">One game</option>
-    <option value="5">Average of 5 games</option>
-    <option value="10">Average of 10 games</option>
-    <option value="season">Season average so far</option>
+    <option value="5">5-game average</option>
+    <option value="10">10-game average</option>
+    <option value="season">Season so far</option>
   {% endcall %}
   {% call choice("season", "Season", "map rank duel") %}
     {% for season in seasons %}<option value="{{ url_for('graph_numbers', kind=kind, season=season) }}" data-season="{{ season }}">{{ season }}</option>{% endfor %}

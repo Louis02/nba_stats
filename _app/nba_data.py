@@ -1822,7 +1822,13 @@ def _player_graph_numbers(season):
     games = {}
     if not now and season >= FIRST_TABLE and _saved(_season_copy("games", season)):
         games, _ = _games(season)
-    players, contracts, lately = (_players()[0], _contracts(), _lately()) if now else ({}, {}, {})
+    players, contracts, lately = {}, {}, {}
+    if now:
+        contracts = _contracts()
+        try:
+            players, lately = _players()[0], _lately()
+        except StatsUnavailable:
+            pass  # The graphs do without them.
 
     rows = []
     for row in averages:
@@ -2029,9 +2035,9 @@ def _game_stats_of(kind):
 def graph_games(kind, stat):
     """Return one stat of every player or team in each game this season, for the graphs.
 
-    `teams` is {id: name}. `games` has each game's date, teams (home first) and scores. `rows` is {id: values}, a flat list with for each game
-    twice its place in `games`, plus one for the away team, and the value, and if `weighted` how much it counts in an
-    average over several games. Returns None if there is no such stat.
+    `teams` is {id: name}. `games` has each game's date, teams (home first) and scores. `rows` is {id: values}, a flat
+    list with for each game twice its place in `games`, plus one for the away team, and the value, and if `weighted`
+    how much it counts in an average over several games. Returns None if there is no such stat.
     """
     if stat not in _game_stats_of(kind):
         return None
@@ -2104,9 +2110,7 @@ def _past_seasons(kind, changed_at):
 
 @lru_cache(GRAPHS_IN_MEMORY)
 def _past_numbers(kind, changed_at):
-    """Every name in the past seasons, as {id: name}, and every stat, as {stat: {id: values}}.
-
-    """
+    """Every name in the past seasons, as {id: name}, and every stat, as {stat: {id: values}}."""
     names, stats = {}, {}
     # Back to the first gap in what is saved, because a career with a hole in it would look wrong.
     every, saved = _seasons(FIRST_SEASONS[kind])[1:], _past_seasons(kind, changed_at)

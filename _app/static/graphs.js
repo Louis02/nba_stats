@@ -19,6 +19,7 @@ const picked = document.getElementById("graph-picked");
 const views = document.getElementById("graph-views");
 
 const MOST_PICKS = 3;  // As many as there are colors that everyone can tell apart (--pick-1 and so on).
+const TREND_FROM = 3;  // Fewer points don't have a trend.
 const BARS_AT_ONCE = kind === "players" ? 25 : 30;
 const DAY = 24 * 60 * 60 * 1000;
 const NO_RECORD = "–";
@@ -164,15 +165,18 @@ function choose(changes, { replace = false } = {}) {
 const usedIn = (name) => name === "view" || { map: ["x", "y"], rank: ["stat"], time: chosen.span === "games" ? ["stat", "span", "smooth"] : ["stat", "span"], duel: [] }[chosen.view].includes(name);
 
 // Who is pointed out. Each keeps the place, and so the color, it was given: "201939,,1630595" has the first and third.
-const picks = () => chosen.picks.split(",").map((id, place) => ({ id, place })).filter(({ id }) => id);
+// Without any choice yet, some graphs suggest a few. NOBODY means that everyone was removed, so not to do that.
+const NOBODY = "none";
+const picks = () => (chosen.picks === NOBODY ? [] : chosen.picks.split(",").map((id, place) => ({ id, place })).filter(({ id }) => id));
 const colorOf = (place) => `var(--pick-${place + 1})`;
 
-function pick(id) {
-  const places = Array.from({ length: MOST_PICKS }, (_, place) => chosen.picks.split(",")[place] ?? "");
+// Adds someone to those pointed out, or removes them. `from` can be the ones a graph suggested.
+function pick(id, from = picks()) {
+  const places = Array.from({ length: MOST_PICKS }, (_, place) => from.find((one) => one.place === place)?.id ?? "");
   const at = places.indexOf(id);
   if (at >= 0) places[at] = "";
   else places[places.includes("") ? places.indexOf("") : MOST_PICKS - 1] = id;
-  choose({ picks: places.join(",").replace(/,+$/, "") }, { replace: true });
+  choose({ picks: places.join(",").replace(/,+$/, "") || NOBODY }, { replace: true });
 }
 
 // --- Drawing
@@ -188,7 +192,7 @@ async function draw() {
     const drawn = await VIEWS[chosen.view]();
     if (turn !== drawing) return;
     const ready = Object.values(READY_MADE).find((graph) =>
-      graph.view === chosen.view && ["x", "y", "stat", "span"].every((name) => !graph[name] || graph[name] === chosen[name]));
+      GRAPH_CHOICES.every((name) => !graph[name] || !usedIn(name) || graph[name] === chosen[name]));
     title.textContent = ready?.title ?? drawn.title;
     note.textContent = [ready?.note, drawn.note].filter(Boolean).join(" ");
     drawn.draw(ready);
@@ -208,6 +212,10 @@ async function draw() {
 
 function empty(text, ...more) {
   canvas.replaceChildren(make("p", { class: "graph-empty" }, text), ...more);
+}
+
+function nobodyPicked(to) {
+  empty(`Nobody picked. Search above for ${kind} to ${to}.`, make("button", { type: "button", class: "graph-button", onclick: () => choose({ picks: "" }) }, `Show the best ${kind}`));
 }
 
 // Says why a graph can't be shown, if one of its stats has no numbers in the season.
@@ -264,7 +272,7 @@ async function drawMap() {
 
   return {
     title: `${STATS[y].label} vs. ${STATS[x].label.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())}`,
-    note: rows.length ? `${linkBetween(shown, x, y)} Dashed lines are the average. ${matchMedia("(hover: none)").matches ? "Tap" : "Click"} a ${ONE} for more.` : "",
+    note: rows.length ? `${linkBetween(shown, x, y)} ${shown.length >= TREND_FROM ? "The solid line is the trend, dashed lines are the average." : "Dashed lines are the average."} ${matchMedia("(hover: none)").matches ? "Tap" : "Click"} a ${ONE} for more.` : "",
     numbers: () => ({
       head: [...WHO, STATS[y].label, STATS[x].label],
       rows: rows.toSorted((a, b) => (STATS[y].less_is_better ? 1 : -1) * (a[y] - b[y])).map((row) => [...who(row), show(row[y], y), show(row[x], x)]),
@@ -301,6 +309,7 @@ async function drawMap() {
         const middle = [placeX(average(shown.map((row) => row[x]))), placeY(average(shown.map((row) => row[y])))];
         svg.append(make("line", { class: "graph-average", x1: middle[0], x2: middle[0], y1: area.top, y2: area.bottom }),
           make("line", { class: "graph-average", x1: area.left, x2: area.right, y1: middle[1], y2: middle[1] }));
+        svg.append(...trendLine(shown.map((row) => ({ x: placeX(row[x]), y: placeY(row[y]) })), area));
       }
       // On a phone two long ones don't fit next to each other, so the right one goes a line further in.
       const corners = (ready?.corners ?? []).map((text, i, all) => {
@@ -378,12 +387,31 @@ function drawPlayers(svg, points, area, phone, corners) {
   }
 }
 
+// The straight line that fits points best: how steep it is, its height at an x, and how closely the points follow it,
+// from -1 (exactly, downwards) through 0 (not at all) to 1.
+function trend(points) {
+  const [middleX, middleY] = ["x", "y"].map((side) => average(points.map((point) => point[side])));
+  const sum = (value) => points.reduce((total, { x, y }) => total + value(x - middleX, y - middleY), 0);
+  const [both, wide, high] = [sum((x, y) => x * y), sum((x) => x * x), sum((_, y) => y * y)];
+  const steep = both / wide;
+  return { steep, at: (x) => middleY + steep * (x - middleX), link: both / Math.sqrt(wide * high) };
+}
+
+// The trend of points on the graph, drawn from the first to the last as far as it stays inside.
+function trendLine(points, area, color) {
+  if (points.length < TREND_FROM) return [];
+  const { steep, at } = trend(points);
+  if (!Number.isFinite(steep)) return [];
+  const edges = steep ? [area.top, area.bottom].map((y) => points[0].x + (y - at(points[0].x)) / steep) : [-Infinity, Infinity];
+  const all = points.map((point) => point.x);
+  const [from, to] = [Math.max(Math.min(...all), Math.min(...edges)), Math.min(Math.max(...all), Math.max(...edges))];
+  return [make("line", { class: `graph-trend${color ? " graph-trend-own" : ""}`, x1: from, x2: to, y1: at(from), y2: at(to), style: color && `stroke: ${color}` })];
+}
+
 // In words, how much two stats go together.
 function linkBetween(rows, x, y) {
   if (rows.length < 10) return "";
-  const [middleX, middleY] = [x, y].map((stat) => average(rows.map((row) => row[stat])));
-  const sum = (value) => rows.reduce((total, row) => total + value(row[x] - middleX, row[y] - middleY), 0);
-  const link = sum((a, b) => a * b) / Math.sqrt(sum((a) => a * a) * sum((_, b) => b * b));
+  const { link } = trend(rows.map((row) => ({ x: row[x], y: row[y] })));
   if (!(Math.abs(link) >= 0.3)) return "These two have little to do with each other.";
   const up = link > 0 === (Boolean(STATS[x].less_is_better) === Boolean(STATS[y].less_is_better));
   return `Further right ${Math.abs(link) >= 0.7 ? "nearly always" : "often"} means further ${up ? "up" : "down"}.`;
@@ -504,7 +532,7 @@ async function drawTime() {
   const [past, now] = await Promise.all([load(file), table(THIS_SEASON)]);
   for (const [id, name] of Object.entries(past.names ?? {})) if (!names.has(id)) names.set(id, name);
   const chosenOnes = picks();
-  const suggested = !chosenOnes.length;
+  const suggested = !chosen.picks;
   const wanted = suggested ? best(stat, now, MOST_PICKS).map((id, place) => ({ id, place })) : chosenOnes;
   const lineOf = span === "games" ? (id) => gamesLine(past, id) : (id) => seasonsLine(past, now, id, stat, span);
   const lines = wanted.map(({ id, place }) => ({ id, name: names.get(id) ?? "?", color: colorOf(place), points: lineOf(id) }));
@@ -513,26 +541,27 @@ async function drawTime() {
   // For teams, everyone else goes behind them in grey, to compare with.
   const others = kind === "teams"
     ? now.rows.filter((row) => !wanted.some(({ id }) => id === row.id)).map((row) => ({ points: lineOf(row.id) })) : [];
-  showPicked(wanted, suggested);
+  showPicked(wanted);
 
   const firstYear = Math.min(...Object.values(past.rows).map((values) => values[0]));
   const beforeThat = shown.filter((line) => past.rows[line.id]?.[0] === firstYear).map((line) => line.name);
   return {
     title: `${label} over time`,
     note: [
-      suggested && `Showing the top ${shown.length} this season. Search above to follow anyone else.`,
+      suggested && `Showing the top ${shown.length} this season. Remove any with ✕, or search above to follow someone else.`,
+      shown.some((line) => line.points.length >= TREND_FROM) && "Dotted lines are the trend.",
       span !== "games" && kind === "players" && `Goes back to ${seasonName(firstYear)}.`,
       span === "career" && beforeThat.length && `${beforeThat.join(" and ")} may have played before that, so may start too late here.`,
       without.length && `No numbers here for ${without.join(" and ")}.`,
     ].filter(Boolean).join(" "),
-    numbers: () => {
+    numbers: shown.length && (() => {
       const moments = [...new Set(shown.flatMap((line) => line.points.map((point) => point.x)))].sort((a, b) => b - a);
       return {
         head: [span === "games" ? "Date" : "Season", ...shown.map((line) => line.name)],
         rows: moments.map((x) => [timeName(x, span), ...shown.map((line) => show(line.points.find((point) => point.x === x)?.y, stat))]),
       };
-    },
-    draw: () => (shown.length ? drawLines(shown, others, stat, span) : empty("No games to show yet for these picks.")),
+    }),
+    draw: () => (shown.length ? drawLines(shown, others, stat, span) : chosen.picks === NOBODY ? nobodyPicked("follow") : empty("No games to show yet for these picks.")),
   };
 }
 
@@ -604,6 +633,7 @@ function drawLines(lines, others, stat, span) {
     `${i && (span !== "seasons" || point.x - points[i - 1].x === 1) ? "L" : "M"}${placeX(point.x).toFixed(1)} ${placeY(point.y).toFixed(1)}`).join("");
   for (const line of others) svg.append(make("path", { class: "graph-line graph-line-other", d: path(line.points) }));
   for (const line of lines) {
+    svg.append(...trendLine(line.points.map((point) => ({ x: placeX(point.x), y: placeY(point.y) })), area, line.color));
     svg.append(make("path", { class: "graph-line", d: path(line.points), style: `stroke: ${line.color}` }));
     const alone = line.points.filter((point, i) => span === "seasons" && line.points[i - 1]?.x !== point.x - 1 && line.points[i + 1]?.x !== point.x + 1);
     for (const point of [...alone, line.points.at(-1)]) svg.append(make("circle", { class: "graph-end", cx: placeX(point.x), cy: placeY(point.y), r: 4.5, style: `fill: ${line.color}` }));
@@ -657,10 +687,10 @@ async function drawDuel() {
   const season = await table(chosen.season);
   const chosenOnes = picks();
   const lead = kind === "players" ? "game_score" : "net";
-  const suggested = !chosenOnes.length;
+  const suggested = !chosen.picks;
   const leader = season.stats.includes(lead) ? lead : "points";
   const wanted = suggested ? best(leader, season, 2).map((id, place) => ({ id, place })) : chosenOnes;
-  showPicked(wanted, suggested);
+  showPicked(wanted);
   const sides = wanted.map((pick) => ({ ...pick, row: season.rows.find((row) => row.id === pick.id) })).filter(({ row }) => row);
   const without = wanted.filter(({ id }) => !sides.some((side) => side.id === id)).map(({ id }) => names.get(id) ?? "?");
   const stats = DUEL_STATS.filter((stat) => season.stats.includes(stat));
@@ -674,15 +704,16 @@ async function drawDuel() {
     title: sides.map(({ row }) => row.name).join(" vs. ") || "Side by side",
     note: [
       sides.length && `The further right a dot is, the more ${kind} it beats in ${season.season}.`,
-      suggested && `These are the best two by ${STATS[leader].label}. Search above for anyone else.`,
+      suggested && `These are the best two by ${STATS[leader].label}. Remove any with ✕, or search above for someone else.`,
       without.length && `${without.join(" and ")} didn't play in ${season.season}.`,
     ].filter(Boolean).join(" "),
-    numbers: () => ({
+    numbers: sides.length && (() => ({
       head: ["Stat", ...sides.map(({ row }) => row.name)],
       rows: stats.map((stat) => [STATS[stat].label, ...sides.map(({ row }) => show(row[stat], stat))]),
-    }),
+    })),
     draw() {
-      if (!sides.length) return empty(season.rows.length ? `Search above for ${kind} to compare.` : "The graphs appear once the season's first games have been played.");
+      if (chosen.picks === NOBODY) return nobodyPicked("compare");
+      if (!sides.length) return empty(season.rows.length ? `Nobody you picked played in ${season.season}.` : "The graphs appear once the season's first games have been played.");
       canvas.replaceChildren(make("div", { class: "graph-duel" }, ...stats.map((stat) => {
         const known = sides.filter(({ row }) => row[stat] !== null);
         const values = known.map(({ row }) => row[stat]);
@@ -746,10 +777,11 @@ function showChoices() {
   }).catch(() => {});  // The graph itself says so.
 }
 
-function showPicked(wanted, suggested = false) {
+function showPicked(wanted) {
+  const button = (text, onclick, ...before) => make("button", { type: "button", class: "graph-pick", onclick }, ...before, text);
   picked.replaceChildren(...wanted.map(({ id, place }) =>
-    make("button", { type: "button", class: `graph-pick${suggested ? " graph-pick-suggested" : ""}`, onclick: suggested ? undefined : () => pick(id), "aria-label": suggested ? undefined : `Stop pointing out ${names.get(id) ?? ""}` },
-      make("i", { style: `background: ${colorOf(place)}` }), names.get(id) ?? "…", !suggested && " ✕")));
+    button(`${names.get(id) ?? "…"} ✕`, () => pick(id, wanted), make("i", { style: `background: ${colorOf(place)}` }))),
+    ...(wanted.length > 1 ? [button("Remove all", () => choose({ picks: NOBODY }, { replace: true }))] : []));
 }
 
 form.addEventListener("change", (event) => {
@@ -768,6 +800,7 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   barsShown = BARS_AT_ONCE;
   const { view, graph } = Object.fromEntries(new URLSearchParams(link.search));
+  if (chosen.picks === NOBODY) chosen.picks = "";  // Another graph can suggest some again.
   if (view) {
     // Keeps the stat that was being looked at.
     const stat = chosen.view === "map" ? chosen.y : chosen.stat;
