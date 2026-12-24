@@ -12,7 +12,7 @@ const ONE = kind === "players" ? "player" : "team";
 
 const form = document.getElementById("graph-choices");
 const section = document.getElementById("graph");
-const [title, note, canvas, numbers] = section.children;
+const [title, note, canvas, numbers, explore] = section.children;
 const search = document.getElementById("graph-search");
 const found = document.getElementById("graph-found");
 const picked = document.getElementById("graph-picked");
@@ -20,6 +20,8 @@ const views = document.getElementById("graph-views");
 
 const MOST_PICKS = 3;  // As many as there are colors that everyone can tell apart (--pick-1 and so on).
 const TREND_FROM = 3;  // Fewer points don't have a trend.
+const LINK_FROM = 10;  // With fewer, two stats go together by chance too easily to say something about it.
+const MATCHES = 5;
 const BARS_AT_ONCE = kind === "players" ? 25 : 30;
 const DAY = 24 * 60 * 60 * 1000;
 const NO_RECORD = "–";
@@ -28,7 +30,7 @@ const THIS_SEASON = form.season.options[0].dataset.season;
 // What is chosen when nothing else is. The graph itself is the first ready-made one.
 const DEFAULTS = {
   view: "map", x: "", y: "", stat: "points", span: "games", smooth: "10", season: THIS_SEASON,
-  who: "", position: "", team: "", order: "best", picks: "",
+  who: "", position: "", team: "", order: "best", from: "", to: "", picks: "",
 };
 const FIRST = READY_MADE[facts.first];
 const GRAPH_CHOICES = ["view", "x", "y", "stat", "span", "smooth"];  // What a ready-made graph can decide.
@@ -154,12 +156,17 @@ function readAddress() {
 
 function choose(changes, { replace = false } = {}) {
   Object.assign(chosen, changes);
+  history[replace ? "replaceState" : "pushState"](null, "", addressWith());
+  draw();
+}
+
+// The address of the graph as it is now, but for these changes.
+function addressWith(changes = {}) {
   const address = new URLSearchParams();
-  for (const [name, value] of Object.entries(chosen)) {
+  for (const [name, value] of Object.entries({ ...chosen, ...changes })) {
     if (GRAPH_CHOICES.includes(name) ? usedIn(name) : value !== DEFAULTS[name]) address.set(name, value);
   }
-  history[replace ? "replaceState" : "pushState"](null, "", `?${address}`);
-  draw();
+  return `?${address}`;
 }
 
 const usedIn = (name) => name === "view" || { map: ["x", "y"], rank: ["stat"], time: chosen.span === "games" ? ["stat", "span", "smooth"] : ["stat", "span"], duel: [] }[chosen.view].includes(name);
@@ -197,14 +204,17 @@ async function draw() {
     note.textContent = [ready?.note, drawn.note].filter(Boolean).join(" ");
     drawn.draw(ready);
     showNumbers = drawn.numbers;
+    findMatches = drawn.matches;
     fillNumbers();
+    fillMatches();
   } catch (error) {
     if (turn !== drawing) return;
     console.error(error);
     title.textContent = "Couldn't get the numbers";
     note.textContent = "";
-    showNumbers = null;
+    showNumbers = findMatches = null;
     fillNumbers();
+    fillMatches();
     canvas.replaceChildren(make("button", { type: "button", class: "graph-button", onclick: draw }, "Try again"));
   }
   section.classList.remove("graph-loading");
@@ -277,6 +287,7 @@ async function drawMap() {
       head: [...WHO, STATS[y].label, STATS[x].label],
       rows: rows.toSorted((a, b) => (STATS[y].less_is_better ? 1 : -1) * (a[y] - b[y])).map((row) => [...who(row), show(row[y], y), show(row[x], x)]),
     }),
+    matches: () => bestMatches(y, season),
     draw(ready) {
       if (!rows.length) return empty("Nobody fits these choices. Try a different \"Who\", position or team.");
       const { width, height } = svgSize();
@@ -408,13 +419,45 @@ function trendLine(points, area, color) {
   return [make("line", { class: `graph-trend${color ? " graph-trend-own" : ""}`, x1: from, x2: to, y1: at(from), y2: at(to), style: color && `stroke: ${color}` })];
 }
 
-// In words, how much two stats go together.
+// How closely points follow their trend: from 1 (exactly, upwards) through 0 (not at all) to -1 (exactly, downwards).
+// Null if they have no trend.
+function correlation(points) {
+  const link = points.length < TREND_FROM ? NaN : trend(points).link;
+  return Number.isFinite(link) ? Number(link.toFixed(2)) : null;
+}
+
+const linkOf = (rows, x, y) => correlation(rows.map((row) => ({ x: row[x], y: row[y] })));
+
+// How much two stats go together, as a number and in words. It is about the numbers themselves, whichever is better.
 function linkBetween(rows, x, y) {
-  if (rows.length < 10) return "";
-  const { link } = trend(rows.map((row) => ({ x: row[x], y: row[y] })));
-  if (!(Math.abs(link) >= 0.3)) return "These two have little to do with each other.";
-  const up = link > 0 === (Boolean(STATS[x].less_is_better) === Boolean(STATS[y].less_is_better));
-  return `Further right ${Math.abs(link) >= 0.7 ? "nearly always" : "often"} means further ${up ? "up" : "down"}.`;
+  const link = linkOf(rows, x, y);
+  if (link === null) return "";
+  const number = `Correlation: ${link.toFixed(2)} (1 is a perfect link, 0 is none, -1 is a perfect opposite).`;
+  if (rows.length < LINK_FROM) return number;
+  if (Math.abs(link) < 0.3) return `${number} These two have little to do with each other.`;
+  const much = Math.abs(link) >= 0.7 ? "nearly always" : "often";
+  // Better is always to the right and up, which turns the line around if less is better for one of the two.
+  const turned = [x, y].filter((stat) => STATS[stat].less_is_better);
+  return [
+    number,
+    link > 0 ? `When one is higher, the other ${much} is too.` : `When one is higher, the other is ${much} lower.`,
+    turned.length === 1 && `The line goes ${link > 0 ? "down" : "up"} because less is better for "${STATS[turned[0]].label}", so its numbers run backwards.`,
+  ].filter(Boolean).join(" ");
+}
+
+// Which stats go together with this one the most, and which go against it the most, among those the graph would show.
+function bestMatches(y, season) {
+  const all = season.stats.filter((x) => x !== y && STATS[x]).map((x) => ({ x, rows: rowsFor([x, y], season) }))
+    .filter(({ rows }) => rows.length >= LINK_FROM)
+    .map(({ x, rows }) => ({ x, link: linkOf(rows, x, y) })).filter(({ link }) => link !== null)
+    .sort((a, b) => b.link - a.link);
+  return { highest: all.slice(0, MATCHES), lowest: all.slice(MATCHES).slice(-MATCHES).reverse() };
+}
+
+// How steadily each line goes up or down, as a number.
+function steadiness(lines) {
+  const links = lines.map((line) => [shortName(line), correlation(line.points)]).filter(([, link]) => link !== null);
+  return links.length && `Correlation: ${links.map(([name, link]) => `${name} ${link.toFixed(2)}`).join(", ")} (1 is steadily up, 0 is neither, -1 is steadily down).`;
 }
 
 // Shows the nearest one's numbers while pointing, and keeps them open, with what else there is to do, after a click.
@@ -535,12 +578,13 @@ async function drawTime() {
   const suggested = !chosen.picks;
   const wanted = suggested ? best(stat, now, MOST_PICKS).map((id, place) => ({ id, place })) : chosenOnes;
   const lineOf = span === "games" ? (id) => gamesLine(past, id) : (id) => seasonsLine(past, now, id, stat, span);
-  const lines = wanted.map(({ id, place }) => ({ id, name: names.get(id) ?? "?", color: colorOf(place), points: lineOf(id) }));
+  const whole = wanted.map(({ id, place }) => ({ id, name: names.get(id) ?? "?", color: colorOf(place), points: lineOf(id) }));
+  const lines = whole.map((line) => ({ ...line, points: cut(line.points, span) }));
   const shown = lines.filter((line) => line.points.length);
   const without = lines.filter((line) => !line.points.length).map((line) => line.name);
   // For teams, everyone else goes behind them in grey, to compare with.
   const others = kind === "teams"
-    ? now.rows.filter((row) => !wanted.some(({ id }) => id === row.id)).map((row) => ({ points: lineOf(row.id) })) : [];
+    ? now.rows.filter((row) => !wanted.some(({ id }) => id === row.id)).map((row) => ({ points: cut(lineOf(row.id), span) })) : [];
   showPicked(wanted);
 
   const firstYear = Math.min(...Object.values(past.rows).map((values) => values[0]));
@@ -550,6 +594,7 @@ async function drawTime() {
     note: [
       suggested && `Showing the top ${shown.length} this season. Remove any with ✕, or search above to follow someone else.`,
       shown.some((line) => line.points.length >= TREND_FROM) && "Dotted lines are the trend.",
+      steadiness(shown),
       span !== "games" && kind === "players" && `Goes back to ${seasonName(firstYear)}.`,
       span === "career" && beforeThat.length && `${beforeThat.join(" and ")} may have played before that, so may start too late here.`,
       without.length && `No numbers here for ${without.join(" and ")}.`,
@@ -561,8 +606,28 @@ async function drawTime() {
         rows: moments.map((x) => [timeName(x, span), ...shown.map((line) => show(line.points.find((point) => point.x === x)?.y, stat))]),
       };
     }),
-    draw: () => (shown.length ? drawLines(shown, others, stat, span) : chosen.picks === NOBODY ? nobodyPicked("follow") : empty("No games to show yet for these picks.")),
+    draw() {
+      showRange(whole, span);
+      if (shown.length) drawLines(shown, others, stat, span);
+      else if (chosen.picks === NOBODY) nobodyPicked("follow");
+      else empty(chosen.from || chosen.to ? "No numbers for these picks in that time. Try another \"From\" or \"To\"." : "No games to show yet for these picks.");
+    },
   };
+}
+
+// "From" and "To" cut the time off at a month of this season, such as 202611, at a season, or at a year of a career.
+const partOf = (x, span) => (span === "games" ? new Date(x).getUTCFullYear() * 100 + new Date(x).getUTCMonth() + 1 : x);
+const partName = (part, span) => (span === "games" ? new Date(Date.UTC(Math.floor(part / 100), part % 100 - 1)).toLocaleDateString("en-US", { month: "long", timeZone: "UTC" }) : timeName(part, span));
+const isIn = (part) => part >= (Number(chosen.from) || -Infinity) && part <= (Number(chosen.to) || Infinity);
+const cut = (points, span) => points.filter((point) => isIn(partOf(point.x, span)));
+
+function showRange(lines, span) {
+  const parts = [...new Set([...lines.flatMap((line) => line.points.map((point) => partOf(point.x, span))), Number(chosen.from), Number(chosen.to)])]
+    .filter(Boolean).sort((a, b) => a - b);
+  for (const [select, whole, fits] of [[form.from, "Start", (part) => part <= (Number(chosen.to) || Infinity)], [form.to, "End", (part) => part >= Number(chosen.from)]]) {
+    select.replaceChildren(new Option(whole, ""), ...parts.filter(fits).map((part) => new Option(partName(part, span), part)));
+    select.value = chosen[select.name];
+  }
 }
 
 // A line's points: {x: day, y: value, about: what to say about it}. Each is an average over the last games, in which
@@ -743,6 +808,24 @@ function fillNumbers() {
 }
 numbers.addEventListener("toggle", fillNumbers);
 
+// --- Which stats to put against the one that goes up, for whoever wants to explore
+
+let findMatches;
+
+function fillMatches() {
+  explore.hidden = !findMatches;
+  if (!findMatches) return;
+  explore.firstElementChild.textContent = `What goes with "${STATS[chosen.y].label}"?`;
+  if (!explore.open) return;
+  const { highest, lowest } = findMatches();
+  const list = (heading, found) => make("div", {}, make("h3", {}, heading), ...found.map(({ x, link }) =>
+    make("a", { href: addressWith({ x }), "aria-current": x === chosen.x && "true" }, STATS[x].label, make("b", {}, link.toFixed(2)))));
+  explore.lastElementChild.replaceChildren(...(highest.length
+    ? [list("Highest correlation", highest), lowest.length && list("Lowest correlation", lowest)].filter(Boolean)
+    : [make("p", {}, `Too few ${kind} fit these choices to compare.`)]));
+}
+explore.addEventListener("toggle", fillMatches);
+
 // --- The choices above the graph
 
 function showChoices() {
@@ -789,6 +872,7 @@ form.addEventListener("change", (event) => {
   barsShown = BARS_AT_ONCE;
   const changes = { [name]: name === "season" ? selectedOptions[0].dataset.season : value };
   if (name === "season") Object.assign(changes, { position: "", team: "" });  // Those can differ by season.
+  if (name === "span") Object.assign(changes, { from: "", to: "" });  // Those are months, seasons or years of a career.
   choose(changes);
 });
 form.addEventListener("submit", (event) => event.preventDefault());
@@ -799,15 +883,18 @@ document.addEventListener("click", (event) => {
   if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
   event.preventDefault();
   barsShown = BARS_AT_ONCE;
-  const { view, graph } = Object.fromEntries(new URLSearchParams(link.search));
+  const { view, graph, x } = Object.fromEntries(new URLSearchParams(link.search));
   if (chosen.picks === NOBODY) chosen.picks = "";  // Another graph can suggest some again.
-  if (view) {
+  if (x) {
+    choose({ x });
+    section.scrollIntoView({ block: "start", behavior: "smooth" });
+  } else if (view) {
     // Keeps the stat that was being looked at.
     const stat = chosen.view === "map" ? chosen.y : chosen.stat;
     choose({ view, stat: view === "time" && !historyFile(stat, chosen.span) ? "points" : stat, ...(chosen.x && chosen.y ? {} : { x: FIRST.x, y: FIRST.y }) });
   } else {
     const changes = Object.fromEntries(GRAPH_CHOICES.filter((name) => READY_MADE[graph][name]).map((name) => [name, READY_MADE[graph][name]]));
-    choose({ ...changes, order: "best" });
+    choose({ ...changes, order: "best", from: "", to: "" });
     section.scrollIntoView({ block: "start", behavior: "smooth" });
   }
 });

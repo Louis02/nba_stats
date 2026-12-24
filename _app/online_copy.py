@@ -25,6 +25,7 @@ FOLDER = nba_data.SAVED_STATS.parent / "online_copy"
 FIRST_COPY_AFTER_SECONDS = 60  # Leaves time to get the latest stats first.
 COPY_EVERY_SECONDS = 15 * 60
 CODE = "_app"  # Where the code and saved stats are, in the copy.
+GIT_GIVES_UP_AFTER_SECONDS = 10 * 60  # A connection that was lost can otherwise keep an upload waiting forever.
 MAC_COPY, SCORES_COPY = "Newest stats", "Newest scores"  # How each kind of upload is labelled.
 # GitHub leaves the scores alone for this long after the Mac's upload, since the Mac renews them itself.
 MAC_COPY_FRESH_SECONDS = 2 * COPY_EVERY_SECONDS
@@ -156,7 +157,8 @@ def _write(file, content):
 
 
 def _git(folder, *command):
-    return subprocess.run(["git", "-C", folder, *command], check=True, capture_output=True, text=True).stdout
+    return subprocess.run(["git", "-C", folder, *command], check=True, capture_output=True, text=True,
+                          timeout=GIT_GIVES_UP_AFTER_SECONDS).stdout
 
 
 def upload(folder, label):

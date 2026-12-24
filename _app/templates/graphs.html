@@ -46,6 +46,8 @@
     <option value="10">10-game average</option>
     <option value="season">Season so far</option>
   {% endcall %}
+  {% call choice("from", "From", "time") %}<option value="">Start</option>{% endcall %}
+  {% call choice("to", "To", "time") %}<option value="">End</option>{% endcall %}
   {% call choice("season", "Season", "map rank duel") %}
     {% for season in seasons %}<option value="{{ url_for('graph_numbers', kind=kind, season=season) }}" data-season="{{ season }}">{{ season }}</option>{% endfor %}
   {% endcall %}
@@ -82,6 +84,7 @@
   <p class="section-note"></p>
   <div class="graph-canvas"></div>
   <details class="graph-table"><summary>See the numbers</summary><div class="seasons"></div></details>
+  <details class="graph-table" hidden><summary></summary><div class="graph-matches"></div></details>
 </section>
 
 <h2 class="graph-ideas">Ready-made graphs</h2>
