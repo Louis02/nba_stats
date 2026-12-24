@@ -12,7 +12,7 @@ const ONE = kind === "players" ? "player" : "team";
 
 const form = document.getElementById("graph-choices");
 const section = document.getElementById("graph");
-const [title, note, canvas, numbers, explore] = section.children;
+const [title, note, canvas, meanings, numbers, explore] = section.children;
 const search = document.getElementById("graph-search");
 const found = document.getElementById("graph-found");
 const picked = document.getElementById("graph-picked");
@@ -58,6 +58,11 @@ function show(value, stat, { signed = STATS[stat].signed } = {}) {
 }
 
 const about = (stat) => STATS[stat].about ?? STATS[stat].label;
+// A stat's description, if it says more than its name does.
+const meaning = (stat) => {
+  const text = about(stat).replace(`${STATS[stat].label}: `, "");
+  return [STATS[stat].label, `${STATS[stat].label} per game`].includes(text) ? "" : text[0].toUpperCase() + text.slice(1);
+};
 const axisName = (stat, phone) => `${phone ? STATS[stat].label : about(stat)}${STATS[stat].less_is_better ? " (less is better)" : ""}`;
 const average = (values) => values.reduce((sum, value) => sum + value, 0) / values.length;
 const plain = (name) => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -196,13 +201,15 @@ async function draw() {
   showChoices();
   section.classList.add("graph-loading");
   try {
+    if (ONLINE !== undefined) await table(THIS_SEASON);  // Says who has a page there.
     const drawn = await VIEWS[chosen.view]();
     if (turn !== drawing) return;
-    const ready = Object.values(READY_MADE).find((graph) =>
+    const ready = chosen.order === DEFAULTS.order && Object.values(READY_MADE).find((graph) =>
       GRAPH_CHOICES.every((name) => !graph[name] || !usedIn(name) || graph[name] === chosen[name]));
-    title.textContent = ready?.title ?? drawn.title;
-    note.textContent = [ready?.note, drawn.note].filter(Boolean).join(" ");
+    title.textContent = ready ? ready.title : drawn.title;
+    note.textContent = [ready && ready.note, drawn.note].filter(Boolean).join(" ");
     drawn.draw(ready);
+    showMeanings();
     showNumbers = drawn.numbers;
     findMatches = drawn.matches;
     fillNumbers();
@@ -212,12 +219,20 @@ async function draw() {
     console.error(error);
     title.textContent = "Couldn't get the numbers";
     note.textContent = "";
+    meanings.replaceChildren();
     showNumbers = findMatches = null;
     fillNumbers();
     fillMatches();
     canvas.replaceChildren(make("button", { type: "button", class: "graph-button", onclick: draw }, "Try again"));
   }
   section.classList.remove("graph-loading");
+}
+
+// On a phone, where the graph itself only has room for the names: what its stats are, unless that was said above it.
+function showMeanings() {
+  const stats = { map: [chosen.y, chosen.x], rank: [chosen.stat], time: [chosen.stat], duel: DUEL_STATS }[chosen.view];
+  meanings.replaceChildren(...[...new Set(stats)].filter((stat) => meaning(stat) && !note.textContent.includes(about(stat)))
+    .map((stat) => make("p", {}, make("b", {}, `${STATS[stat].label}:`), ` ${meaning(stat)}`)));
 }
 
 function empty(text, ...more) {
@@ -489,6 +504,7 @@ function closeCard() {
   card?.remove();
   marked?.classList.remove("graph-marked");
   card = marked = null;
+  for (const mark of canvas.querySelectorAll(".graph-now")) mark.setAttribute("visibility", "hidden");
 }
 
 function openCard({ row, x, y, mark }, lines, open = false) {
@@ -514,7 +530,7 @@ function placeCard(x, y) {
 
 const pageOf = (id) => PAGE.replace(/0$/, id);
 // Online, only this season's players and teams have a page.
-const hasPage = (id) => ONLINE === undefined || !tables.has(THIS_SEASON) || tables.get(THIS_SEASON).rows.some((row) => row.id === id);
+const hasPage = (id) => ONLINE === undefined || tables.get(THIS_SEASON).rows.some((row) => row.id === id);
 
 // A ranking: a bar for each, from zero, or from the average if the stat is never near zero.
 let barsShown = BARS_AT_ONCE;
@@ -712,17 +728,17 @@ function drawLines(lines, others, stat, span) {
   }
 
   // Pointing anywhere shows what everyone was at then.
-  const guide = make("line", { class: "graph-guide", y1: area.top, y2: area.bottom, visibility: "hidden" });
-  const dots = lines.map((line) => make("circle", { class: "graph-end", r: 5.5, style: `fill: ${line.color}`, visibility: "hidden" }));
+  const guide = make("line", { class: "graph-guide graph-now", y1: area.top, y2: area.bottom, visibility: "hidden" });
+  const dots = lines.map((line) => make("circle", { class: "graph-end graph-now", r: 5.5, style: `fill: ${line.color}`, visibility: "hidden" }));
   svg.append(guide, ...dots);
   const moments2 = [...new Set(lines.flatMap((line) => line.points.map((point) => point.x)))].sort((a, b) => a - b);
   const point = (event) => {
     const x = event.clientX - svg.getBoundingClientRect().left;
     const at = moments2.reduce((a, b) => (Math.abs(placeX(a) - x) <= Math.abs(placeX(b) - x) ? a : b));
+    closeCard();
     guide.setAttribute("x1", placeX(at));
     guide.setAttribute("x2", placeX(at));
     guide.setAttribute("visibility", "visible");
-    closeCard();
     card = make("div", { class: "graph-card" }, make("strong", {}, timeName(at, span)));
     lines.forEach((line, i) => {
       // In between two of a team's games, its last one counts.
@@ -737,13 +753,9 @@ function drawLines(lines, others, stat, span) {
     placeCard(placeX(at), area.top + 60);
     card.style.left = `${placeX(at) + 14 + card.offsetWidth > width ? placeX(at) - 14 - card.offsetWidth : placeX(at) + 14}px`;
   };
-  const leave = () => {
-    closeCard();
-    for (const mark of [guide, ...dots]) mark.setAttribute("visibility", "hidden");
-  };
   svg.addEventListener("pointermove", point);
   svg.addEventListener("pointerdown", point);
-  svg.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && leave());
+  svg.addEventListener("pointerleave", (event) => event.pointerType === "mouse" && closeCard());
   canvas.replaceChildren(svg);
 }
 
@@ -843,10 +855,10 @@ function showChoices() {
     option.selected = option.dataset.season === chosen.season;
   }
   showPicked(picks());
+  if (picks().some(({ id }) => !names.has(id))) learnNames();
 
   // Early seasons don't have every stat, and only some have a history.
   table(chosen.season).then((season) => {
-    if (chosen.view === "map" || chosen.view === "rank") showPicked(picks());  // Now that the names are known.
     for (const select of [form.x, form.y, form.stat]) {
       for (const option of select.options) {
         option.disabled = chosen.view === "time" ? !historyFile(option.value, chosen.span) : !season.stats.includes(option.value);
@@ -858,6 +870,16 @@ function showChoices() {
     form.team.value = teams.includes(chosen.team) ? chosen.team : "";
     form.position.disabled = chosen.season !== THIS_SEASON;
   }).catch(() => {});  // The graph itself says so.
+}
+
+// Who was picked before this page was opened may not play in the season it shows, or not play anymore.
+async function learnNames() {
+  await Promise.all([table(chosen.season), table(THIS_SEASON)]).catch(() => {});
+  if (picks().some(({ id }) => !names.has(id))) {
+    const everyone = await load(historyFile("points", "seasons")).catch(() => ({ names: {} }));
+    for (const [id, name] of Object.entries(everyone.names)) if (!names.has(id)) names.set(id, name);
+  }
+  if (chosen.picks) showPicked(picks());
 }
 
 function showPicked(wanted) {
@@ -873,6 +895,9 @@ form.addEventListener("change", (event) => {
   const changes = { [name]: name === "season" ? selectedOptions[0].dataset.season : value };
   if (name === "season") Object.assign(changes, { position: "", team: "" });  // Those can differ by season.
   if (name === "span") Object.assign(changes, { from: "", to: "" });  // Those are months, seasons or years of a career.
+  // The same stat both ways says nothing, so they change places.
+  if (name === "x" && value === chosen.y) changes.y = chosen.x;
+  if (name === "y" && value === chosen.x) changes.x = chosen.y;
   choose(changes);
 });
 form.addEventListener("submit", (event) => event.preventDefault());
