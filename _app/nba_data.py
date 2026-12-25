@@ -40,6 +40,7 @@ from nba_api.stats.endpoints import (
 )
 from nba_api.stats.library.http import NBAStatsHTTP
 from nba_api.stats.library.parameters import Season
+from nba_api.stats.static import teams as team_names
 
 import cap_sheets
 import injury_report
@@ -2122,6 +2123,74 @@ def _past_numbers(kind, changed_at):
                 if value is not None:
                     stats.setdefault(stat, {}).setdefault(str(id), []).extend((int(season[:4]), value))
     return names, stats
+
+
+def search_status():
+    """The status of what search_names is made from."""
+    return _combine(*(load()[1] for load in (_standings, _players, _averages)))
+
+
+def search_names():
+    """Everyone the Search tab can find: the `playing`, the `teams` and the `past` players, best known first.
+
+    Each is [id, name, what to show under it], then for a team its abbreviation, and for a past player whether
+    their page can be opened: the online copy only has the pages that are saved.
+    """
+    players, (_, averages_status) = _players()[0], _averages()
+    careers = _careers(_past_changed_at("players"), averages_status["updated"])
+    unknown = {"recent_points": 0, "points": 0}  # Hasn't played a regular season game yet.
+
+    def by_fame(id):
+        career = careers.get(id, unknown)
+        return career["recent_points"], career["points"]
+
+    playing = sorted((player["id"] for player in players.values()), key=by_fame, reverse=True)
+    past = sorted((id for id in careers if str(id) not in players), key=by_fame, reverse=True)
+    return {
+        "playing": [
+            [id, player["name"], " · ".join(filter(None, (player["team"] or "No team", player["position"])))]
+            for id in playing
+            for player in [players[str(id)]]
+        ],
+        "teams": [
+            [
+                row["TeamID"],
+                f"{row['TeamCity']} {row['TeamName']}",
+                f"{row['WINS']}-{row['LOSSES']} · {row['Conference']}ern Conference",
+                team_names.find_team_name_by_id(row["TeamID"])["abbreviation"],
+            ]
+            for row in _standings()[0]
+        ],
+        "past": [
+            [
+                id,
+                career["name"],
+                f"{career['first']}–{career['last']} · {', '.join(career['teams'])}",
+                not saved_only or bool(_saved(f"player_{id}")),
+            ]
+            for id in past
+            for career in [careers[id]]
+        ],
+    }
+
+
+@lru_cache(1)
+def _careers(past_changed_at, updated):
+    """Everyone who has played, as {id: career}, from the seasons that are saved: from which year to which, for which
+    teams, and how many points they scored, in all and since last season."""
+    careers = {}
+    seasons = [Season.default, *_past_seasons("players", past_changed_at)]
+    for season in reversed(seasons):
+        for row in _averages(season)[0]:
+            career = careers.setdefault(row["id"], {"first": int(season[:4]), "teams": [], "points": 0, "recent_points": 0})
+            career |= {"name": row["name"], "last": int(season[:4]) + 1}
+            if row["team"] not in career["teams"]:
+                career["teams"].append(row["team"])
+            points = _season_total(row, "PTS")
+            career["points"] += points
+            if season in seasons[:2]:
+                career["recent_points"] += points
+    return careers
 
 
 def _player(id, name, number):

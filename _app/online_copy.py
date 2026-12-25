@@ -34,7 +34,7 @@ MAC_COPY, SCORES_COPY = "Newest stats", "Newest scores"  # How each kind of uplo
 MAC_COPY_FRESH_SECONDS = 2 * COPY_EVERY_SECONDS
 
 # A link to another page or file of the app, or a choice in a list of pages: which kind, the path, and what follows it.
-LINK = re.compile(r' (href|src|data-rankings|data-games|data-seasons|value)="(/[^"?#]*)([^"]*)"')
+LINK = re.compile(r' (href|src|data-rankings|data-games|data-seasons|data-names|value)="(/[^"?#]*)([^"]*)"')
 
 
 def keep_online():

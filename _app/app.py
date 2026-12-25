@@ -45,6 +45,17 @@ def standings(by):
     return render_template("teams.html", by=by, conferences=conferences, status=status)
 
 
+@app.route("/search")
+def search():
+    # The searching itself happens in static/search.js, with the names from the file below.
+    return render_template("search.html", status=nba_data.search_status())
+
+
+@app.route("/search/names.json")
+def search_names():
+    return nba_data.search_names()
+
+
 @app.route("/schedule")
 @app.route("/schedule/<day>")
 def schedule(day=None):

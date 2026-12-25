@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% set main_tab = "search" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<div class="search" id="search" data-names="{{ url_for('search_names') }}" data-player="{{ url_for('player', player_id=0) }}" data-team="{{ url_for('team', team_id=0) }}">
+  <input type="search" placeholder="Player or team" aria-label="Search for a player or team" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" autofocus>
+  <div aria-live="polite"></div>
+</div>
+<script src="{{ url_for('static', filename='search.js') }}" type="module"></script>
+{% endblock %}
