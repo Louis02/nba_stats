@@ -4,7 +4,7 @@ The copy is every page whose stats are saved, as plain files in FOLDER. Git uplo
 Nothing happens until FOLDER is connected to a GitHub repository.
 
 The app's code and saved stats go along in CODE, so that GitHub's computers can renew the scores and the
-schedule while the Mac is off (see online_scores.yml). NBA.com blocks them from everything else.
+schedule, and the teams after a trade, while the Mac is off (see online_scores.yml). NBA.com blocks them from everything else.
 """
 
 import fcntl
@@ -158,9 +158,9 @@ def make_mac_copy(folder, address):
 
 
 def make_scores(folder, address):
-    """On GitHub's computers: renew the schedule and the games in a copy the Mac made."""
+    """On GitHub's computers: renew the schedule, the games, and who is on which team in a copy the Mac made."""
     nba_data.save_scores()
-    make(folder, address, only=("/schedule", "/game/"))
+    make(folder, address, only=("/schedule", "/game/", "/team/", "/player/", "/search/names.json"))
     _, status = nba_data.standings_page("conference")
     scores = f"Scores updated {datetime.now():%b %-d, %-I:%M %p}"
     _write(folder / "static/updated.txt", f"{scores} · Other stats {_updated(status)}".encode())

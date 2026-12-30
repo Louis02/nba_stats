@@ -2,6 +2,7 @@
 
 Every stat in the app comes through this file. Pages never talk to NBA.com directly. Contracts come from
 JJNBA, through cap_sheets.py, and predictions from ESPN, through predictions.py, because NBA.com doesn't have them.
+Trades come from ESPN too, through rosters.py, because NBA.com only lists them days later.
 
 NBA.com stops answering anyone who asks for too much at once. So pages show the saved copy right
 away while a newer one is fetched, and one request covers the whole league wherever possible.
@@ -46,6 +47,7 @@ from nba_api.stats.static import teams as team_names
 import cap_sheets
 import injury_report
 import predictions
+import rosters
 import team_colors
 
 # Not in the app's own folder, so that folder holds only the app's own code.
@@ -447,7 +449,8 @@ def refresh_league():
     _renew(
         _standings,
         _schedule,
-        _players,
+        _player_list,
+        _rosters,
         _games,
         _averages,
         _team_averages,
@@ -523,13 +526,13 @@ def save_everything():
 
 
 def save_scores():
-    """Get the newest schedule, predictions and injury report, and the box score of every game that has started
-    and isn't saved as final.
+    """Get the newest schedule, predictions, trades and injury report, and the box score of every game that has
+    started and isn't saved as final.
 
     These come from ESPN and NBA.com's other sites, which also answer GitHub's computers when the Mac is off.
     """
     _refresh("schedule", _fetch_schedule).result()
-    _renew(_newest_injury_report, *_coming_predictions())
+    _renew(_newest_injury_report, _rosters, *_coming_predictions())
     for game in reversed(_schedule()[0]):  # Games being played first, then the newest.
         name = _box_score_name(game)
         if game["status"] == NOT_STARTED or (game["status"] == FINISHED and _saved(name)):
@@ -1032,8 +1035,35 @@ def _fetch_players():
     }
 
 
-def _players():
+def _player_list():
     return _load("league_players", _fetch_players)
+
+
+def _rosters():
+    return _load("rosters", lambda: rosters.fetch(NBA_TIMEOUT_SECONDS))
+
+
+def _players():
+    """Who every player in the league is, on the team they were last traded to, plus status.
+
+    NBA.com is quick to list who was signed or cut, but a trade only once it is official. So ESPN says which team
+    a player is on, and NBA.com whether they are on one. An old copy from ESPN would undo newer trades.
+    """
+    players, status = _player_list()
+    try:
+        teams, teams_status = _rosters()
+    except StatsUnavailable:
+        return players, status
+    if status["updated"] - teams_status["updated"] > timedelta(seconds=SAVE_AGAIN_AFTER_SECONDS):
+        return players, status
+    ids = {player["team"]: player["team_id"] for player in players.values()}
+    now_on = {_name_key(name): (team, number) for team, roster in teams.items() if team in ids for name, number in roster.items()}
+    moved = {}
+    for id, player in players.items():
+        team, number = now_on.get(_name_key(player["name"]), (player["team"], None))
+        if player["team_id"] and team != player["team"]:
+            moved[id] = player | {"team_id": ids[team], "team": team, "number": number}
+    return players | moved, _combine(status, teams_status)
 
 
 def team_page(team_id):
@@ -1060,6 +1090,9 @@ def team_page(team_id):
     if not players and last_game:
         players, status = _last_game_players(team_id, last_game)
         statuses.append(status)
+        if last_game["status"] == FINISHED:
+            players, status = _since_last_game(team_id, players)
+            statuses.append(status)
 
     def by_impact(player):
         return impact.get(player["id"], -math.inf)  # Those who haven't played this season come last.
@@ -1324,11 +1357,17 @@ def _next_game_players(team_id, game):
     if listed is None:
         return None, status
 
+    # Someone who was just traded is still on their old team's report until the trade is official.
+    elsewhere = {
+        _name_key(row["player"]): {"status": "Out", "reason": "Just traded, not with the team yet"}
+        for row in _newest_injury_report()[0]
+        if row["player"] and row["team"] != game["teams"][str(team_id)]
+    }
     players, players_status = _players()
     roster = [player for player in players.values() if player["team_id"] == team_id]
     available, out = [], []
     for player in roster:
-        row = listed.get(_name_key(player["name"]), {"status": "Available"})
+        row = (elsewhere | listed).get(_name_key(player["name"]), {"status": "Available"})
         shown = _player(player["id"], player["name"], player["number"])
         if row["status"] == "Out":
             out.append(shown | {"note": _reason(row["reason"])})
@@ -1359,6 +1398,20 @@ def _last_game_players(team_id, game):
         else:
             available.append(shown)
     return (available, out), None if finished else status
+
+
+def _since_last_game(team_id, players):
+    """Bring the (available, out) of a team's last game up to date with who left and who joined, plus status."""
+    current, status = _players()
+    roster = {player["id"]: player for player in current.values() if player["team_id"] == team_id}
+    available, out = ([player for player in group if player["id"] in roster] for group in players)
+    listed = {player["id"] for player in available + out}
+    joined = [
+        _player(id, player["name"], player["number"]) | {"note": "Joined after this game"}
+        for id, player in roster.items()
+        if id not in listed
+    ]
+    return (available, out + joined), status
 
 
 def _fetch_player(player_id):
@@ -1424,12 +1477,18 @@ def _fetch_player(player_id):
 def _player_details(player_id):
     """Who a player is and their averages, as _fetch_player gives them.
 
-    A copy up to a day old will do, because this season's averages come from the league's table.
+    A copy up to a day old will do, because this season's averages come from the league's table, and their team
+    from the league's list of players.
     """
     try:
-        return _load(f"player_{player_id}", partial(_fetch_player, player_id), SAVE_AGAIN_AFTER_SECONDS)[0]
+        player = _load(f"player_{player_id}", partial(_fetch_player, player_id), SAVE_AGAIN_AFTER_SECONDS)[0]
     except StatsUnavailable:
         return _player_from_tables(player_id)
+    try:
+        now = _players()[0].get(str(player_id), {"team_id": None, "team": "", "number": None})
+    except StatsUnavailable:
+        return player
+    return player and player | {name: now[name] for name in ("team_id", "team", "number")}
 
 
 def _player_from_tables(player_id):
@@ -2526,6 +2585,7 @@ def _reason(text):
     return {"NWT": "Not with team"}.get(text, text) or "No reason given"
 
 
+@lru_cache(4096)  # The same names are compared for every page.
 def _name_key(name):
     """Make names match across NBA.com, which writes both "Luka Dončić" and "Doncic, Luka".
 
