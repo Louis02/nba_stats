@@ -7,7 +7,7 @@
 
 import { load, make, pictures, plain, seasonName, showNumber } from "shared";
 import { TEAM_NICKNAMES } from "search_vocabulary";
-import { COMPARED_AS, understand, vocabularyOf } from "search_words";
+import { COMPARED_AS, nearly as differsBy, understand, vocabularyOf } from "search_words";
 
 const page = document.getElementById("search");
 const input = document.getElementById("search-text");
@@ -35,6 +35,7 @@ const LASTING = ["height", "draft_pick"];
 const TENS = ["points", "rebounds", "assists", "steals", "blocks"];  // What a double-double can be of.
 const COMPARED = ["points", "rebounds", "assists", "true_shooting"];  // For "lebron vs curry", if nothing else is asked.
 const SHORTEST_TO_GUESS = 5;
+const LONG_NAME = 9;  // From here on, two letters may be wrong.
 const SHORTEST_NAME = 3;  // Fewer letters only find a name that is just that.
 // Said about who to list, not about how they play. So a list isn't in this order unless that is asked for.
 const FACTS = [...LASTING, "weight", "age", "experience", "salary", "games", "minutes"];
@@ -57,12 +58,14 @@ const everyone = await load(page.dataset.names).then((names) =>
 const byId = new Map(everyone?.map((one) => [one.id, one]));
 
 const teams = everyone?.filter(({ group }) => group === "teams") ?? [];
+const isStat = (word) => Object.values(STATS).some(({ words }) => words.includes(word.toLowerCase()));  // As "net" is.
 const vocabulary = vocabularyOf(STATS, teams.map((team) => {
   // By its whole name, city or name: "Boston Celtics", "Boston" or "Celtics".
   const words = team.name.split(" ");
   const parts = words.slice(1).flatMap((_, i) => [words.slice(0, i + 1).join(" "), words.slice(i + 1).join(" ")]);
   const own = parts.filter((part) => teams.every((other) => other === team || !other.name.includes(part)));
-  return { ...team, called: [team.name, team.team, ...own] };
+  const one = words.at(-1).replace(/s$/, "");  // "A Knick"
+  return { ...team, called: [team.name, team.team, ...own, ...(one === words.at(-1) || isStat(one) ? [] : [one])] };
 }), everyone?.filter(({ group }) => group !== "teams") ?? []);
 
 const showAll = new Set();  // The groups that are shown in full.
@@ -101,31 +104,30 @@ function find(typed) {
 // --- Finding players by what they do
 
 const sum = (stat) => STATS[stat].label.replace(/^[A-Z](?=[a-z-])/, (letter) => letter.toLowerCase());
-const COMPARE = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, b) => a < b, "<=": (a, b) => a <= b, "=": (a, b) => Math.floor(a) === b };
+const COMPARE = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, b) => a < b, "<=": (a, b) => a <= b, "=": (a, b) => a === b };
 
 /** Who the words that mean nothing else are about, as {found, guessed, unknown}: for each name the players that fit, whose
- * name was nearly spelled right, and the rest. */
+ * name is nearly spelled like that, and the rest. */
 function peopleIn(unknown) {
   const runs = Object.values(Object.groupBy(unknown, ({ run }) => run));
-  const found = runs.map((run) => named(run.map(({ word }) => word).join(" "), (part, word) => (part.length < SHORTEST_NAME ? word === part : word.startsWith(part)))
-    .filter(({ group }) => group !== "teams"));
-  // Nearly the right spelling will do too, for the best known who has it.
-  const guessed = runs.map((run, i) => (found[i].length ? [] : named(run.map(({ word }) => word).join(" "), (part, word) => part.length >= SHORTEST_TO_GUESS && nearly(part, word)).filter(({ group }) => group !== "teams").slice(0, 1)));
-  return {
-    found: [...found, ...guessed].filter(({ length }) => length),
-    guessed: guessed.flat(),
-    unknown: runs.filter((_, i) => !found[i].length && !guessed[i].length).flat(),
-  };
+  // Only the word that is being typed can be the start of a name.
+  const typing = unknown.at(-1)?.end === input.value.trimEnd().length && unknown.at(-1).word;
+  const found = runs.map((run) => named(run.map(({ word }) => word).join(" "), (part, word) => word === part || (part === typing && part.length >= SHORTEST_NAME && word.startsWith(part)))
+    .filter(({ group, words }) => group === "playing" || (group === "past" && run.every(({ word }) => words.includes(word)))));
+  // Nearly the right spelling is only a suggestion: most words that mean nothing here are no name.
+  const guessed = runs.flatMap((run, i) => (found[i].length ? [] : named(run.map(({ word }) => word).join(" "), (part, word) => part.length >= SHORTEST_TO_GUESS && differsBy(part, word, part.length < LONG_NAME ? 1 : 2))
+    .filter(({ group }) => group !== "teams").slice(0, 1).map((one) => ({ one, run }))));
+  return { found: found.filter(({ length }) => length), guessed, unknown: runs.filter((_, i) => !found[i].length).flat() };
 }
 
 /** What the pieces ask for: which seasons, and in which order the players come. */
 function questionOf(pieces, people, versus) {
-  const parts = pieces.flatMap(({ parts, not, ...piece }) => (parts ?? [piece]).map((part) => ({ ...part, not })));
+  const parts = pieces.flatMap(({ parts, not, ...piece }) => (parts ?? [piece]).map((part) => ({ ...part, named: piece.named, not: part.not ?? not })));
   const all = (kind) => parts.filter((part) => part[kind] !== undefined);
   // Those who are compared are one for each name, and that is the best known who has it as a last name.
   const lastNamed = (found) => found.find(({ words }) => people.words.includes(words.at(-1))) ?? found[0];
   // "Curry threes" is about the one who plays now, unless a time is asked for.
-  const nowadays = (found) => (!all("when").length && found.some(({ group }) => group === "playing") ? found.filter(({ group }) => group === "playing") : found);
+  const nowadays = (found) => (!all("when").some(({ latest }) => !latest) && found.some(({ group }) => group === "playing") ? found.filter(({ group }) => group === "playing") : found);
   const names = people.found.map((found) => (versus ? [lastNamed(found)] : nowadays(found)));
   const players = [...all("player").filter(({ not }) => !not).map(({ player }) => player), ...names.flat()].map(({ id }) => id);
   const conditions = all("sign");
@@ -136,9 +138,12 @@ function questionOf(pieces, people, versus) {
     ?? { order: "points", low: false };
   const whens = all("when");
   const playoffs = whens.some((when) => when.playoffs);
-  const past = players.some((id) => byId.get(id).group === "past") || all("team").some(({ team, not }) => team.former && !not);
+  const past = players.some((id) => byId.get(id).group === "past") || all("team").some(({ team, not }) => team.former && !not) || all("active").some(({ active, not }) => active === Boolean(not));
   // In "2016 best scorers playoffs", which playoffs is said elsewhere.
-  const { from, to, games, career } = whens.findLast(({ latest }) => !latest) ?? whens.at(-1) ?? (past ? { from: -Infinity, to: Infinity } : { from: THIS_YEAR, to: THIS_YEAR });
+  const former = all("team").filter(({ team, not }) => team.former && !not).map(({ team }) => team.former);
+  const everyYear = former.length ? { from: Math.min(...former.map(({ from }) => from)), to: Math.max(...former.map(({ to }) => to)) } : { from: -Infinity, to: Infinity };
+  // Nor were those who no longer play in the latest.
+  const { from, to, games, career } = whens.findLast(({ latest }) => !latest) ?? (past ? everyYear : whens.at(-1) ?? { from: THIS_YEAR, to: THIS_YEAR });
   const tens = all("tens");
   return {
     conditions, order, players, from, to, games, career, playoffs, tens,
@@ -146,6 +151,7 @@ function questionOf(pieces, people, versus) {
     positions: all("position"),
     teams: all("team"),
     facts: all("fact"),
+    active: all("active"),
     without: all("player").filter(({ not }) => not).map(({ player }) => player.id),
     limit: all("limit").at(-1)?.limit,
     everyone: all("everyone").length > 0 || players.length > 0,
@@ -191,8 +197,15 @@ const known = (value) => value !== undefined && value !== null;
 
 /** The answer to a question: its `rows` in order, how many were `left` out for playing too little, and `notes`. */
 async function answer(question) {
-  const { conditions, order, players, without, positions, teams, facts, tens, stats, from, to, games: lastGames, career, playoffs } = question;
+  const { order, players, without, positions, teams, facts, tens, stats, from, to, games: lastGames, career, playoffs } = question;
   const notes = [];
+  // "Older than LeBron" is about how old he is now.
+  const conditions = await Promise.all(question.conditions.map(async (condition) => {
+    if (!condition.than) return condition;
+    const value = (await playersIn(THIS_YEAR)).find(({ id }) => id === condition.than.id)?.[condition.stat];
+    if (!known(value)) throw new CannotSay(`There is no “${STATS[condition.stat].label}” for ${condition.than.name} this season.`);
+    return { ...condition, value };
+  }));
   const lasting = stats.filter((stat) => LASTING.includes(stat));
   const played = [...stats.filter((stat) => !LASTING.includes(stat)), ...(tens.length && from === to ? TENS.filter((stat) => !stats.includes(stat)) : [])];
   const single = from === to || career;
@@ -203,6 +216,10 @@ async function answer(question) {
     if (playoffs || career) minimums[year] = Object.entries((await load(fileOf(year, question))).minimums).filter(([stat]) => played.includes(stat));
     return playersIn(year, question);
   };
+  const onlyNow = (stat) => {
+    const { named } = conditions.find((condition) => condition.stat === stat) ?? {};
+    return `${named ? `“${named}” goes by “${STATS[stat].label}”, which` : `“${STATS[stat].label}”`} is only known for this season.`;
+  };
   let rows;
   if (playoffs && lastGames) throw new CannotSay("The last games are only known for the regular season.");
   if (playoffs && career) throw new CannotSay("Careers are only known for the regular season. Try “any season playoffs”.");
@@ -211,11 +228,12 @@ async function answer(question) {
     if (!fileOf(from, question)) throw new CannotSay(`There are no stats for ${span}${online ? " on the phone version yet" : " yet"}.`);
     rows = await loadRows(career ? THIS_YEAR : from);
     const missing = played.find((stat) => rows.length && !rows.some((row) => known(row[stat])) && !(tens.length && TENS.includes(stat)));
+    if (missing && !historyOf(missing)) throw new CannotSay(onlyNow(missing));
     if (missing) throw new CannotSay(`There is no “${STATS[missing].label}” for ${span}.`);
     if (career && teams.length) notes.push("A career counts for the last team of a player.");
   } else {
     const now = played.find((stat) => !historyOf(stat));
-    if (now) throw new CannotSay(`“${STATS[now].label}” is only known for this season.`);
+    if (now) throw new CannotSay(onlyNow(now));
     if (teams.length || playoffs) {
       // Teams, and every playoffs, are only in the file of each season.
       const years = seasonOptions.map(({ dataset }) => Number(dataset.season.slice(0, 4))).filter((year, i, all) => year >= from && year <= to && all.indexOf(year) === i && fileOf(year, question));
@@ -256,12 +274,13 @@ async function answer(question) {
     && tens.every(({ tens, not }) => (TENS.filter((stat) => row[stat] >= 10).length >= tens) !== Boolean(not))
     && allowed(positions, ({ position }) => row.position?.includes(position))
     && (!positions.length || row.position)
-    && allowed(teams, ({ team }) => team.codes.includes(row.team))
+    && allowed(teams, ({ team }) => team.codes.includes(row.team) && (!team.former || (row.year >= team.former.from && row.year <= team.former.to)))
     && [...new Set(facts.map(({ fact }) => fact.field))].every((field) => {
       const value = byId.get(row.id)?.facts?.[field]?.trim();
       return value && allowed(facts.filter(({ fact }) => fact.field === field), ({ fact }) => fact.values.includes(value) !== Boolean(fact.not));
     })
     && (!players.length || players.includes(row.id))
+    && question.active.every(({ active, not }) => (active === (byId.get(row.id)?.group === "playing")) !== Boolean(not))
     && !without.includes(row.id));
 
   // By the same rules as the Stats tab.
@@ -346,13 +365,16 @@ function showNames(matches, note) {
     }));
 }
 
-async function showPlayers({ pieces, unknown, asides, versus }, turn) {
+/** `namesakes` are called what was typed, though it also means something, such as "butler". */
+async function showPlayers({ pieces, unknown, asides, versus }, turn, namesakes) {
   const people = peopleIn(unknown);
   const question = questionOf(pieces, { ...people, words: unknown.map(({ word }) => word) }, versus);
   const { order, stats, from, to, career } = question;
-  const notes = [...asides, ...people.guessed.map(({ name }) => `Taken to be about ${name}.`), ...(people.unknown.length ? [`Didn't understand “${people.unknown.map(({ word }) => word).join(" ")}”, so that was left out.`] : [])];
+  const notes = [...asides, ...(people.unknown.length ? [`Didn't understand “${people.unknown.map(({ word }) => word).join(" ")}”, so that was left out.`] : [])];
   const whens = pieces.filter((piece) => piece.when);
-  const elsewhere = from === THIS_YEAR && to === THIS_YEAR
+  const elsewhere = whens.length === 1 && whens[0].latest
+    ? button("Search all playoffs", () => write("any season"))
+    : from === THIS_YEAR && to === THIS_YEAR
     ? button("Search every season", () => write("any season", whens))
     : button("Search this season", () => write("this season", whens));
   let found;
@@ -378,9 +400,11 @@ async function showPlayers({ pieces, unknown, asides, versus }, turn) {
   const shown = rows.slice(0, rowsShown).map((row) => ({ row, one: byId.get(row.id) ?? { group: "past", id: row.id, name: row.name } }));
   const [heading, cards] = list(count, shown.map(({ row, one }) => card(one, row, shownStats)), choice);
   results.replaceChildren(
+    ...(namesakes.length ? list(`Called “${input.value.trim()}”`, namesakes.slice(0, SHOWN.playing).map((one) => card(one))) : []),
     ...(rows.length ? [heading] : []),
     ...[...notes, ...found.notes].map(message),
-    ...(left ? [button(`Include ${left.toLocaleString("en-US")} who played less`, () => write("everyone"))] : []),
+    ...people.guessed.map(({ one, run }) => button(`Did you mean ${one.name}?`, () => write(one.name, run))),
+    ...(left ? [button(`Include ${left.toLocaleString("en-US")} who played less`, () => write("including few games"))] : []),
     ...(rows.length ? [cards] : [message(left ? "Nobody who played enough fits all of this." : "Nobody fits all of this. The numbers are per game.")]),
     ...(rows.length > rowsShown ? [button(`Show ${Math.min(ROWS_AT_ONCE, rows.length - rowsShown)} more`, () => { rowsShown += ROWS_AT_ONCE; show(); })] : []),
     ...(shown.some(({ one }) => !one.opens) ? [message("Players who don't open here do on your Mac.")] : []),
@@ -427,8 +451,8 @@ function show() {
   showChips(pieces);
   if (!typed && !pieces.length) showStart();
   // "Most triple doubles ever" has nothing left to list.
-  else if (asides.length && !unknown.length && pieces.every(({ when }) => when)) showNames(matches, asides.join(" "));
-  else if (pieces.length || compares) showPlayers(understood, turn);
+  else if (asides.length && !unknown.length && pieces.every(({ when }) => when)) showNames(matches, whole ? "" : asides.join(" "));
+  else if (pieces.length || compares) showPlayers(understood, turn, whole && !typed.includes(" ") ? matches.filter(({ words, group }) => group !== "teams" && words.includes(typed)) : []);
   else if (matches.length || onlyPeople) showNames([...new Set([...people, ...matches])]);
   else if (asides.length) results.replaceChildren(...asides.map(message));
   else {

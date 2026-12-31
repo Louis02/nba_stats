@@ -4,11 +4,12 @@
 // understood but not in the app is in `asides`. The words themselves are in search_vocabulary.js.
 //
 // What a piece can mean, alone or as several `parts`:
-//   {stat, sign, value, most}  a stat that is over, under or between something
+//   {stat, sign, value, most}  a stat that is over, under or between something, or that of someone (`than`)
 //   {tens}                     at least 10 of this many stats, as in a double-double
 //   {order, low, by, limit}    which stat the list is in order of, and how many it shows
 //   {position}, {team}, {player}, {fact}  who, or with `not`, who not
 //   {when, from, to, games, playoffs, career}  the years in which the first and last season began, or a part of those
+//   {active}                   whether they still play
 //   {everyone}                 also those who hardly played
 
 import { plain, seasonName, showNumber } from "shared";
@@ -52,7 +53,7 @@ function wordsIn(text) {
 }
 
 /** Whether a word becomes another by at most `most` letters that are wrong, missing, extra or swapped. */
-function nearly(a, b, most) {
+export function nearly(a, b, most) {
   if (Math.abs(a.length - b.length) > most) return false;
   let [before, row] = [null, [...Array(b.length + 1).keys()]];
   for (let i = 1; i <= a.length; i++) {
@@ -70,6 +71,7 @@ function nearly(a, b, most) {
 export function vocabularyOf(stats, teams, players) {
   const kinds = {};
   const words = new Set();
+  const telling = new Set();  // Those that say something, so that nothing is corrected into a word that is ignored.
   const add = (kind, phrases, meaning) => {
     const known = (kinds[kind] ??= { longest: 1, meanings: new Map() });
     for (const phrase of phrases) {
@@ -77,7 +79,7 @@ export function vocabularyOf(stats, teams, players) {
       if (!parts.length) continue;
       known.longest = Math.max(known.longest, parts.length);
       if (!known.meanings.has(parts.join(" "))) known.meanings.set(parts.join(" "), meaning);
-      if (kind !== "player" && kind !== "college") parts.forEach((part) => words.add(part));
+      if (kind !== "player" && kind !== "college") parts.forEach((part) => { words.add(part); if (kind !== "filler") telling.add(part); });
     }
   };
   for (const [name, { words }] of Object.entries(stats)) add("stat", words, name);
@@ -95,7 +97,10 @@ export function vocabularyOf(stats, teams, players) {
   add("now", WORDS.NOW, 0);
   add("now", WORDS.LAST_SEASON, 1);
   add("now", WORDS.SEASON_BEFORE, 2);
+  add("active", WORDS.ACTIVE, true);
+  add("active", WORDS.RETIRED, false);
   add("everyone", WORDS.EVERYONE, true);
+  add("everybody", WORDS.EVERYBODY, true);
   add("not", WORDS.NOT, true);
   add("versus", WORDS.VERSUS, true);
   add("joiner", WORDS.JOINERS, true);
@@ -106,9 +111,9 @@ export function vocabularyOf(stats, teams, players) {
   for (const [name, [codes, phrases]] of Object.entries(WORDS.TEAM_PLACES)) add("team", phrases.split(", "), { name, codes: codes.split(", ") });
   for (const team of teams) {
     const codes = [team.team, ...(WORDS.TEAM_WAS[team.team]?.split(", ") ?? [])];
-    add("team", [...team.called, ...(WORDS.TEAM_NICKNAMES[team.team] ?? "").split(", ").filter(Boolean)], { id: team.id, name: team.name, codes });
+    add("team", [...team.called.filter((name) => !WORDS.FILLERS.includes(name.toLowerCase())), ...(WORDS.TEAM_NICKNAMES[team.team] ?? "").split(", ").filter(Boolean)], { id: team.id, name: team.name, codes });
   }
-  for (const [name, [codes, phrases]] of Object.entries(WORDS.FORMER_TEAMS)) add("team", phrases.split(", "), { name, codes: codes.split(", "), former: true });
+  for (const [name, [codes, phrases, from, to]] of Object.entries(WORDS.FORMER_TEAMS)) add("team", phrases.split(", "), { name, codes: codes.split(", "), former: { from, to } });
   for (const [name, phrases] of Object.entries(WORDS.TEAM_GROUPS)) {
     const [group] = name.split(" ");
     const codes = teams.filter(({ groups }) => groups.includes(group)).flatMap(({ team }) => [team, ...(WORDS.TEAM_WAS[team]?.split(", ") ?? [])]);
@@ -128,9 +133,9 @@ export function vocabularyOf(stats, teams, players) {
   function correct(word) {
     if (word.length < SHORTEST_TO_CORRECT || !/^[a-z]+$/.test(word) || words.has(word)) return word;
     if (!corrected.has(word)) {
-      if (word.endsWith("s") && names.includes(word.slice(0, -1))) return word.slice(0, -1);  // "Curry's threes"
+      if (word.endsWith("s") && (names.includes(word.slice(0, -1)) || kinds.player.meanings.has(word.slice(0, -1)))) return word.slice(0, -1);  // "Curry's threes"
       const near = names.some((name) => name.startsWith(word)) ? undefined
-        : [1, 2].slice(0, word.length < LONG_WORD ? 1 : 2).map((most) => [...words].find((other) => other.length >= SHORTEST_TO_CORRECT - 1 && other[0] === word[0] && nearly(word, other, most))).find(Boolean);
+        : [1, 2].slice(0, word.length < LONG_WORD ? 1 : 2).map((most) => [...telling].find((other) => other.length >= SHORTEST_TO_CORRECT - 1 && other[0] === word[0] && nearly(word, other, most))).find(Boolean);
       corrected.set(word, near ?? word);
     }
     return corrected.get(word);
@@ -177,6 +182,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     const millions = isAny(next, "m", "mil", "mill", "million", "millions");
     if (millions) next++;
     if (millions && isAny(next, "dollar", "dollars", "bucks")) next++;
+    if (isAny(next, "kg", "kgs", "kilo", "kilos", "kilograms")) return { value: Math.round(digits * 2.2046), stat: "weight", next: next + 1 };
     const pounds = isAny(next, "lb", "lbs", "pound", "pounds", "pounders", "pounder");
     if (pounds) next++;
     const plus = after === "+" || isAny(next, "plus", "+");
@@ -200,7 +206,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     // "'96" and "95-96"
     const short = (at_) => /^\d\d$/.test(at(at_)) && Number(at(at_)) + (at(at_) <= thisYear % 100 + 1 ? 2000 : 1900);
     const quoted = short(i) && /['’‘]/.test(text[words[i].start - 1] ?? "") && at(i + 1) !== "s";
-    if (short(i) && at(i + 1) === "-" && short(i + 2) === short(i) + 1 && (quoted || at(i) >= FIRST_YEAR % 100 || isAny(i + 3, "season"))) return { from: short(i), to: short(i), next: i + 3 };
+    if (short(i) && at(i + 1) === "-" && short(i + 2) === short(i) + 1 && (quoted || at(i) >= FIRST_YEAR % 100 || at(i).startsWith("0") || isAny(i - 1, "in", "since", "during") || isAny(i + 3, "season"))) return { from: short(i), to: short(i), next: i + 3 };
     if (quoted && short(i + 1) === short(i) + 1) return { from: short(i), to: short(i), next: i + 2 };  // "'95-'96"
     if (quoted) return { from: short(i) - 1, to: short(i) - 1, next: i + 1 };
     const now = phrase("now", i);
@@ -325,14 +331,16 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     };
     orMore();  // "10 or more points", and below "10 points or more".
     const joined = isAny(next, "a", "per") && isAny(next + 1, "game", "night") ? next + 2 : isAny(next, "of", "in", "or") ? next + 1 : next;
-    const stat = phrase("stat", next) ?? phrase("stat", joined);
+    // "Less than 10 million scoring 15": the money already says of what it is. But "making over 20 points" is no salary.
+    const own = first.stat ?? (last?.stat || (compared?.meaning.stat === "salary" && phrase("stat", next) ? undefined : compared?.meaning.stat));
+    const stat = [phrase("stat", next), phrase("stat", joined)].find((found) => found && (!own || found.meaning === own));
     if (stat) next = stat.next;
     // "More than 20 but less than 25 points" says of what only once.
     const upTo = !stat && sign?.startsWith(">") && isAny(next, "but", "and") && phrase("comparison", next + 1);
     const most = upTo && upTo.meaning.sign.startsWith("<") && number(upTo.next);
     const shared = most && most.value > first.value && phrase("stat", most.next);
     orMore();
-    const about = stat ? stat.meaning : shared ? shared.meaning : first.stat || last?.stat || compared?.meaning.stat || (isAny(i - 1, ...WORDS.AVERAGING) && "points")
+    const about = stat ? stat.meaning : shared ? shared.meaning : own || (isAny(i - 1, ...WORDS.AVERAGING) && "points")
       || (!first.percent && (compared || last || /^(<=|>=)$/.test(sign)) && first.value >= AGES[0] && first.value <= AGES[1] && "age");
     if (!about) return null;
     if (better) sign = stats[about].less_is_better ? "<=" : ">=";
@@ -370,7 +378,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     while (values.length < SLASHED.length && number(next) && !number(next).year && !number(next).stat) {
       values.push(number(next));
       next = values.at(-1).next;
-      const joined = isAny(next, "/", "-", "and") && number(next + 1);
+      const joined = isAny(next, "/", "-", "and", "&") && number(next + 1);
       if (!joined && !spaced) break;
       if (joined && values.length < SLASHED.length) next++;
     }
@@ -383,13 +391,16 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
 
   /** "Most points", "top 10 in assists", "by steals", "youngest" or just "points". */
   function order(i) {
+    // "3 best passers", "10 tallest guards"
+    const amount = /^\d{1,2}$/.test(at(i)) && !isAny(i - 1, "top", "best") && (phrase("superlative", i + 1) || phrase("order", i + 1)) && order(i + 1);
+    if (amount && amount.said && !amount.limit) return { ...amount, limit: Number(at(i)), label: `${amount.label}, only ${at(i)}` };
     const superlative = phrase("superlative", isAny(i, "most", "by") && phrase("superlative", i + 1) ? i + 1 : i);
     if (superlative) return ordered(superlative.meaning.stat, superlative.meaning.direction, superlative.next);
     const by = at(i) === "by";
     const place = isAny(i, "number", "no") && number(i + 1) && phrase("stat", number(i + 1).next);  // "Number 1 scorer"
     const direction = place ? { meaning: "best", next: i + 1 } : phrase("order", by ? i + 1 : i);
     let next = direction?.next ?? (by ? i + 1 : i);
-    const limit = direction && !phrase("stat", next) && !phrase("kind", next) && number(next);  // Not in "best 3-point accuracy" or "best 3 and D".
+    const limit = direction && !phrase("stat", next) && !phrase("kind", next) && !counted(next) && number(next);  // Not in "best 3-point accuracy" or "best 3 and D".
     if (limit) next = limit.next;
     const joined = direction && isAny(next, "in", "at", "by", "from", "of", "on") ? next + 1 : next;
     const stat = phrase("stat", next) ?? phrase("stat", joined) ?? phrase("stat", isAny(joined, "the") ? joined + 1 : joined);
@@ -400,6 +411,12 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
       return limit ? { ...list, by, limit: limit.value, label: `${LIMITED[direction.meaning]} ${limit.value}: ${stats[stat.meaning].label}` } : { ...list, by };
     }
     return limit ? { limit: limit.value, direction: direction.meaning, label: `${LIMITED[direction.meaning]} ${limit.value}`, next } : null;
+  }
+
+  /** "40 year old" in "best 40 year old", and "40 point games", are not about 40 players. */
+  function counted(i) {
+    const stat = number(i) && phrase("stat", number(i).next);
+    return Boolean(stat) && (["age", "experience", "height", "weight"].includes(stat.meaning) || isAny(stat.next, "game", "games"));
   }
 
   function ordered(stat, direction, next) {
@@ -418,6 +435,14 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
       const [from, to] = side === "before" ? [FIRST_YEAR, Number(at(i + 2)) - 1] : [Number(at(i + 2)) + (side === "after"), thisYear];
       return { fact: { field: "draft", values: Array.from({ length: Math.max(to - from + 1, 0) }, (_, year) => String(from + year)) }, label: `Drafted ${side} ${at(i + 2)}`, next: i + 3 };
     }
+    // "Drafted in the top 10", "picked 15th", "15th pick"
+    const chosen = isAny(i, "drafted", "picked", "selected", "went");
+    let place = chosen ? i + 1 : i;
+    while (chosen && isAny(place, "in", "the", "with", "at", "was")) place++;
+    if (chosen && at(place) === "top" && number(place + 1)) return condition("draft_pick", "<=", number(place + 1), isAny(place + 2, "pick", "picks") ? place + 3 : place + 2);
+    const ordinal = /^(\d+)(?:st|nd|rd|th)$/.exec(at(place));
+    const pick = phrase("stat", place + 1)?.meaning === "draft_pick" ? phrase("stat", place + 1).next : isAny(place + 1, "overall") ? place + 2 : null;
+    if (ordinal && (pick || (chosen && !isAny(place + 1, "round", "rounder")))) return condition("draft_pick", "=", { value: Number(ordinal[1]) }, pick ?? place + 1);
     const start = isAny(i, "drafted", "picked", "selected") && at(i + 1) === "in" ? i + 2
       : isAny(i, "class") && at(i + 1) === "of" ? i + 2 : isAny(i, "draft") && isAny(i + 1, "class") ? (at(i + 2) === "of" ? i + 3 : i + 2) : null;
     const year = number(start ?? i);
@@ -488,26 +513,46 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     return { ...who_, not: true, label: `Not ${(who_.label ?? who_.named).replace(/^(From|Came|Drafted)/, (word) => word.toLowerCase())}` };
   }
 
+  /** "Older than LeBron James", "more points than Luka" */
+  function than(i) {
+    const compared = phrase("comparison", i);
+    const stat = isAny(i, "more", "higher", "better", "fewer", "less", "lower") && phrase("stat", i + 1);
+    const lower = isAny(i, "fewer", "less", "lower") || (stat && at(i) === "better" && stats[stat.meaning].less_is_better);
+    const about = stat ? at(stat.next) === "than" && { stat: stat.meaning, sign: lower ? "<" : ">", next: stat.next + 1 }
+      : compared?.meaning.stat && { ...compared.meaning, next: compared.next };
+    const other = about && player(about.next);
+    return other && { stat: about.stat, sign: about.sign, than: other.player, label: `${stats[about.stat].label} ${COMPARED_AS[about.sign]} ${other.player.name}`, next: other.next };
+  }
+
   /** The longest of what a few rules make of the words from here on. */
   const longest = (...found) => found.filter(Boolean).reduce((best, piece) => (!best || piece.next > best.next ? piece : best), null);
 
   function everyone(i) {
-    const found = phrase("everyone", i);
+    const all = phrase("everybody", i);
+    const found = phrase("everyone", i) ?? (all?.next - i === words.length ? all : null);
     return found && { everyone: true, label: "Also with few games", next: found.next };
+  }
+
+  function active(i) {
+    const found = phrase("active", i);
+    return found && { active: found.meaning, label: found.meaning ? "Still playing" : "No longer playing", next: found.next };
   }
 
   /** What is understood, but isn't in the app. */
   function aside(i) {
     const against = isAny(i, "against", "vs", "versus") && phrase("team", at(i + 1) === "the" ? i + 2 : i + 1);
     if (against && !pieces.at(-1)?.team) return { reason: "Numbers against one team aren't in this app.", next: against.next };
+    const games = number(i) && phrase("stat", number(i).next);
+    if (games && isAny(games.next, "game", "games")) return { reason: WORDS.NOT_COUNTED, next: games.next + 1 };
     const compared = phrase("comparison", i);
     if ((compared?.meaning.stat || (compared && i === 0)) && at(compared.next - 1) === "than" && !number(isAny(compared.next, "a", "an") ? compared.next + 1 : compared.next)) {
       return { reason: `“${words.slice(i, compared.next).map(({ spelled }) => spelled).join(" ")}” needs a number here, such as ${compared.meaning.stat === "height" ? "6'9" : compared.meaning.stat ? "30" : "20 points"}.`, next: compared.next };
     }
     const more = isAny(i, "more", "fewer", "less") && phrase("stat", i + 1);
     const than = more && at(more.next) === "than" && phrase("stat", more.next + 1);
-    if (than) return { reason: "Two stats of the same player can't be compared here. Try “assists to turnovers” or a number for each.", next: than.next };
+    if (than) return { reason: "Two stats of the same player can't be compared here. Try a number for each.", next: than.next };
     const found = phrase("not here", i);
+    if (found && at(found.next - 1) === "against" && phrase("team", at(found.next) === "the" ? found.next + 1 : found.next)) return null;
     return found && { reason: found.meaning, next: found.next };
   }
 
@@ -520,7 +565,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
   for (let i = 0; i < words.length;) {
     // Phrases that start the same go to the longest, so "points in a game" isn't points, and "second round" no time.
     const stat = numberFirst(i) ?? statFirst(i);
-    const piece = longest(not(i), player(i), drafted(i), shirt(i), slashed(i), when(i), stat, kind(i), order(i)?.said || order(i)?.by || order(i)?.limit ? order(i) : null, who(i), everyone(i)) ?? order(i);
+    const piece = longest(than(i), not(i), player(i), drafted(i), shirt(i), slashed(i), when(i), stat, kind(i), order(i)?.said || order(i)?.by || order(i)?.limit ? order(i) : null, who(i), everyone(i), active(i)) ?? order(i);
     const other = aside(i);
     if (other && (!piece || other.next > piece.next)) {
       asides.push(other.reason);
@@ -571,9 +616,17 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     piece.parts = piece.parts.map((part) => (part.height
       ? condition("height", part.height, { value: positions.length === 1 && !positions[0].not ? part[positions[0].position] : part.other })
       : part));
-    const means = piece.parts.map((part) => part.label ?? part.position ?? (part.tens && `10 or more in ${part.tens} stats`)).filter(Boolean).join(", ");
+    const means = piece.parts.map((part) => part.label ?? (part.position && `${part.not ? "not " : ""}${part.position}`) ?? (part.tens && `10 or more in ${part.tens} stats`)).filter(Boolean).join(", ");
     piece.label = `${piece.not ? "Not " : ""}${piece.named}${means ? `: ${means}` : ""}`;
   }
+  // "Shooting over 40% from 3" is about threes only.
+  pieces.forEach((piece, i) => {
+    const next = pieces[i + 1];
+    if (piece.order === "shot_percent" && !piece.said && next?.sign && ["three_percent", "free_throw_percent", "true_shooting", "shooting"].includes(next.stat)) {
+      next.start = piece.start;
+      pieces.splice(i, 1);
+    }
+  });
   // "Top 5 guards" are as good as "best guards".
   lone ??= pieces.find((piece) => piece.direction);
   if (lone) {

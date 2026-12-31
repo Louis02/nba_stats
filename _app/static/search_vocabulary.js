@@ -51,15 +51,15 @@ export const ORDERS = {
   without: list("dont, doesnt, do not, does not, cant, cannot, can not, never, wont, non, not good at, bad at"),
 };
 export const SUPERLATIVES = Object.entries({
-  "age high": "oldest, most senior", "age low": "youngest",
-  "height high": "tallest, biggest players, longest", "height low": "shortest, smallest players, smallest",
-  "weight high": "heaviest", "weight low": "lightest, skinniest",
+  "age high": "who is older, whos older, oldest, most senior", "age low": "who is younger, whos younger, youngest",
+  "height high": "who is taller, whos taller, who is bigger, tallest, biggest players, longest", "height low": "who is shorter, whos shorter, shortest, smallest players, smallest",
+  "weight high": "who is heavier, whos heavier, heaviest", "weight low": "lightest, skinniest",
   "experience high": "most experienced, longest career, longest careers, most seasons", "experience low": "least experienced, newest",
-  "salary high": "highest paid, best paid, richest, most expensive, most money, biggest contract, biggest contracts, biggest salary, top paid, highest earning, highest earners, top earners",
+  "salary high": "who makes more, who earns more, who is paid more, who gets paid more, highest paid, best paid, richest, most expensive, most money, biggest contract, biggest contracts, biggest salary, top paid, highest earning, highest earners, top earners",
   "salary low": "lowest paid, cheapest, least paid, poorest paid, least money, smallest contract, smallest contracts, least expensive, worst paid",
   "free_throw_percent low": "cant shoot free throws, cant make free throws, cant hit free throws, bad at free throws",
   "three_percent low": "cant shoot threes, cant shoot 3s, cant shoot from three, cant shoot from deep, cant shoot, can not shoot, cannot shoot, non shooter, non shooters, bad shooters, bad shooter, bricklayer, bricklayers",
-  "turnovers low": "careful, careful with the ball, take care of the ball, takes care of the ball, good with the ball, sure handed",
+  "turnovers low": "without turnovers, without turning it over, careful, careful with the ball, take care of the ball, takes care of the ball, good with the ball, sure handed",
   "free_throw_percent high": "never miss free throws, never misses free throws, automatic from the line, automatic at the line",
   "true_shooting low": "inefficient, least accurate",
   "turnovers high": "turnover prone, careless, sloppy, most careless, turnover machine, turnover machines",
@@ -91,22 +91,22 @@ export const TEAM_WAS = {
   ATL: "STL, MIH", BKN: "NJN, NYN", CHA: "CHH", DET: "FTW", GSW: "SFW, PHW, GOS", HOU: "SDR", LAC: "SDC, BUF", LAL: "MNL", MEM: "VAN",
   NOP: "NOH, NOK", OKC: "SEA", PHI: "PHL, SYR", SAC: "KCK, CIN, ROC", SAS: "SAN", UTA: "UTH, NOJ", WAS: "BLT, CAP, CHZ, CHP",
 };
-// Teams that can be asked for by a name they no longer have.
+// Teams that can be asked for by a name they no longer have, and the years in which their first and last season as that began.
 export const FORMER_TEAMS = {
-  "Seattle SuperSonics": ["SEA", "seattle supersonics, supersonics, super sonics, sonics, seattle"],
-  "New Jersey Nets": ["NJN, NYN", "new jersey nets, new jersey, nj nets"],
-  "Vancouver Grizzlies": ["VAN", "vancouver grizzlies, vancouver"],
-  "Washington Bullets": ["BLT, CAP, WAS", "washington bullets, bullets, baltimore bullets"],
-  "Buffalo Braves": ["BUF", "buffalo braves, buffalo, braves"],
-  "Kansas City Kings": ["KCK", "kansas city kings, kansas city"],
-  "Cincinnati Royals": ["CIN", "cincinnati royals, royals"],
-  "San Diego Clippers": ["SDC", "san diego clippers, san diego"],
-  "Minneapolis Lakers": ["MNL", "minneapolis lakers, minneapolis"],
-  "Syracuse Nationals": ["SYR", "syracuse nationals, syracuse nats"],
-  "St. Louis Hawks": ["STL", "st louis hawks, saint louis hawks"],
-  "New Orleans Jazz": ["NOJ", "new orleans jazz"],
-  "New Orleans Hornets": ["NOH, NOK", "new orleans hornets"],
-  "Charlotte Bobcats": ["CHA", "charlotte bobcats, bobcats"],
+  "Seattle SuperSonics": ["SEA", "seattle supersonics, supersonics, super sonics, sonics, seattle", 1967, 2007],
+  "New Jersey Nets": ["NJN, NYN", "new jersey nets, new jersey, nj nets", 1977, 2011],
+  "Vancouver Grizzlies": ["VAN", "vancouver grizzlies, vancouver", 1995, 2000],
+  "Washington Bullets": ["BLT, CAP, WAS", "washington bullets, bullets, baltimore bullets", 1963, 1996],
+  "Buffalo Braves": ["BUF", "buffalo braves, buffalo, braves", 1970, 1977],
+  "Kansas City Kings": ["KCK", "kansas city kings, kansas city", 1972, 1984],
+  "Cincinnati Royals": ["CIN", "cincinnati royals, royals", 1957, 1971],
+  "San Diego Clippers": ["SDC", "san diego clippers, san diego", 1978, 1983],
+  "Minneapolis Lakers": ["MNL", "minneapolis lakers, minneapolis", 1948, 1959],
+  "Syracuse Nationals": ["SYR", "syracuse nationals, syracuse nats", 1949, 1962],
+  "St. Louis Hawks": ["STL", "st louis hawks, saint louis hawks", 1955, 1967],
+  "New Orleans Jazz": ["NOJ", "new orleans jazz", 1974, 1978],
+  "New Orleans Hornets": ["NOH, NOK", "new orleans hornets", 2002, 2012],
+  "Charlotte Bobcats": ["CHA", "charlotte bobcats, bobcats", 2004, 2013],
 };
 export const TEAM_PLACES = {
   "Los Angeles teams": ["LAL, LAC", "los angeles, la, la teams, los angeles teams"],
@@ -133,9 +133,9 @@ export const PLAYER_NICKNAMES = {
   "Jalen Brunson": "captain clutch", "Austin Reaves": "hillbilly kobe", "Klay Thompson": "klay, game 6 klay", "Draymond Green": "draymond, dray", "Zion Williamson": "zion", "LaMelo Ball": "lamelo, melo ball", "Chet Holmgren": "chet", "Cade Cunningham": "cade", "Cooper Flagg": "flagg",
   "Michael Jordan": "mj, jordan, air jordan, his airness", "Kobe Bryant": "kobe, black mamba, the black mamba, mamba, kb24", "Shaquille O'Neal": "shaq, diesel, the diesel, shaq diesel, superman shaq", "Magic Johnson": "earvin johnson, showtime magic", "Larry Bird": "bird, larry legend",
   "Allen Iverson": "ai, the answer, iverson", "Tim Duncan": "timmy, the big fundamental, big fundamental, duncan", "Dirk Nowitzki": "dirk, the big german, tall baller from the g", "Kevin Garnett": "kg, the big ticket, big ticket, garnett", "Dwyane Wade": "dwade, d wade, flash, wade",
-  "Carmelo Anthony": "melo, carmelo", "Vince Carter": "vinsanity, half man half amazing, air canada", "Tracy McGrady": "tmac, t mac", "Ray Allen": "jesus shuttlesworth", "Paul Pierce": "the truth", "Gary Payton": "the glove", "Karl Malone": "the mailman, mailman", "John Stockton": "stockton",
+  "Carmelo Anthony": "melo, carmelo", "World Free": "world b free, world b", "Vince Carter": "vinsanity, half man half amazing, air canada", "Tracy McGrady": "tmac, t mac", "Ray Allen": "jesus shuttlesworth", "Paul Pierce": "the truth", "Gary Payton": "the glove", "Karl Malone": "the mailman, mailman", "John Stockton": "stockton",
   "David Robinson": "the admiral, admiral", "Hakeem Olajuwon": "hakeem, the dream, akeem olajuwon", "Charles Barkley": "sir charles, chuck, the round mound of rebound, barkley", "Scottie Pippen": "pip, pippen", "Dennis Rodman": "the worm, rodman", "Clyde Drexler": "clyde the glide, the glide", "Dominique Wilkins": "nique, the human highlight film, human highlight reel",
-  "Julius Erving": "dr j, doctor j", "Wilt Chamberlain": "wilt, wilt the stilt, the big dipper", "Kareem Abdul-Jabbar": "kareem, lew alcindor, cap", "Oscar Robertson": "the big o, big o", "Jerry West": "the logo, mr clutch", "George Gervin": "iceman, the iceman", "Pete Maravich": "pistol pete, pistol", "Isiah Thomas": "zeke",
+  "Julius Erving": "dr j, doctor j", "Wilt Chamberlain": "wilt, wilt the stilt, the big dipper", "Kareem Abdul-Jabbar": "kareem, lew alcindor", "Oscar Robertson": "the big o, big o", "Jerry West": "the logo, mr clutch", "George Gervin": "iceman, the iceman", "Pete Maravich": "pistol pete, pistol", "Isiah Thomas": "zeke",
   "Anfernee Hardaway": "penny, penny hardaway", "Shawn Kemp": "reign man, reignman", "Shawn Marion": "the matrix", "Jason Williams": "white chocolate", "Chris Andersen": "birdman", "Gilbert Arenas": "agent 0", "Stephon Marbury": "starbury", "Nick Young": "swaggy p", "Glen Davis": "big baby", "DeMarcus Cousins": "boogie", "Steve Nash": "nash",
   "Vinnie Johnson": "the microwave", "Robert Parish": "the chief", "Yao Ming": "yao", "Manu Ginobili": "manu", "Dwight Howard": "superman, dwight", "Derrick Rose": "d rose, drose", "Reggie Miller": "reggie miller time, knick killer", "Walt Frazier": "clyde frazier",
 };
@@ -187,14 +187,16 @@ export const COLLEGE_AFTER = list("alumni, alum, alums, university, college, pro
 
 const about = (stat, sign, value, most) => ({ stat, sign, value, most });
 const first = (stat, low = false) => ({ order: stat, low });
+const GOOD_DEFENSE = 112;  // What the opponents score in 100 possessions while someone plays: better than about half.
 const position = (name) => ({ position: name });
 export const KINDS_OF_PLAYERS = [
   ["Tall", "tall, big sized, huge, giant, giants, long, lengthy, towering", [{ height: ">=", Guard: 78, Forward: 81, Center: 84, other: 82 }]],
   ["Short", "short, small, undersized, little, tiny, smaller", [{ height: "<=", Guard: 74, Forward: 78, Center: 81, other: 75 }]],
   ["Big guard", "big guard, big guards", [position("Guard"), about("height", ">=", 78)]],
   ["Big forward", "big forward, big forwards", [position("Forward"), about("height", ">=", 81)]],
-  ["Wing", "wing, wings, wing player, wing players, 3s and 4s", [about("height", ">=", 77, 81)]],
-  ["Big wing", "big wing, big wings", [about("height", ">=", 80, 82)]],
+  ["Wing", "wing, wings, wing player, wing players, 3s and 4s", [about("height", ">=", 77, 81), { position: "Center", not: true }]],
+  ["Big wing", "big wing, big wings, tall wing, tall wings, long wing, long wings", [about("height", ">=", 80, 82), { position: "Center", not: true }]],
+  ["Small wing", "small wing, small wings, short wing, short wings", [about("height", ">=", 75, 77), { position: "Center", not: true }]],
   ["Frontcourt", "frontcourt, front court, frontcourt players", [position("Forward"), position("Center")]],
   ["Young", "young, young guys, youth, youngster, youngsters, kids, prospects, up and coming, up and comers", [about("age", "<=", 23)]],
   ["Teenager", "teenager, teenagers, teens, teenage", [about("age", "<=", 19)]],
@@ -208,21 +210,22 @@ export const KINDS_OF_PLAYERS = [
   ["Cheap", "cheap, inexpensive, low paid, low salary, small contract, affordable", [about("salary", "<=", 5)]],
   ["Bargain", "bargain, bargains, underpaid, best value, good value, best contracts, best contract, value contracts, steals of a contract, bang for the buck, bang for your buck, best bang for your buck, best bang for the buck", [about("salary", "<=", 10), first("game_score")]],
   ["Overpaid", "overpaid, worst contracts, worst contract, bad contracts, bad contract, worst value", [about("salary", ">=", 30), first("game_score", true)]],
-  ["First overall", "1st overall, 1st overall pick, 1st overall picks, number 1 pick, number 1 picks, number 1 overall pick, number 1 overall picks, no 1 pick, no 1 picks, no 1 overall pick, 1 overall pick, 1 overall, drafted 1st, drafted 1st overall, picked 1st, picked 1st overall, went 1st, 1st pick, 1st picks, top pick, top overall pick", [about("draft_pick", "<=", 1)]],
+  ["First overall", "1st overall, 1st overall pick, 1st overall picks, number 1 pick, number 1 picks, number 1 overall pick, number 1 overall picks, no 1 pick, no 1 picks, no 1 overall pick, 1 overall pick, 1 overall, 1st pick, 1st picks, top pick, top overall pick", [about("draft_pick", "<=", 1)]],
   ["Lottery pick", "lottery pick, lottery picks, lottery, lottery talent", [about("draft_pick", "<=", 14)]],
   ["First-rounder", "1st rounder, 1st rounders, 1st round, 1st round pick, 1st round picks", [about("draft_pick", "<=", 30)]],
   ["Second-rounder", "2nd rounder, 2nd rounders, 2nd round, 2nd round pick, 2nd round picks", [about("draft_pick", ">=", 31, 60)]],
   ["Late first-rounder", "late 1st round, late 1st round pick, late 1st round picks, late 1st rounder, late 1st rounders", [about("draft_pick", ">=", 21, 30)]],
   ["Late second-rounder", "late 2nd round, late 2nd round pick, late 2nd round picks, late 2nd rounder, late 2nd rounders", [about("draft_pick", ">=", 46, 60)]],
   ["Draft steal", "draft steal, draft steals, steal of the draft, steals of the draft, late bloomers, hidden gem, hidden gems", [about("draft_pick", ">=", 21, 60), first("game_score")]],
+  ["Draft bust", "draft bust, draft busts, bust, busts, draft disappointments", [about("draft_pick", "<=", 14), about("experience", ">=", 3), first("game_score", true)]],
   ["Star", "star, stars, allstar caliber, star player, star players, big name, big names", [about("game_score", ">=", 18)]],
   ["Superstar", "superstar, superstars, megastar, megastars, mvp caliber", [about("game_score", ">=", 22)]],
   ["Role player", "role player, role players, roleplayers", [about("minutes", ">=", 15, 28), about("points", "<=", 12)]],
   ["All-around", "all around, all round, allaround, versatile, do it all, stat sheet stuffer, stat sheet stuffers, stat stuffer, stat stuffers, well rounded, complete, jack of all trades, swiss army knife, triple threat, triple threats", [about("points", ">=", 15), about("rebounds", ">=", 5), about("assists", ">=", 5)]],
-  ["Two-way", "2 way, 2 way player, 2 way players, both ends, both sides", [about("points", ">=", 15), about("steals", ">=", 1), about("plus_minus", ">=", 0)]],
+  ["Two-way", "2 way, 2 way player, 2 way players, both ends, both sides", [about("points", ">=", 15), about("steals", ">=", 1), about("defense", "<=", GOOD_DEFENSE)]],
   ["Positive plus-minus", "positive plus minus, positive +/-", [about("plus_minus", ">", 0)]],
   ["Negative plus-minus", "negative plus minus, negative +/-", [about("plus_minus", "<", 0)]],
-  ["3-and-D", "3 and d, 3 n d, 3 & d, 3d wing, 3d wings, 3 and defense", [about("three_percent", ">=", 36), about("threes_made", ">=", 1), about("steals", ">=", 1)]],
+  ["3-and-D", "3 and d, 3 n d, 3 & d, 3d wing, 3d wings, 3 and defense", [about("three_percent", ">=", 36), about("threes_made", ">=", 1), about("points", "<=", 18), about("defense", "<=", GOOD_DEFENSE)]],
   ["Stretch big", "stretch big, stretch bigs, stretch 5, stretch 5s, stretch fives, stretch center, stretch centers, shooting bigs, shooting big man, floor spacing big, floor spacing bigs, bigs who can shoot, big men who can shoot, centers who can shoot, centers who shoot 3s, bigs who shoot 3s", [position("Center"), about("threes_made", ">=", 1), first("three_percent")]],
   ["Stretch four", "stretch 4, stretch 4s, stretch fours, stretch forward, stretch forwards", [position("Forward"), about("height", ">=", 80), about("threes_made", ">=", 1.5), first("three_percent")]],
   ["Playmaking big", "playmaking big, playmaking bigs, point center, point centers, passing big, passing bigs, passing big man, bigs who can pass, bigs who pass", [position("Center"), about("assists", ">=", 3), first("assists")]],
@@ -243,37 +246,48 @@ export const ANY_SEASON = list("any season, any year, every season, every year, 
 export const CAREER = list("career, careers, in a career, for a career, for their career, in their career, over their career, over his career, for his career, in his career, career average, career averages, career numbers, career stats, lifetime, whole career, entire career, career leaders, all time leading, all time leader, all time leaders");
 export const PLAYOFFS = list("playoffs, playoff, postseason, post season, last playoffs, latest playoffs, the playoffs, in the postseason, playoff games, playoff run");
 export const LATELY = list("lately, recently, recent, recent games, of late, past few games, last few games, in recent games, these days, last couple weeks, last few weeks");
-export const NOW = list("this season, this year, this years, this seasons, current season, current, currently, right now, now, so far, so far this season, at the moment, active, still playing, still active, present, todays nba, todays game");
+export const NOW = list("this season, this year, this years, this seasons, current season, current, currently, right now, now, so far, so far this season, at the moment, present, todays nba, todays game");
 export const LAST_SEASON = list("last season, last year, last years, last seasons, previous season, the previous season, prior season, season before");
 export const SEASON_BEFORE = list("season before last, the season before last, year before last, the year before last");
-export const EVERYONE = list("everyone, everybody, including everyone, include everyone, no minimum, without a minimum, any minutes, all players, every player");
+export const ACTIVE = list("active, active players, still playing, still active, who still play, still in the league, current players");
+export const RETIRED = list("retired, retired players, former players, no longer playing, not playing anymore, players of the past");
+export const EVERYONE = list("including few games, with few games, including everyone, include everyone, no minimum, without a minimum, any minutes");
+export const EVERYBODY = list("everyone, everybody, all players, every player");  // Only if nothing else is asked.
 
 // --- What the app has no numbers for. Saying where to look, or why not, helps more than "didn't understand".
 
+export const NOT_COUNTED = "How often someone had such a game isn't counted, except double-doubles and the best scoring game.";
 export const NOT_HERE = Object.entries({
   "Awards and titles aren't in this app.": "mvp, mvps, all star, all stars, allstar, allstars, all nba, championship, championships, champion, champions, title, titles, ring, rings, award, awards, dpoy, roty, defensive player of the year, rookie of the year, most valuable player, finals mvp, hall of fame, hall of famer, hall of famers, hof",
-  "Who starts isn't in this app. Try minutes, such as “under 20 minutes”.": "starter, starters, starting 5, starting lineup, starting lineups, bench, bench player, bench players, off the bench, reserve, reserves, backup, backups, bench warmers, 6th man, 6th men, sixth man of the year, spark plugs",
+  "Who starts isn't in this app. Try minutes, such as “under 20 minutes”.": "starter, starters, starting, starts, started, starting 5, starting lineup, starting lineups, bench, bench player, bench players, off the bench, reserve, reserves, backup, backups, bench warmers, 6th man, 6th men, sixth man of the year, spark plugs",
   "Who is hurt is on each team's page, under Players.": "injured, injury, injuries, hurt, healthy, injury report, out tonight, playing tonight, questionable, sidelined",
-  "Games and scores are on the Schedule tab.": "today, tonight, yesterday, last night, tomorrow, schedule, score, scores today, games today, games tonight, next game, last game, tv, channel, this weekend, who won, who plays",
-  "These lists are of players. How teams compare is on the Stats and Graphs tabs, and their records are on the Teams tab.": "teams, which team, what team, franchise, franchises, roster, rosters, wins, losses, win, loss, record, records, standings, winning, losing, seed, seeds",
+  "Games and scores are on the Schedule tab.": "today, tonight, yesterday, last night, tomorrow, schedule, score, scores today, games today, games tonight, next game, last game, tv, channel, this weekend, who won",
+  "These lists are of players. How teams compare is on the Stats and Graphs tabs, and their records are on the Teams tab.": "best team, worst team, best teams, worst teams, good team, bad team, good teams, bad teams, winning team, losing team, winning teams, losing teams, playoff team, playoff teams, contender, contenders, teams, which team, what team, franchise, franchises, roster, rosters, wins, losses, win, loss, record, records, standings, winning, losing, seed, seeds",
   "NBA.com's list here doesn't count dunks or layups.": "dunk, dunks, dunker, dunkers, dunking, layup, layups, alley oops, alley oop, posterizers",
   "Only whole games are counted, not quarters, halves or the last minutes.": "clutch, 4th quarter, 1st quarter, 2nd quarter, 3rd quarter, quarter, quarters, 1st half, 2nd half, halftime, overtime, ot, buzzer beaters, buzzer beater, game winners, game winner, crunch time, closers, closer",
   "The Finals aren't apart from the rest of the playoffs here. Try “playoffs”.": "finals, nba finals, conference finals, final, semifinals, semi finals, play in, 1st round of the playoffs",
   "Home and road games aren't split for players.": "at home, home games, on the road, road games, away games, home, away",
-  "The app has the last 5, 10 or 20 games, but not a week or a month.": "last week, last month, this month, this week, past week, past month, in january, in february, in march, in april, in october, in november, in december, january, february, march, april, october, november, december",
+  "The app has the last 5, 10 or 20 games, but not a week or a month.": "last week, last month, this month, this week, past week, past month, on christmas, christmas day, on christmas day, christmas games, opening night, in january, in february, in march, in april, in october, in november, in december, january, february, march, april, october, november, december",
   "The numbers are averages per game, not totals.": "total, totals, in total, altogether, combined, cumulative,  in all",
-  "How often someone had such a game isn't counted, except double-doubles and the best scoring game.": "triple double, triple doubles, 50 point games, 50 point game, 40 point games, 40 point game, 30 point games, 60 point games, quadruple double, quadruple doubles",
+  [NOT_COUNTED]: "triple double, triple doubles, 50 point games, 50 point game, 40 point games, 40 point game, 30 point games, 60 point games, quadruple double, quadruple doubles",
   "Fouls made aren't in this app, only fouls drawn.": "fouls, foul, foul trouble, fouls committed, personal fouls, technicals, technical fouls, ejections",
   "Nothing in this app compares a player with last season. For the last 10 games, try “heating up”.": "improved, most improved, improvement, breakout, breakouts, breakout player, breakout players, improving, leap, regressed, declining",
   "Which hand someone shoots with, wingspan and jumping aren't in this app.": "left handed, lefty, lefties, right handed, wingspan, vertical, athletic, most athletic, jumpers, fastest, quickest, strongest, speed",
   "Player Efficiency Rating, win shares and similar aren't in this app. “Game Score” is the closest.": "player efficiency rating, win shares, ws, ws 48, vorp, bpm, box plus minus, raptor, epm, lebron metric, war",
-  "NBA.com's lists here don't have the finer counts, such as deflections, drives or kinds of shots.": "deflections, deflection, hustle, hustle stats, charges, charges taken, charges drawn, screen assists, screens, potential assists, secondary assists, hockey assists, touches, drives, dribbles, pull up, pull ups, pull up threes, pull up jumpers, catch and shoot, catch and shoot threes, step back, step backs, stepback, corner threes, corner 3s, floaters, hook shots, isolation, iso, post ups, post up, pick and roll, contested shots, contested rebounds, wide open threes, open threes, loose balls, box outs",
+  "NBA.com's lists here don't have the finer counts, such as deflections, drives or kinds of shots.": "handles, best handles, ball handling, dribbling, ankle breakers, deflections, deflection, hustle, hustle stats, charges, charges taken, charges drawn, screen assists, screens, potential assists, secondary assists, hockey assists, touches, drives, dribbles, pull up, pull ups, pull up threes, pull up jumpers, catch and shoot, catch and shoot threes, step back, step backs, stepback, corner threes, corner 3s, floaters, hook shots, isolation, iso, post ups, post up, pick and roll, contested shots, contested rebounds, wide open threes, open threes, loose balls, box outs",
   "Not in this app: “Points per 36 minutes” and “Usage” come closest.": "per 100, per 100 possessions, per 48, points per possession, ppp, points per shot, free throw rate, possessions",
   "Steals and blocks aren't added up or shared out here. Try “steals and blocks”.": "stocks, steal percentage, steal rate, steal %, block percentage, block rate, block %",
   "Fantasy points aren't in this app. “Game Score” is the closest.": "fantasy, fantasy points, fantasy scoring, dfs",
   "Which team drafted someone isn't searched here. It is on their page.": "drafted by, who drafted, picked by, selected by",
   "Finding players who are alike isn't in this app. “vs” compares two of them.": "players like, similar to, similar players to, players similar to, plays like, play like, comparable to, reminds me of",
   "Free agents and trades aren't searched here. A player's contract is on their page.": "free agent, free agents, traded, trade, trades, expiring, expiring contracts, expiring contract, extension, extensions, max contract, max contracts, minimum contract, minimum contracts, rookie contract, rookie contracts, player option, team option, 2 way contract, 2 way contracts",
+  "Assists for each turnover aren't counted here. Try a number for each, such as “over 6 assists under 2 turnovers”.": "assist to turnover ratio, assists to turnovers, assist to turnover, assist turnover ratio, assists to turnover ratio, assist to turnovers, turnover ratio, ast/to, ast to tov",
+  "Only points, assists and rebounds are known per 36 minutes.": "per 36, per 36 minutes, per minute",
+  "What opponents score is only here as “defense”: what the team allows in 100 possessions while someone plays.": "points allowed, points per game allowed, points against, opponent points, opponents points, points given up, points conceded",
+  "Misses aren't counted here, only what was tried and made.": "missed threes, missed 3s, missed shots, missed free throws, misses, threes missed, shots missed, free throws missed, most missed shots",
+  "Players count for the team they had at the time. Who used to play for a team isn't searched here.": "former, formerly, ex, used to play for, once played for",
+  "Coaches aren't in this app.": "coach, coaches, coaching, head coach, head coaches",
+  "How smart someone plays isn't measured here.": "smart defenders, smart players, smart, smartest, high iq, basketball iq, iq, bbiq",
   "Single games are only counted for points: try “most points in a game”.": "in a game, in 1 game, single game, career high, career highs, season high, season highs, in a single game, game high",
 }).map(([reason, words]) => [list(words), reason]);
 
@@ -290,5 +304,5 @@ export const FILLERS = [...new Set((
   + "make makes making made shoot shoots shot can could does do did done doing will would should how much there these those this here where when why ones other others only just even still any some "
   + "night nightly each every both either right really very pretty most best ever well currently about total please hey ok thanks born "
   + "during regular through team's come comes came coming signed roster's go goes went going put puts putting up pulling pull pulls drop dropping drops grab grabs grabbing dish dishes dishing hit hits hitting knock knocks knocking down sink sinks sinking "
-  + "their theyre were if as same between type types kind kinds level levels skilled talented skill skills ability able team perimeter ratio machine machines monster monsters beast beasts with the most in the known named called name names").split(" ")),
+  + "their theyre were if as same between type types kind kinds level levels skilled talented skill skills ability able team perimeter more ratio club everyone everybody machine machines monster monsters beast beasts with the most in the known named called name names").split(" ")),
   "1 of", "1 of the", "over the", "a lot", "a bunch", "not many", "not much", "how many", "how much", "in the league", "in the nba", "a game", "a night", "per night", "at the", "good at", "great at"];
