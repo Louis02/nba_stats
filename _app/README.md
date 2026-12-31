@@ -28,6 +28,7 @@ The Mac has to be on and awake. Start keeps it awake while it is plugged in and 
 | `static/graphs.js` | Draws the graphs, from the numbers it gets as JSON files (`/graphs/players/2026-27.json` for a season, `/graphs/players/games/points.json` for a stat game by game, `seasons` for one season by season) |
 | `static/search.js` | The Search tab: finds players and teams by name in one file (`/search/names.json`), also with a spelling mistake, and lists the players who fit a description, such as "guards over 20 points" or "most blocks in the 1990s", from the numbers of the graphs. The filters only write in the search box. Remembers what was opened last, on that device |
 | `static/search_words.js` | Understands such a description, by fixed rules |
+| `static/search_vocabulary.js` | The words and phrases it knows: nicknames, kinds of players such as "young" or "stretch big" with the numbers they stand for, times, and what the app has no numbers for |
 | `static/shared.js` | What the scripts of the Graphs and Search tabs both use |
 | `static/theme.js` | Dark by default, and the button that switches to light and remembers it |
 | `static/touch.js` | What a phone needs instead of a mouse: showing the chosen stat, and getting the latest whenever the app is opened |
@@ -84,7 +85,7 @@ rebounds (`REBOUND_SPLIT`) waits until after the shooting: `_as_shown` sees to t
 score works out its own.
 Shooting always shows as made, tried and accuracy (3PM, 3PA, 3P%), for each of the `SHOTS`, through `_shooting_stats`.
 
-A stat that is added there can also be searched for. How else people call it goes in `ALSO_CALLED` in `graphs.py`.
+A stat that is added there can also be searched for. How else people call it goes in `ALSO_CALLED` in `graphs.py`. Any other word or phrase goes in a list in `static/search_vocabulary.js`.
 
 To add a page: add its stats to `nba_data.py`, a page function to `app.py`, and a template that
 extends `base.html`. The main tabs come with `base.html`. Phone-only styles are at the end of `style.css`.

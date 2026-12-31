@@ -198,7 +198,7 @@ TRIES = {"shot_percent": "shots", "three_percent": "threes", "free_throw_percent
 GRAPH_RANKS_LIKE = {
     "true_shooting": "FG%",
     "shooting": "FG%",
-    **dict.fromkeys(("games", "age", "experience", "height", "salary", "draft_pick", "points_high", "double_doubles")),
+    **dict.fromkeys(("games", "age", "experience", "height", "weight", "salary", "draft_pick", "points_high", "double_doubles")),
 }
 # How many different seasons' or games' worth of numbers are kept ready for the graphs.
 GRAPHS_IN_MEMORY = 8
@@ -2410,6 +2410,7 @@ def _player_graph_numbers(season):
             numbers |= {
                 "experience": int((season if past else Season.default)[:4]) - int(player["first_season"][:4]) + 1,
                 "height": 12 * int(feet) + int(inches) if inches else None,
+                "weight": int(player["weight"]) if player["weight"] else None,
                 "draft_pick": int(pick) if pick.isdigit() and int(pick) else None,
             }
         years = contracts.get(row["id"], {}).get("years")
@@ -2708,8 +2709,9 @@ def search_status():
 def search_names():
     """Everyone the Search tab can find: the `playing`, the `teams` and the `past` players, best known first.
 
-    Each is [id, name, what to show under it], then for a team its abbreviation, and for a past player whether
-    their page can be opened: the online copy only has the pages that are saved.
+    Each is [id, name, what to show under it], then for a player of now the facts that aren't stats, for a team its
+    abbreviation, conference and division, and for a past player whether their page can be opened: the online copy
+    only has the pages that are saved.
     """
     players, (_, averages_status) = _players()[0], _averages()
     careers = _careers(_past_changed_at("players"), averages_status["updated"])
@@ -2723,7 +2725,12 @@ def search_names():
     past = sorted((id for id in careers if str(id) not in players), key=by_fame, reverse=True)
     return {
         "playing": [
-            [id, player["name"], " · ".join(filter(None, (player["team"] or "No team", player["position"])))]
+            [
+                id,
+                player["name"],
+                " · ".join(filter(None, (player["team"] or "No team", player["position"]))),
+                {fact: player[fact] for fact in ("country", "before_nba", "number")} | {"draft": player["draft"][0]},
+            ]
             for id in playing
             for player in [players[str(id)]]
         ],
@@ -2733,6 +2740,7 @@ def search_names():
                 f"{row['TeamCity']} {row['TeamName']}",
                 f"{row['WINS']}-{row['LOSSES']} · {row['Conference']}ern Conference",
                 team_names.find_team_name_by_id(row["TeamID"])["abbreviation"],
+                [f"{row['Conference']}ern", row["Division"]],
             ]
             for row in _standings()[0]
         ],

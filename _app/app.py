@@ -49,7 +49,6 @@ def standings(by):
 def search():
     # The searching itself happens in static/search.js, with the names from the file below and the graphs' numbers.
     stats, choices = graphs.stats_of("players"), nba_data.graph_choices("players")
-    choices["spans"].pop(nba_data.CAREER, None)  # A search through "any season" finds the best seasons instead.
     return render_template(
         "search.html",
         stats=stats,
