@@ -30,6 +30,8 @@ const NOTHING_ELSE = "game_score";  // What "best players" are best at, if nothi
 const SLASHED = ["points", "rebounds", "assists"];  // The order in "25/10/5".
 const SHOOTING = ["shot_percent", "three_percent", "free_throw_percent"];  // And in "50/40/90".
 const LIMITED = { best: "Top", worst: "Bottom", high: "Highest", low: "Lowest" };
+const CM = 2.54;  // In an inch.
+const POUNDS = 2.2046;  // In a kilo.
 const SHORTEST_TO_CORRECT = 5;
 const LONG_WORD = 9;  // From here on, two letters may be wrong.
 
@@ -140,11 +142,12 @@ export function vocabularyOf(stats, teams, players) {
     }
     return corrected.get(word);
   }
-  return { kinds, stats, correct };
+  const surnames = new Set(players.filter(({ group }) => group === "playing").map(({ name }) => plain(name).replace(/ (jr|sr|i+|iv)$/, "").split(" ").at(-1)));
+  return { kinds, stats, correct, surnames };
 }
 
 /** `playoffsYear` is when the season of the latest playoffs began. */
-export function understand(text, { kinds, stats, correct }, thisYear, playoffsYear) {
+export function understand(text, { kinds, stats, correct, surnames }, thisYear, playoffsYear) {
   const words = wordsIn(text.toLowerCase());
   for (const word of words) word.word = correct(word.word);
   const at = (i) => words[i]?.word;
@@ -170,7 +173,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     const [, minus, money, digits, after] = found;
     let next = i + 1;
     const meters = /^[12]\.\d\d$/.test(digits) && !money && isAny(next, "m", "meter", "meters", "metres");
-    if (meters || isAny(next, "cm")) return { value: Math.round(digits * (meters ? 100 : 1) / 2.54), stat: "height", next: next + 1 };
+    if (meters || isAny(next, "cm")) return { value: Math.round(digits * (meters ? 100 : 1) / CM), stat: "height", times: 1 / CM, next: next + 1 };
     // "6 foot 10", "6 ft 10 in"
     if (!joined && digits >= 5 && digits <= FEET && isAny(next, "foot", "feet", "ft", "-") && /^(\d|1[01])$/.test(at(next + 1)) && (at(next) !== "-" || (!phrase("stat", next + 2) && !isAny(next + 2, "-", "/") && digits <= 7))) {
       const inches = Number(at(next + 1));
@@ -182,7 +185,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     const millions = isAny(next, "m", "mil", "mill", "million", "millions");
     if (millions) next++;
     if (millions && isAny(next, "dollar", "dollars", "bucks")) next++;
-    if (isAny(next, "kg", "kgs", "kilo", "kilos", "kilograms")) return { value: Math.round(digits * 2.2046), stat: "weight", next: next + 1 };
+    if (isAny(next, "kg", "kgs", "kilo", "kilos", "kilograms")) return { value: Math.round(digits * POUNDS), stat: "weight", times: POUNDS, next: next + 1 };
     const pounds = isAny(next, "lb", "lbs", "pound", "pounds", "pounders", "pounder");
     if (pounds) next++;
     const plus = after === "+" || isAny(next, "plus", "+");
@@ -317,6 +320,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     let { next } = first;
     let sign = compared?.meaning.sign || first.sign;
     let last = isAny(next, "to", "-", "–", "through", "thru", ...(between ? ["and"] : [])) && number(next + 1);
+    if (last?.times && !first.stat) first.value = Math.round(first.value * last.times);  // "Between 90 and 100 kg"
     if (last && last.value < first.value) last = null;
     if (last) next = last.next;
     let better = false;
@@ -392,7 +396,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
   /** "Most points", "top 10 in assists", "by steals", "youngest" or just "points". */
   function order(i) {
     // "3 best passers", "10 tallest guards"
-    const amount = /^\d{1,2}$/.test(at(i)) && !isAny(i - 1, "top", "best") && (phrase("superlative", i + 1) || phrase("order", i + 1)) && order(i + 1);
+    const amount = /^\d{1,2}$/.test(at(i)) && !time(i) && !isAny(i - 1, "top", "best") && (phrase("superlative", i + 1) || phrase("order", i + 1)) && order(i + 1);
     if (amount && amount.said && !amount.limit) return { ...amount, limit: Number(at(i)), label: `${amount.label}, only ${at(i)}` };
     const superlative = phrase("superlative", isAny(i, "most", "by") && phrase("superlative", i + 1) ? i + 1 : i);
     if (superlative) return ordered(superlative.meaning.stat, superlative.meaning.direction, superlative.next);
@@ -472,6 +476,9 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     if (college) {
       const after = phrase("college after", college.next);
       const other = phrase("team", i);
+      // "Butler points" is about Jimmy Butler, but "Butler guards" are from there.
+      const { next } = college;
+      if (!cue && !after && next === i + 1 && surnames.has(at(i)) && (phrase("stat", next) || (pieces.at(-1)?.order && (next === words.length || isAny(next, ...WORDS.AVERAGING))))) return null;
       if (cue || after || !other || other.next < college.next) return { ...college.meaning, next: after?.next ?? college.next };
     }
     const country = phrase("origin", i);
@@ -519,6 +526,7 @@ export function understand(text, { kinds, stats, correct }, thisYear, playoffsYe
     const stat = isAny(i, "more", "higher", "better", "fewer", "less", "lower") && phrase("stat", i + 1);
     const lower = isAny(i, "fewer", "less", "lower") || (stat && at(i) === "better" && stats[stat.meaning].less_is_better);
     const about = stat ? at(stat.next) === "than" && { stat: stat.meaning, sign: lower ? "<" : ">", next: stat.next + 1 }
+      : compared && at(i) === "better" && !unknown.length && !pieces.some(({ player }) => player) ? { stat: NOTHING_ELSE, sign: ">", next: compared.next }
       : compared?.meaning.stat && { ...compared.meaning, next: compared.next };
     const other = about && player(about.next);
     return other && { stat: about.stat, sign: about.sign, than: other.player, label: `${stats[about.stat].label} ${COMPARED_AS[about.sign]} ${other.player.name}`, next: other.next };

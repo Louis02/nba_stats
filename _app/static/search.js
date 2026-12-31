@@ -227,6 +227,9 @@ async function answer(question) {
     const span = career ? "whole careers" : lastGames ? `the last ${lastGames} games` : `${playoffs ? "the " : ""}${seasonName(from)}${playoffs ? " playoffs" : ""}`;
     if (!fileOf(from, question)) throw new CannotSay(`There are no stats for ${span}${online ? " on the phone version yet" : " yet"}.`);
     rows = await loadRows(career ? THIS_YEAR : from);
+    if (players.length && !rows.some(({ id }) => players.includes(id))) {
+      throw new CannotSay(`${players.map((id) => byId.get(id).name).join(" and ")} didn't play in ${span}.`);
+    }
     const missing = played.find((stat) => rows.length && !rows.some((row) => known(row[stat])) && !(tens.length && TENS.includes(stat)));
     if (missing && !historyOf(missing)) throw new CannotSay(onlyNow(missing));
     if (missing) throw new CannotSay(`There is no “${STATS[missing].label}” for ${span}.`);
@@ -452,7 +455,7 @@ function show() {
   if (!typed && !pieces.length) showStart();
   // "Most triple doubles ever" has nothing left to list.
   else if (asides.length && !unknown.length && pieces.every(({ when }) => when)) showNames(matches, whole ? "" : asides.join(" "));
-  else if (pieces.length || compares) showPlayers(understood, turn, whole && !typed.includes(" ") ? matches.filter(({ words, group }) => group !== "teams" && words.includes(typed)) : []);
+  else if (pieces.length || compares) showPlayers(understood, turn, whole && /^[\p{L}\p{M}'’.]+$/u.test(input.value.trim()) ? matches.filter(({ words, group }) => group !== "teams" && words.includes(typed)) : []);
   else if (matches.length || onlyPeople) showNames([...new Set([...people, ...matches])]);
   else if (asides.length) results.replaceChildren(...asides.map(message));
   else {
