@@ -188,7 +188,7 @@ export function understand(text, { kinds, stats, correct, surnames }, thisYear, 
     if (isAny(next, "kg", "kgs", "kilo", "kilos", "kilograms")) return { value: Math.round(digits * POUNDS), stat: "weight", times: POUNDS, next: next + 1 };
     const pounds = isAny(next, "lb", "lbs", "pound", "pounds", "pounders", "pounder");
     if (pounds) next++;
-    const plus = after === "+" || isAny(next, "plus", "+");
+    const plus = after === "+" || (isAny(next, "plus", "+") && !phrase("stat", next));  // Not in "5 plus-minus".
     if (plus && after !== "+") next++;
     const about = isAny(next, "ish");
     if (about) next++;

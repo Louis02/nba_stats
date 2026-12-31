@@ -109,7 +109,7 @@ const COMPARE = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, b) => a
 /** Who the words that mean nothing else are about, as {found, guessed, unknown}: for each name the players that fit, whose
  * name is nearly spelled like that, and the rest. */
 function peopleIn(unknown) {
-  const runs = Object.values(Object.groupBy(unknown, ({ run }) => run));
+  const runs = [...new Set(unknown.map(({ run }) => run))].map((run) => unknown.filter((word) => word.run === run));
   // Only the word that is being typed can be the start of a name.
   const typing = unknown.at(-1)?.end === input.value.trimEnd().length && unknown.at(-1).word;
   const found = runs.map((run) => named(run.map(({ word }) => word).join(" "), (part, word) => word === part || (part === typing && part.length >= SHORTEST_NAME && word.startsWith(part)))
@@ -448,7 +448,7 @@ function show() {
   const whole = matches.some(({ words }) => typed.split(" ").every((part) => words.includes(part)));
   const people = understood.pieces.flatMap(({ player, team, not }) => (not ? [] : [player ?? byId.get(team?.id)].filter(Boolean)));
   const onlyPeople = people.length > 0 && people.length === understood.pieces.length && !unknown.length && !asides.length;
-  const compares = versus && people.length + Object.keys(Object.groupBy(unknown, ({ run }) => run)).length > 1 && !people.some(({ group }) => group === "teams") && peopleIn(unknown).unknown.length === 0;
+  const compares = versus && people.length + new Set(unknown.map(({ run }) => run)).size > 1 && !people.some(({ group }) => group === "teams") && peopleIn(unknown).unknown.length === 0;
   const name = !compares && (onlyPeople || (matches.length > 0 && (unknown.length > 0 || (whole && understood.pieces.every(({ soft }) => soft)))));
   pieces = name ? [] : understood.pieces;
   showChips(pieces);
