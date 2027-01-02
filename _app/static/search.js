@@ -27,7 +27,7 @@ const MOST_STATS = 4;  // That a row has room for.
 const SAY_LOADING_AFTER_MS = 300;  // Most numbers are there sooner, and then it would only flicker.
 const FULL_SEASON_GAMES = 82;
 const EXAMPLES = [
-  "guards over 20 points", "tall guards who can shoot", "young playmakers in the west", "averaging a double-double", "most points in a game",
+  "most assists", "best field goal accuracy", "guards over 20 points", "tall guards who can shoot", "young playmakers in the west", "averaging a double-double", "most points in a game",
   "underpaid", "heating up", "players from france", "lebron vs kd", "lakers most points ever", "most blocks in the 90s", "best career scorers",
 ];
 // What a player keeps, so that this season's list also says it about an earlier season.
@@ -233,6 +233,7 @@ async function answer(question) {
     const missing = played.find((stat) => rows.length && !rows.some((row) => known(row[stat])) && !(tens.length && TENS.includes(stat)));
     if (missing && !historyOf(missing)) throw new CannotSay(onlyNow(missing));
     if (missing) throw new CannotSay(`There is no “${STATS[missing].label}” for ${span}.`);
+    if (career) notes.push("These are averages per game, not totals.");
     if (career && teams.length) notes.push("A career counts for the last team of a player.");
   } else {
     const now = played.find((stat) => !historyOf(stat));
@@ -447,7 +448,10 @@ function show() {
   // someone has those initials.
   const whole = matches.some(({ words }) => typed.split(" ").every((part) => words.includes(part)));
   const people = understood.pieces.flatMap(({ player, team, not }) => (not ? [] : [player ?? byId.get(team?.id)].filter(Boolean)));
-  const onlyPeople = people.length > 0 && people.length === understood.pieces.length && !unknown.length && !asides.length;
+  // "Lakers players" is a list, unlike "the lakers" or "lakers and celtics".
+  const besides = understood.pieces.toReversed().reduce((text, { start, end }) => text.slice(0, start) + text.slice(end), input.value).replace(/\b(and|or|the)\b/gi, "");
+  const asksList = !versus && /\p{L}/u.test(besides) && people.some(({ group }) => group === "teams");
+  const onlyPeople = !asksList && people.length > 0 && people.length === understood.pieces.length && !unknown.length && !asides.length;
   const compares = versus && people.length + new Set(unknown.map(({ run }) => run)).size > 1 && !people.some(({ group }) => group === "teams") && peopleIn(unknown).unknown.length === 0;
   const name = !compares && (onlyPeople || (matches.length > 0 && (unknown.length > 0 || (whole && understood.pieces.every(({ soft }) => soft)))));
   pieces = name ? [] : understood.pieces;
@@ -455,7 +459,8 @@ function show() {
   if (!typed && !pieces.length) showStart();
   // "Most triple doubles ever" has nothing left to list.
   else if (asides.length && !unknown.length && pieces.every(({ when }) => when)) showNames(matches, whole ? "" : asides.join(" "));
-  else if (pieces.length || compares) showPlayers(understood, turn, whole && /^[\p{L}\p{M}'’.]+$/u.test(input.value.trim()) ? matches.filter(({ words, group }) => group !== "teams" && words.includes(typed)) : []);
+  // "Players" and "league leaders" ask for nobody in particular.
+  else if (pieces.length || compares || (!unknown.length && !asides.length && !matches.length && !onlyPeople)) showPlayers(understood, turn, whole && /^[\p{L}\p{M}'’.]+$/u.test(input.value.trim()) ? matches.filter(({ words, group }) => group !== "teams" && words.includes(typed)) : []);
   else if (matches.length || onlyPeople) showNames([...new Set([...people, ...matches])]);
   else if (asides.length) results.replaceChildren(...asides.map(message));
   else {

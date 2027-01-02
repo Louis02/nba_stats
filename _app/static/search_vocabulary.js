@@ -44,15 +44,16 @@ export const OR_MORE = list("more, above, over, higher, greater, up, older, tall
 export const OR_LESS = list("less, fewer, under, below, lower, younger, shorter, smaller, lighter");
 
 export const ORDERS = {
-  best: list("best, top, leading, greatest, good, great, elite, excellent, amazing, strong, solid, finest, premier, really good, very good"),
+  top: list("top, tpo, leading, no 1, number 1"),
+  best: list("best, bst, bets, greatest, good, great, elite, excellent, amazing, strong, solid, finest, premier, really good, very good"),
   worst: list("worst, bad, poor, terrible, awful, weak, horrible, poorest, weakest, bottom, really bad, very bad"),
-  high: list("most, highest, biggest, largest, max, high, higher, the most, a lot of, lots of, many, tons of"),
+  high: list("most, mots, msot, mst, highest, biggest, largest, max, high, higher, the most, a lot of, lots of, many, tons of"),
   low: list("fewest, lowest, least, smallest, low, lower, the least, few, not many, no, zero, rarely"),
   without: list("dont, doesnt, do not, does not, cant, cannot, can not, never, wont, non, not good at, bad at"),
 };
 export const SUPERLATIVES = Object.entries({
   "age high": "who is older, whos older, oldest, most senior", "age low": "who is younger, whos younger, youngest",
-  "height high": "who is taller, whos taller, who is bigger, tallest, biggest players, longest", "height low": "who is shorter, whos shorter, shortest, smallest players, smallest",
+  "height high": "biggest, who is taller, whos taller, who is bigger, tallest, biggest players, longest", "height low": "who is shorter, whos shorter, shortest, smallest players, smallest",
   "weight high": "who is heavier, whos heavier, heaviest", "weight low": "lightest, skinniest",
   "experience high": "most experienced, longest career, longest careers, most seasons", "experience low": "least experienced, newest",
   "salary high": "who makes more, who earns more, who is paid more, who gets paid more, highest paid, best paid, richest, most expensive, most money, biggest contract, biggest contracts, biggest salary, top paid, highest earning, highest earners, top earners",
@@ -60,7 +61,11 @@ export const SUPERLATIVES = Object.entries({
   "free_throw_percent low": "cant shoot free throws, cant make free throws, cant hit free throws, bad at free throws",
   "three_percent low": "cant shoot threes, cant shoot 3s, cant shoot from three, cant shoot from deep, cant shoot, can not shoot, cannot shoot, non shooter, non shooters, bad shooters, bad shooter, bricklayer, bricklayers",
   "turnovers low": "without turnovers, without turning it over, careful, careful with the ball, take care of the ball, takes care of the ball, good with the ball, sure handed",
-  "free_throw_percent high": "never miss free throws, never misses free throws, automatic from the line, automatic at the line",
+  "shots_made high": "most fg, most fgs, most shots that go in",
+  "free_throws_made high": "most ft, most fts, ft leaders, ft leader",
+  "three_percent high": "shoots the best, shoot the best, shoots best, shoot best, best shot, best shots, best shooter, best shooters",
+  "game_score high": "best draft pick, best draft picks, highest rated, best rated, top rated, most valuable, best overall, most impressive, most talented, most skilled",
+  "free_throw_percent high": "best ft, best fts, never miss free throws, never misses free throws, automatic from the line, automatic at the line",
   "true_shooting low": "inefficient, least accurate",
   "turnovers high": "turnover prone, careless, sloppy, most careless, turnover machine, turnover machines",
   "points_change high": "hot, hottest, heating up, on fire, trending up, most improved lately, surging, hot streak, on a run, hot right now, on a hot streak, on a heater, getting hot, red hot",
@@ -69,6 +74,14 @@ export const SUPERLATIVES = Object.entries({
   "points_high high": "highest scoring game, highest scoring games, biggest scoring game, biggest game, biggest games, best game, best games",
   "minutes high": "busiest, workhorse, workhorses", "games high": "most durable, healthiest, iron man, iron men, ironman",
 }).flatMap(([order, words]) => list(words).map((word) => [word, order.split(" ")]));
+
+// What can be made or missed, by the stat that says how often it goes in, and the words that ask for that stat.
+export const SHOTS = {
+  shot_percent: list("field goal, field goals, fg, fgs, shot, shots, 2 point, 2 pointer, overall shooting, basket"),
+  three_percent: list("3, 3s, threes, 3 point, 3 points, 3 pointer, 3 pointers, 3pt, 3pts, 3 ball, deep, long range, long distance, beyond the arc"),
+  free_throw_percent: list("free throw, free throws, ft, fts, foul shot, foul shots, foul line, free throw line, charity stripe"),
+};
+export const ACCURACY_WORDS = list("accuracy, %, percentage, percentages, percent, pct, perc, percentile, shooting, shooting percentage, shooter, shooters, efficiency, success, conversion");
 
 // --- Who
 
@@ -270,11 +283,11 @@ export const NOT_HERE = Object.entries({
   "The app has the last 5, 10 or 20 games, but not a week or a month.": "last week, last month, this month, this week, past week, past month, on christmas, christmas day, on christmas day, christmas games, opening night, in january, in february, in march, in april, in october, in november, in december, january, february, march, april, october, november, december",
   "The numbers are averages per game, not totals.": "total, totals, in total, altogether, combined, cumulative,  in all",
   [NOT_COUNTED]: "triple double, triple doubles, 50 point games, 50 point game, 40 point games, 40 point game, 30 point games, 60 point games, quadruple double, quadruple doubles",
-  "Fouls made aren't in this app, only fouls drawn.": "fouls, foul, foul trouble, fouls committed, personal fouls, technicals, technical fouls, ejections",
+  "Fouls made aren't in this app, only fouls drawn.": "fouls, foul, foul trouble, fouls committed, personal fouls, technicals, technical fouls, techs, tech fouls, shooting fouls, offensive fouls, ejections",
   "Nothing in this app compares a player with last season. For the last 10 games, try “heating up”.": "improved, most improved, improvement, breakout, breakouts, breakout player, breakout players, improving, leap, regressed, declining",
   "Which hand someone shoots with, wingspan and jumping aren't in this app.": "left handed, lefty, lefties, right handed, wingspan, vertical, athletic, most athletic, jumpers, fastest, quickest, strongest, speed",
   "Player Efficiency Rating, win shares and similar aren't in this app. “Game Score” is the closest.": "player efficiency rating, win shares, ws, ws 48, vorp, bpm, box plus minus, raptor, epm, lebron metric, war",
-  "NBA.com's lists here don't have the finer counts, such as deflections, drives or kinds of shots.": "handles, best handles, ball handling, dribbling, ankle breakers, deflections, deflection, hustle, hustle stats, charges, charges taken, charges drawn, screen assists, screens, potential assists, secondary assists, hockey assists, touches, drives, dribbles, pull up, pull ups, pull up threes, pull up jumpers, catch and shoot, catch and shoot threes, step back, step backs, stepback, corner threes, corner 3s, floaters, hook shots, isolation, iso, post ups, post up, pick and roll, contested shots, contested rebounds, wide open threes, open threes, loose balls, box outs",
+  "NBA.com's lists here don't have the finer counts, such as deflections, drives or kinds of shots.": "and ones, handles, best handles, ball handling, dribbling, ankle breakers, deflections, deflection, hustle, hustle stats, charges, charges taken, charges drawn, screen assists, screens, potential assists, secondary assists, hockey assists, touches, drives, dribbles, pull up, pull ups, pull up threes, pull up jumpers, catch and shoot, catch and shoot threes, step back, step backs, stepback, corner threes, corner 3s, floaters, hook shots, isolation, iso, post ups, post up, pick and roll, contested shots, contested rebounds, wide open threes, open threes, loose balls, box outs",
   "Not in this app: “Points per 36 minutes” and “Usage” come closest.": "per 100, per 100 possessions, per 48, points per possession, ppp, points per shot, free throw rate, possessions",
   "Steals and blocks aren't added up or shared out here. Try “steals and blocks”.": "stocks, steal percentage, steal rate, steal %, block percentage, block rate, block %",
   "Fantasy points aren't in this app. “Game Score” is the closest.": "fantasy, fantasy points, fantasy scoring, dfs",
@@ -287,13 +300,15 @@ export const NOT_HERE = Object.entries({
   "Misses aren't counted here, only what was tried and made.": "missed threes, missed 3s, missed shots, missed free throws, misses, threes missed, shots missed, free throws missed, most missed shots",
   "Players count for the team they had at the time. Who used to play for a team isn't searched here.": "former, formerly, ex, used to play for, once played for",
   "Coaches aren't in this app.": "coach, coaches, coaching, head coach, head coaches",
+  "Only single players are listed, not pairs or line-ups.": "duo, duos, trio, trios, lineup, lineups, tandem, tandems, pair, pairs, big 3, starting 5 lineup",
+  "How popular someone is isn't in this app.": "popular, most popular, famous, most famous, favorite, favourite, most followers, jersey sales",
   "How smart someone plays isn't measured here.": "smart defenders, smart players, smart, smartest, high iq, basketball iq, iq, bbiq",
   "Single games are only counted for points: try “most points in a game”.": "in a game, in 1 game, single game, career high, career highs, season high, season highs, in a single game, game high",
 }).map(([reason, words]) => [list(words), reason]);
 
 // --- Words that only join the others
 
-export const JOINERS = list("vs, versus, v, or, and, against, compared to, compared with, &");
+export const JOINERS = list("plus, vs, versus, v, or, and, against, compared to, compared with, &");
 export const VERSUS = list("vs, versus, v, compared to, compared with, compare, comparison, better than");
 export const NOT = list("not, non, except, except for, excluding, excludes, besides, other than, without, not including, minus, aside from, apart from, but not, no, isnt, arent, who isnt, who arent, not from, not on, ignoring");
 export const FILLERS = [...new Set((
