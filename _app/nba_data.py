@@ -28,6 +28,7 @@ from nba_api.live.nba.endpoints import boxscore
 from nba_api.live.nba.library.http import NBALiveHTTP
 from nba_api.stats.endpoints import (
     commonplayerinfo,
+    drafthistory,
     leaguedashplayerstats,
     leaguedashteamstats,
     leaguegamefinder,
@@ -45,6 +46,7 @@ from nba_api.stats.library.parameters import Season
 from nba_api.stats.static import teams as team_names
 
 import cap_sheets
+import draft
 import estimates
 import injury_report
 import predictions
@@ -202,6 +204,11 @@ GRAPH_RANKS_LIKE = {
 }
 # How many different seasons' or games' worth of numbers are kept ready for the graphs.
 GRAPHS_IN_MEMORY = 8
+
+# What the Draft tab shows of each player's career.
+DRAFT_STATS = ("Games", "MIN", "PTS", "REB", "AST", "STL", "BLK", "FG%", "3P%")
+# The oldest drafts went on for up to 20 rounds. After these, only who made it to the NBA is shown.
+DRAFT_ROUNDS = 2
 
 # What the graphs use from NBA.com's other tables, one request each:
 # (table, how many of the last games it covers, {our name for a stat: its column}). With 0 it covers them all.
@@ -471,6 +478,7 @@ def refresh_league():
         _schedule,
         _player_list,
         _rosters,
+        _drafts,
         _games,
         _averages,
         _team_averages,
@@ -2098,6 +2106,7 @@ def player_page(player_id):
     return player | {
         "id": player_id,
         "facts": _facts(player, len({row["season"] for row in seasons})),
+        "draft_class": _draft_class(player),
         **_by_span("players", player_id, seasons, _career_to_date(player, latest if season == Season.default else None)),
         "teams": teams,
         "contract": _contracts().get(player_id),
@@ -2161,6 +2170,12 @@ def _facts(player, season_count):
         "NBA seasons": season_count or "None yet",
     }
     return {label: text for label, text in facts.items() if text}
+
+
+def _draft_class(player):
+    """The year of the draft a player was in, if the Draft tab has it."""
+    year = player["draft"][0]
+    return int(year) if year and FIRST_SEASONS["players"][:4] <= year < "A" else None
 
 
 def _number(stat, value):
@@ -2699,6 +2714,166 @@ def _past_numbers(kind, changed_at):
                 if value is not None:
                     stats.setdefault(stat, {}).setdefault(str(id), []).extend((int(season[:4]), value))
     return names, stats
+
+
+def _fetch_drafts():
+    """Every pick of every draft, newest draft first, except for those before the first season with stats."""
+    table = drafthistory.DraftHistory(league_id="00", timeout=NBA_TIMEOUT_SECONDS).draft_history
+    picks = [
+        {
+            "year": int(row["SEASON"]),
+            "round": row["ROUND_NUMBER"],
+            "pick": row["OVERALL_PICK"],  # 0 for some of the earliest.
+            "id": row["PERSON_ID"],
+            "name": row["PLAYER_NAME"],
+            "team_id": row["TEAM_ID"],
+            "team": row["TEAM_ABBREVIATION"],
+            "before_nba": row["ORGANIZATION"] or "",
+        }
+        for row in _rows(table)
+        if row["SEASON"] >= FIRST_SEASONS["players"][:4]
+    ]
+    if not picks:
+        raise ValueError("NBA.com's list of drafts is empty")
+    return sorted(picks, key=lambda pick: (-pick["year"], pick["round"], pick["pick"] or math.inf))
+
+
+def _drafts():
+    return _load("drafts", _fetch_drafts, SAVE_AGAIN_AFTER_SECONDS)
+
+
+def _graded_drafts():
+    """Every draft as {year: picks}, newest first, each pick with the player's career and how it compares to the others
+    of that draft, plus status."""
+    picks, status = _drafts()
+    players, players_status = _players()
+    _, averages_status = _averages()
+    return (
+        _drafts_with_careers(_past_changed_at("players"), status["updated"], players_status["updated"], averages_status["updated"]),
+        _combine(status, players_status, averages_status),
+    )
+
+
+def _career_worth(stats):
+    """One number for a whole career, to compare those of one draft, from its averages.
+
+    It is how good the games were, by their Game Score, times how many there were. Squared, so that a great career
+    beats a long one.
+    """
+    numbers = {name: _number(name, value) for name, value in stats.items()}
+    if numbers["DREB"] is None:  # The early seasons didn't tell the two kinds of rebounds apart.
+        numbers["DREB"] = numbers["REB"]
+    return stats["Games"] * max(_box_score(numbers | {"PF": 0}), 0) ** 2  # The averages have no fouls.
+
+
+@lru_cache(1)
+def _drafts_with_careers(past_changed_at, *updated):
+    """What _graded_drafts gives. Kept until one of the stats it is made from is `updated`."""
+    players, updated = _players()[0], updated[-1]
+    averages = {row["id"]: row for row in _career_averages(past_changed_at, updated)}
+    careers = _careers(past_changed_at, updated)
+    teams = {team["id"]: team["abbreviation"] for team in team_names.get_teams()}
+
+    def with_career(pick):
+        player, career = players.get(str(pick["id"])), careers.get(pick["id"])
+        stats = averages[pick["id"]]["stats"] if career else dict.fromkeys(DRAFT_STATS, NO_RECORD)
+        return pick | {
+            "stats": {name: stats[name] for name in DRAFT_STATS},
+            "games": stats["Games"] if career else 0,
+            "points": career and _number("PTS", stats["PTS"]) or 0,
+            "total": _career_worth(stats) if career else 0,
+            # Where they play now, or played last.
+            "last_team": teams.get(player["team_id"]) if player and player["team_id"] else career and career["teams"][-1],
+            "playing": bool(player),
+            "has_page": bool(career or player),
+        }
+
+    return {year: draft.graded(list(map(with_career, picks))) for year, picks in groupby(_drafts()[0], key=lambda pick: pick["year"])}
+
+
+def draft_page(year=None):
+    """Return one year's draft, the latest unless another is given, plus status. None if there wasn't one."""
+    drafts, status = _graded_drafts()
+    latest = next(iter(drafts))
+    year = year or latest
+    if year not in drafts:
+        return None
+    picks = drafts[year]
+    return {
+        "year": year,
+        "years": list(drafts),
+        "lottery_year": _lottery_year(latest),
+        "highlights": draft.highlights(picks, latest - year),
+        "picks": [pick for pick in picks if pick["round"] <= DRAFT_ROUNDS or pick["place"]],
+        "count": len(picks),
+        "played": sum(pick["place"] is not None for pick in picks),
+    }, status
+
+
+def draft_team_page(team_id=None):
+    """Return everyone a team has drafted, newest first, plus status. Without a team, it is the first in the alphabet.
+    None if there is no such team."""
+    drafts, status = _graded_drafts()
+    teams = sorted((f"{row['TeamCity']} {row['TeamName']}", row["TeamID"]) for row in _standings()[0])
+    team_id = team_id or teams[0][1]
+    name = next((name for name, id in teams if id == team_id), None)
+    if not name:
+        return None
+    picks = [pick for picks in drafts.values() for pick in picks if pick["team_id"] == team_id]
+    return {
+        "team": name,
+        "teams": teams,
+        "lottery_year": _lottery_year(next(iter(drafts))),
+        "best": sorted((pick for pick in picks if pick["total"]), key=lambda pick: -pick["total"])[:2 * draft.HIGHLIGHTS],
+        "picks": [pick for pick in picks if pick["round"] <= DRAFT_ROUNDS or pick["place"]],
+    }, status
+
+
+def draft_worth_page():
+    """Return what came of each place in the draft, plus status."""
+    drafts, status = _graded_drafts()
+    latest = next(iter(drafts))
+    rows, years = draft.worth([pick for picks in drafts.values() for pick in picks], latest)
+    return {
+        "rows": rows,
+        "first": years[0],
+        "last": years[-1],
+        "lottery_year": _lottery_year(latest),
+        "long_career": draft.LONG_CAREER_GAMES,
+        "star_points": draft.STAR_POINTS,
+    }, status
+
+
+def _lottery_year(latest):
+    """The year of the draft after this season, or None when it is over already or its lottery's rules aren't known."""
+    year = int(Season.default[:4]) + 1
+    return year if year > latest and year in draft.LOTTERY_YEARS else None
+
+
+def lottery_page():
+    """Return every team's chances in the next draft lottery if the season ended today, plus status.
+    None when there is no lottery to look forward to."""
+    drafts, drafts_status = _drafts()
+    year = _lottery_year(drafts[0]["year"])
+    if not year:
+        return None
+    standings, status = _standings()
+    conferences = [
+        [
+            {
+                "id": row["TeamID"],
+                "city": row["TeamCity"],
+                "name": row["TeamName"],
+                "record": f"{row['WINS']}-{row['LOSSES']}",
+                "won": row["WinPCT"],
+            }
+            for row in sorted(standings, key=lambda row: row["PlayoffRank"])
+            if row["Conference"] == conference
+        ]
+        for conference in ("West", "East")
+    ]
+    chances, others = draft.lottery(conferences, year)
+    return {"lottery_year": year, "chances": chances, "others": others, "top": draft.TOP, "worst": draft.WORST}, _combine(status, drafts_status)
 
 
 def search_status():

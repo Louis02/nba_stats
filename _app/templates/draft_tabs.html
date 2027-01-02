@@ -1,0 +1,11 @@
+{# The Draft tab's own tabs, and what they share. #}
+{% extends "base.html" %}
+{% from "tabs.html" import tabs %}
+{% set main_tab = "draft" %}
+
+{% block content %}
+{% set pages = [("draft", "Classes"), ("draft_lottery", "Lottery"), ("draft_team", "By team"), ("draft_worth", "Pick value")] %}
+{# Between a draft and the next season there is no lottery to look forward to. #}
+{{ tabs(pages if draft.lottery_year else pages[:1] + pages[2:], request.endpoint) }}
+{% block tab %}{% endblock %}
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends "draft_tabs.html" %}
+{% from "logo.html" import team_logo %}
+{% block title %}{{ draft.lottery_year }} draft lottery{% endblock %}
+
+{% macro team_name(team) %}<span class="draft-team">{{ team_logo(team.id) }}<a href="{{ url_for('team', team_id=team.id) }}"><span class="draft-city">{{ team.city }} </span>{{ team.name }}</a></span>{% endmacro %}
+
+{% block tab %}
+<section class="player-section">
+  <h2>If the season ended today</h2>
+  <p class="section-note">16 teams have balls in the lottery, worst record first. The {{ draft.worst }} worst get fewer, so that nobody loses on purpose, but can't drop below pick 12.
+    {% for team in draft.chances if team.barred %}The {{ team.name }} can't get {{ team.barred if team.barred == "No. 1" else "a " ~ team.barred ~ " pick" }}, because they just did{{ " two years in a row" if team.barred != "No. 1" }}. {% endfor %}</p>
+  <div class="seasons draft">
+    <table>
+      <thead><tr><th>Team</th><th>No. 1</th><th>Top {{ draft.top }}</th><th>Balls</th><th>Lowest</th><th>Record</th></tr></thead>
+      <tbody>
+        {% for team in draft.chances %}
+        <tr>
+          <td>{{ team_name(team) }}</td>
+          <td class="draft-share" style="--share: {{ "%.1f%%"|format(team.first) }}">{{ "%.1f%%"|format(team.first) }}</td>
+          <td class="draft-share" style="--share: {{ "%.0f%%"|format(team.top) }}">{{ "%.0f%%"|format(team.top) }}</td>
+          <td>{{ team.balls }}</td>
+          <td>{{ team.lowest }}</td>
+          <td>{{ team.record }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <p class="section-note games-note">These are each team's own picks. Some were traded to another team, which isn't shown here.</p>
+</section>
+<section class="player-section">
+  <h2>After the lottery</h2>
+  <p class="section-note">The other teams pick from the worst record to the best.</p>
+  <div class="seasons draft">
+    <table>
+      <thead><tr><th>Team</th><th>Record</th><th>Pick</th></tr></thead>
+      <tbody>
+        {% for team in draft.others %}
+        <tr><td>{{ team_name(team) }}</td><td>{{ team.record }}</td><td>{{ draft.chances|length + loop.index }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}

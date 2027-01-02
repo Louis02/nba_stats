@@ -1,14 +1,18 @@
 {# Choosing what a page's stats are about: a season, its playoffs, the last games, or everything. #}
 
-{# `spans` is a list of (address, name). Choosing one goes there. #}
-{% macro span_picker(spans, current) %}
+{# `choices` is a list of (address, name). Choosing one goes there. #}
+{% macro picker(choices, current, label) %}
 <form class="day-picker">
-  <select id="span" aria-label="Season, playoffs or last games" autocomplete="off" onchange="location.href = this.value">
-    {% for address, name in spans %}
-    <option value="{{ address }}"{% if name == current %} selected{% endif %}>{{ name }}{{ " season" if name[-1].isdigit() }}</option>
+  <select id="span" aria-label="{{ label }}" autocomplete="off" onchange="location.href = this.value">
+    {% for address, name in choices %}
+    <option value="{{ address }}"{% if name == current %} selected{% endif %}>{{ caller(name) if caller else name }}</option>
     {% endfor %}
   </select>
 </form>
+{% endmacro %}
+
+{% macro span_picker(spans, current) %}
+{% call(name) picker(spans, current, "Season, playoffs or last games") %}{{ name }}{{ " season" if name[-1].isdigit() }}{% endcall %}
 {% endmacro %}
 
 {# The averages of one player or team, with what to choose from. The rest is in the table on their Stats page, at

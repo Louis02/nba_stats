@@ -205,6 +205,41 @@ def graph_history(kind, span, stat):
     return numbers
 
 
+@app.route("/draft")
+@app.route("/draft/<int:year>")
+def draft(year=None):
+    page = nba_data.draft_page(year)
+    if not page:
+        abort(404)
+    details, status = page
+    return render_template("draft.html", draft=details, status=status)
+
+
+@app.route("/draft/teams")
+@app.route("/draft/teams/<int:team_id>")
+def draft_team(team_id=None):
+    page = nba_data.draft_team_page(team_id)
+    if not page:
+        abort(404)
+    details, status = page
+    return render_template("draft_team.html", draft=details, status=status)
+
+
+@app.route("/draft/picks")
+def draft_worth():
+    details, status = nba_data.draft_worth_page()
+    return render_template("draft_worth.html", draft=details, status=status)
+
+
+@app.route("/draft/lottery")
+def draft_lottery():
+    page = nba_data.lottery_page()
+    if not page:
+        abort(404)
+    details, status = page
+    return render_template("draft_lottery.html", draft=details, status=status)
+
+
 @app.route("/rankings/<any(players, teams):kind>/<span>/<path:stat>")  # A path, because of the slash in "+/-".
 def rankings(kind, span, stat):
     page = nba_data.rankings_page(kind, span, stat, request.args.get("selected", type=int))

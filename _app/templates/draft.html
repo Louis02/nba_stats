@@ -1,0 +1,24 @@
+{% extends "draft_tabs.html" %}
+{% from "draft_picks.html" import pick_cards, picks_table %}
+{% from "spans.html" import picker %}
+{% block title %}{{ draft.year }} draft{% endblock %}
+
+{% block tab %}
+{% set years = [] %}
+{% for year in draft.years %}{% set _ = years.append((url_for("draft", year=year), year)) %}{% endfor %}
+{{ picker(years, draft.year, "Year of the draft") }}
+<div class="draft-highlights">
+  {% for title, picks in draft.highlights.items() %}
+  <section class="player-section">
+    <h2>{{ title }}</h2>
+    {{ pick_cards(picks) }}
+  </section>
+  {% endfor %}
+</div>
+<section class="player-section">
+  <h2>Every pick</h2>
+  <p class="section-note">{{ draft.played }} of {{ draft.count }} have played in the NBA{% if draft.picks|length < draft.count %}. After round 2, only they are listed{% endif %}.
+    Redraft is the order they would go in now, by how good and how long their careers are so far. +12 means 12 places better than picked. The rest is per game, over their career.</p>
+  {{ picks_table(draft.picks) }}
+</section>
+{% endblock %}

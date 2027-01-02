@@ -1,0 +1,38 @@
+{# Drafted players with their careers, in tables and as cards. #}
+{% from "players.html" import player_list %}
+
+{# With `years`, for picks from several drafts, each row also says which one. #}
+{% macro picks_table(picks, years=False) %}
+<div class="seasons draft">
+  <table>
+    <thead>
+      <tr><th>Pick</th>{% if years %}<th>Year</th>{% endif %}<th title="Where they would go now, by their whole career">Redraft</th><th title="How many places better than picked">vs. pick</th>
+        {%- for name in picks[0].stats %}<th>{{ name }}</th>{% endfor %}{% if not years %}<th>Drafted by</th>{% endif %}<th>Last team</th><th class="draft-from">Before the NBA</th></tr>
+    </thead>
+    <tbody>
+      {% for pick in picks %}
+      <tr>
+        <td><span class="draft-player"><span class="draft-pick">{{ pick.pick or "–" }}</span> {% if pick.has_page %}<a href="{{ url_for('player', player_id=pick.id) }}">{{ pick.name }}</a>{% else %}<span class="draft-never">{{ pick.name }}</span>{% endif %}</span></td>
+        {% if years %}<td><a href="{{ url_for('draft', year=pick.year) }}">{{ pick.year }}</a></td>{% endif %}
+        <td>{{ pick.place or "–" }}</td>
+        <td{% if pick.gain %} class="{{ "draft-better" if pick.gain > 0 else "draft-worse" }}"{% endif %}>{{ "–" if pick.gain is none else "%+d"|format(pick.gain) if pick.gain else 0 }}</td>
+        {% for value in pick.stats.values() %}<td>{{ value }}</td>{% endfor %}
+        {% if not years %}<td>{{ pick.team }}</td>{% endif %}
+        <td>{{ pick.last_team or "–" }}</td>
+        <td class="draft-from">{{ pick.before_nba or "–" }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{# The note under each name says where they were picked, and where they would go now or, with `years`, in which draft. #}
+{% macro pick_cards(picks, years=False) %}
+{% set cards = [] %}
+{% for pick in picks -%}
+{%- set became = "now No. %d"|format(pick.place) if pick.place else "never played" -%}
+{%- set _ = cards.append({"id": pick.id, "name": pick.name, "note": ("%s, pick %s"|format(pick.year, pick.pick or "–") if years else "Pick %s, %s"|format(pick.pick or "–", became))}) -%}
+{%- endfor %}
+{{ player_list(cards) }}
+{% endmacro %}

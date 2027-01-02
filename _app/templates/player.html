@@ -8,7 +8,7 @@
 <div class="profile">
 <dl class="facts">
   {% for label, text in player.facts.items() %}
-  <div><dt>{{ label }}</dt><dd>{{ text }}</dd></div>
+  <div><dt>{{ label }}</dt><dd>{% if label == "Draft" and player.draft_class %}<a class="facts-link" href="{{ url_for('draft', year=player.draft_class) }}">{{ text }}</a>{% else %}{{ text }}{% endif %}</dd></div>
   {% endfor %}
 </dl>
 
